@@ -26,15 +26,15 @@ h1,h2,h3{margin:0;font-weight:400;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(3vw,16px);height:64px;border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:3}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(3vw,16px);height:80px;border-bottom:1px solid var(--line);background:#fff;position:relative;z-index:3}
 .mark{display:grid;justify-items:center;color:var(--ink);text-decoration:none;line-height:1;white-space:nowrap;min-height:44px;align-content:center}
-.mark .crown{width:54px;height:16px;color:#B08D4C;margin-bottom:1px}
+.mark img{height:66px;width:auto;display:block}
 .mark .ks{font:400 27px/0.9 "Great Vibes",cursive;letter-spacing:0;text-transform:none}
 .mark .cl{font:600 8.5px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.42em;text-transform:uppercase;margin:3px -.42em 0 0}
 header a{white-space:nowrap;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:0 18px;min-height:42px;display:inline-flex;align-items:center}
 header a:hover{background:var(--ink);color:#fff}
 .app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr)}
-.stage{position:sticky;top:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);min-height:520px;background:radial-gradient(ellipse 70% 60% at 50% 45%,#f8f7f5,#ecebe7);overflow:hidden;z-index:2}
+.stage{position:sticky;top:0;height:calc(100vh - 80px);height:calc(100dvh - 80px);min-height:520px;background:radial-gradient(ellipse 70% 60% at 50% 45%,#f8f7f5,#ecebe7);overflow:hidden;z-index:2}
 .pic{position:absolute;inset:70px 40px 64px}
 .pic{display:flex;align-items:center;justify-content:center}.pic canvas{display:block;max-width:100%;max-height:100%}
 .gl3{position:relative;width:100%;height:100%}.gl3 canvas{width:100%!important;height:100%!important;max-width:none;max-height:none;cursor:grab;touch-action:none}.gl3hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--mut);pointer-events:none;transition:opacity .4s}.gl3hint.off{opacity:0}.gl3msg{font-size:13px;letter-spacing:.08em;color:var(--mut)}
@@ -181,11 +181,11 @@ footer{color:var(--mut);padding:22px max(5vw,16px) 34px;font-size:13px;font-weig
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tiles .ic{height:104px}.tiles button{font-size:12.5px;padding:10px 4px 8px}
  fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}form{grid-template-columns:minmax(0,1fr)}
  .rev{grid-template-columns:auto minmax(0,1fr)}.rev button{grid-column:1/-1;justify-self:start;margin-top:-8px}
- .mark .ks{font-size:23px}.mark .crown{width:46px;height:13px}header{height:56px}header a{font-size:12px;padding:0 12px;min-height:40px}.stage{top:0}
+ .mark img{height:58px}header{height:70px}header a{font-size:12px;padding:0 12px;min-height:40px}.stage{top:0}
  .nav .btn{padding:0 14px}
 }
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);background:#141414;color:#f4f1ea}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);background:#141414;color:#f4f1ea}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;padding:64px max(6vw,24px);gap:22px}
 .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#b9ab8f}
 .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(42px,5.6vw,78px);line-height:1.02;letter-spacing:-.005em;max-width:12ch}
@@ -226,7 +226,7 @@ html{scroll-behavior:smooth}
 </head>
 <body>
 <header>
-  <div class="mark" role="img" aria-label="King Solomon Clothiers"><svg class="crown" viewBox="108 94 184 56" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M171 140 C167 121 184 108 200 106 C216 108 233 121 229 140" stroke-width="2.6"/><path d="M186 140 C184 125 191 113 200 108 C209 113 216 125 214 140" stroke-width="2"/><path d="M200 108 L200 140" stroke-width="1.6"/><path d="M160 141 C146 136 130 134 112 140" stroke-width="1.4"/><path d="M240 141 C254 136 270 134 288 140" stroke-width="1.4"/></g><g fill="currentColor"><rect x="168" y="139" width="64" height="7" rx="1.5"/><circle cx="200" cy="100" r="5"/><circle cx="171" cy="132" r="2.2"/><circle cx="229" cy="132" r="2.2"/><circle cx="178" cy="118" r="2"/><circle cx="222" cy="118" r="2"/><circle cx="188" cy="110" r="2"/><circle cx="212" cy="110" r="2"/><ellipse cx="150" cy="134" rx="6" ry="2.2" transform="rotate(-35 150 134)"/><ellipse cx="139" cy="132" rx="6" ry="2.2" transform="rotate(-30 139 132)"/><ellipse cx="127" cy="132" rx="5.5" ry="2" transform="rotate(-20 127 132)"/><ellipse cx="146" cy="142" rx="5.5" ry="2" transform="rotate(25 146 142)"/><ellipse cx="133" cy="140" rx="5" ry="1.9" transform="rotate(20 133 140)"/><ellipse cx="250" cy="134" rx="6" ry="2.2" transform="rotate(35 250 134)"/><ellipse cx="261" cy="132" rx="6" ry="2.2" transform="rotate(30 261 132)"/><ellipse cx="273" cy="132" rx="5.5" ry="2" transform="rotate(20 273 132)"/><ellipse cx="254" cy="142" rx="5.5" ry="2" transform="rotate(-25 254 142)"/><ellipse cx="267" cy="140" rx="5" ry="1.9" transform="rotate(-20 267 140)"/></g></svg><span class="ks">King Solomon</span><span class="cl">Clothiers</span></div>
+  <div class="mark"><img src="logo.png" alt="King Solomon Clothiers" width="780" height="422"></div>
   <a href="#order">Your order</a>
 </header>
 
