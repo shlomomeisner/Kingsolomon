@@ -223,27 +223,107 @@ canvas{max-width:100%!important;height:auto!important}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .txt{padding:56px 24px 40px}.hero .shot{height:72vh;min-height:460px}.how{grid-template-columns:1fr}.how div{border-right:0;border-bottom:1px solid var(--line);padding:30px 24px}.strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
+/* round D: header nav, photo hero, looks, atelier, fitting, chips */
+header{gap:28px}.hnav{display:flex;gap:30px;margin-left:auto}
+header .hnav a{border:0;padding:0;min-height:44px;font-size:13px;letter-spacing:.14em;color:var(--ink);position:relative}
+header .hnav a:hover{background:none;color:var(--acc)}
+header a.hgo{background:var(--ink);color:#fff;border-color:var(--ink)}header a.hgo:hover{background:#333}
+.hero2{position:relative;display:flex;align-items:center;overflow:hidden;min-height:calc(100vh - 80px);min-height:calc(100svh - 80px)}
+.hero2 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 30%;transform:scale(1.02);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,10,.9) 0%,rgba(14,12,10,.72) 34%,rgba(14,12,10,.12) 62%,rgba(14,12,10,0) 100%)}
+.hero2 .txt{position:relative;z-index:1;max-width:720px;padding:64px max(6vw,24px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#141414;color:#f4f1ea;border-top:1px solid rgba(244,241,234,.12)}
+.facts div{padding:26px max(2vw,16px);text-align:center;border-right:1px solid rgba(244,241,234,.12)}.facts div:last-child{border-right:0}
+.facts b{display:block;font:500 clamp(30px,3vw,40px)/1 "Cormorant Garamond",Georgia,serif;color:#d9cdb4}
+.facts span{display:block;margin-top:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#b3ada2}
+.looks{padding:clamp(56px,7vw,96px) max(4vw,20px);border-bottom:1px solid var(--line)}
+.looks .hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}
+.looks h2,.atelier h2,.fit h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4vw,54px);font-weight:400;margin:10px 0 8px}
+.looks .hd p,.fit p{margin:0;color:var(--mut);font-weight:300;max-width:52ch}
+.looks .eyebrow,.atelier .eyebrow,.fit .eyebrow{color:var(--acc)}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.lgrid figure{margin:0;display:flex;flex-direction:column}
+.lgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--soft);transition:transform .6s ease,filter .6s}
+.lgrid figure>img{clip-path:inset(0)}
+.lgrid figure:hover img{transform:scale(1.03)}
+.lgrid figcaption{display:flex;flex-direction:column;gap:4px;padding-top:16px;flex:1}
+.lgrid b{font:500 24px/1.1 "Cormorant Garamond",Georgia,serif}
+.lgrid span{color:var(--mut);font-size:14px;font-weight:300;margin-bottom:14px}
+.btn.d{background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:46px;padding:0 18px;font-size:12px;letter-spacing:.16em;margin-top:auto;align-self:flex-start}
+.btn.d:hover{background:var(--ink);color:#fff}
+.looks .fine{margin:26px 0 0;font-size:13px;color:var(--mut);font-weight:300}
+.atelier{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-bottom:1px solid var(--line);background:var(--soft)}
+.atelier>img,.fit>img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.atelier .how{display:flex;flex-direction:column;justify-content:center;gap:0;border:0;padding:clamp(40px,5vw,72px) max(5vw,24px)}
+.atelier .how div{border:0;border-top:1px solid var(--line);padding:22px 0}.atelier .how div:last-child{border-bottom:1px solid var(--line)}
+.atelier .how .eyebrow{margin-bottom:8px}
+.atelier .how h2{font-size:26px;margin:0 0 6px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-top:1px solid var(--line)}
+.fit>div{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(40px,5vw,72px) max(5vw,24px)}
+.fit .btn.d{margin-top:12px}
+.steps button i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:11px;letter-spacing:0;margin-right:8px;vertical-align:1px}
+.steps button[aria-selected=true] i{background:var(--ink);color:#fff;border-color:var(--ink)}
+.find label:has(#fclr){display:none}.find{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips,.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 0 12px}
+.chips::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
+.chips button,.jump button{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:19px;font-size:13px;white-space:nowrap;color:var(--ink)}
+.chips button:hover,.jump button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tfam{scroll-margin-top:76px}
+@media(max-width:1100px){.hnav{gap:20px}.hnav a:nth-child(3){display:none}}
+@media(max-width:900px){
+ .hnav{display:none}header a.hgo{display:inline-flex;margin-left:auto;font-size:12px;padding:0 14px;min-height:40px}
+ .hero2{align-items:flex-end;min-height:calc(100svh - 78px)}
+ .hero2 .bg{object-position:76% 20%}
+ .hero2::after{background:linear-gradient(180deg,rgba(14,12,10,0) 30%,rgba(14,12,10,.55) 55%,rgba(14,12,10,.92) 100%)}
+ .hero2 .txt{padding:40px 22px 36px;gap:16px}.hero2 h1{font-size:44px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid rgba(244,241,234,.12)}
+ .lgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+ .lgrid::-webkit-scrollbar{display:none}.lgrid figure{scroll-snap-align:start}
+ .atelier,.fit{grid-template-columns:minmax(0,1fr)}.atelier>img,.fit>img{min-height:0;aspect-ratio:4/3;height:auto}
+ .find{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:480px){.steps{gap:0}.steps button i{display:none}.steps button{padding:12px 7px 11px;letter-spacing:.05em;font-size:12px}}
 </style>
 </head>
 <body>
 <header>
   <div class="mark"><img src="logo.png" alt="King Solomon Clothiers" width="780" height="422"></div>
-  <a href="#order">Your order</a>
+  <nav class="hnav" aria-label="Site"><a href="#looks">Looks</a><a href="#cloths">Cloths</a><a href="#atelier">How it works</a><a href="#order">Your order</a></nav>
+  <a class="hgo" href="#design">Design your suit</a>
 </header>
 
-<section class="hero" aria-label="Welcome">
+<section class="hero hero2" aria-label="Welcome">
+  <img class="bg" src="look/hero.jpg" alt="A man in a navy made-to-measure suit in a tailor's atelier" width="1344" height="756" fetchpriority="high">
   <div class="txt">
     <span class="eyebrow">Made to measure</span>
     <h1>A suit cut for you, in the <em>cloth you choose.</em></h1>
     <p>Pick from 1,551 cloths, then shape every detail: lapels, buttons, pockets, lining. See it change as you go, and send us your design when it feels right.</p>
-    <div class="cta"><a class="btn" href="#design">Design your suit</a><a class="btn ghost" href="#cloths">See the cloths</a></div>
+    <div class="cta"><a class="btn" href="#design">Design your suit</a><a class="btn ghost" href="#looks">See the looks</a></div>
   </div>
-  <div class="shot"><div class="pic2" id="heroPic"></div><span class="cap" id="heroCap"></span></div>
 </section>
-<section class="how" aria-label="How it works">
+<section class="facts" aria-label="At a glance">
+  <div><b>1,551</b><span>cloths</span></div><div><b>341</b><span>linings</span></div><div><b>190</b><span>buttons</span></div><div><b>1</b><span>suit, cut for you</span></div>
+</section>
+<section class="looks" id="looks" aria-label="Looks">
+  <div class="hd"><div><span class="eyebrow">The looks</span><h2>Start from a look</h2><p>Pick one and the cloth and cut are set for you. Change anything you like after.</p></div></div>
+  <div class="lgrid">
+    <figure><img src="look/db.jpg" alt="Man in a grey double-breasted suit on a city street" loading="lazy" width="720" height="960"><figcaption><b>The City</b><span>Grey double-breasted, peak lapel</span><button type="button" class="btn d" data-look="city">Start with this look</button></figcaption></figure>
+    <figure><img src="look/3pc.jpg" alt="Man in a grey flannel three-piece suit in a library" loading="lazy" width="720" height="960"><figcaption><b>The Club</b><span>Grey flannel three-piece</span><button type="button" class="btn d" data-look="club">Start with this look</button></figcaption></figure>
+    <figure><img src="look/tux.jpg" alt="Man in a black dinner suit at an evening event" loading="lazy" width="720" height="960"><figcaption><b>The Evening</b><span>Black dinner suit, satin lapel</span><button type="button" class="btn d" data-look="evening">Start with this look</button></figcaption></figure>
+    <figure><img src="look/check.jpg" alt="Man in a brown check suit on a terrace" loading="lazy" width="720" height="960"><figcaption><b>The Country</b><span>Brown check, single-breasted</span><button type="button" class="btn d" data-look="country">Start with this look</button></figcaption></figure>
+  </div>
+  <p class="fine">Model photos are for mood. Your preview below shows your exact cloth and cut.</p>
+</section>
+<section class="atelier" id="atelier" aria-label="How it works">
+<img src="look/craft.jpg" alt="A tailor marking navy cloth with chalk" loading="lazy" width="960" height="720">
+<div class="how">
+  <span class="eyebrow">How it works</span>
   <div><b>01</b><h2>Choose the cloth</h2><p>Solids, flannels, herringbones, checks and stripes from Italian and English mills.</p></div>
   <div><b>02</b><h2>Shape every detail</h2><p>Single or double-breasted, notch or peak, pockets, vents, lining and buttons.</p></div>
   <div><b>03</b><h2>Book your fitting</h2><p>Send your design with your measurements, or book a fitting and we take them for you.</p></div>
+</div>
 </section>
 <section class="cloths" id="cloths" aria-label="Featured cloths">
   <div class="hd"><h2>From the cloth book</h2><a href="#design">All cloths</a></div>
@@ -270,10 +350,10 @@ html{scroll-behavior:smooth}
     <h1>Design your suit</h1>
     <p class="lead">Choose the cloth, then every detail of the cut. The picture follows each choice.</p>
     <div class="steps" role="tablist" id="tabs">
-      <button type="button" role="tab" data-tab="fabric" aria-selected="true">Fabric</button>
-      <button type="button" role="tab" data-tab="style" aria-selected="false">Style</button>
-      <button type="button" role="tab" data-tab="details" aria-selected="false">Details</button>
-      <button type="button" role="tab" data-tab="review" aria-selected="false">Review</button>
+      <button type="button" role="tab" data-tab="fabric" aria-selected="true"><i>1</i>Fabric</button>
+      <button type="button" role="tab" data-tab="style" aria-selected="false"><i>2</i>Style</button>
+      <button type="button" role="tab" data-tab="details" aria-selected="false"><i>3</i>Details</button>
+      <button type="button" role="tab" data-tab="review" aria-selected="false"><i>4</i>Review</button>
     </div>
 
     <div class="pane" id="pane-fabric">
@@ -285,6 +365,7 @@ html{scroll-behavior:smooth}
         <label>Pattern<select id="fpat"></select></label>
         <label>Colour<select id="fclr"></select></label>
       </div>
+      <div class="chips" id="fchips" role="group" aria-label="Colour"></div>
       <p class="count" id="fcount"></p>
       <div class="fabs" id="fabrics"></div>
       <div class="more"><button type="button" class="btn g" id="fmore" hidden>Show more</button></div>
@@ -311,6 +392,10 @@ html{scroll-behavior:smooth}
   <a href="#order">Order</a>
 </nav>
 
+<section class="fit" aria-label="Your fitting">
+  <img src="look/fitting.jpg" alt="A tailor measuring a client's shoulders at a fitting" loading="lazy" width="960" height="720">
+  <div><span class="eyebrow">Your fitting</span><h2>Measured by hand</h2><p>Come in and we take your measurements, or send your own. Either way your suit is cut to you, not to a size.</p><a class="btn d" href="#order">Request your suit</a></div>
+</section>
 <section class="band" id="order">
   <div class="two">
     <div>
@@ -1460,8 +1545,8 @@ function swList(k,list,kind){return `<div class="sw">${list.map(o=>{const id=o.i
  const face=kind==='lin'?`<canvas width="96" height="96" data-lin="${id}"></canvas>`:id==='b7'?`<i class="dot" data-sp="${esc(fab().id)}"></i>`:kind==='btn'||kind==='dot'?`<i class="dot" style="background:${c}${kind==='btn'?`;background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,${o.m?.6:.3}),rgba(255,255,255,0) 50%,rgba(0,0,0,.25))`:''}"></i>`:`<i style="background:${c}"></i>`;
  return `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${S[k]===id}">${face}${esc(o.n||o[1])}</button>`}).join('')}</div>`}
 /* the real Kutetailor linings and buttons, grouped as in their trims book */
-function trimList(k,list,kind){const fams=[...new Set(list.map(o=>o.f||''))];
- return fams.map(fm=>{const items=list.filter(o=>(o.f||'')===fm);return `${fm?`<h4 class="tfam">${esc(fm)}<span>${items.length}</span></h4>`:''}<div class="sw swt">${items.map(o=>{
+function trimList(k,list,kind){const fams=[...new Set(list.map(o=>o.f||''))];const sl=t=>k+'-'+t.toLowerCase().replace(/[^a-z]+/g,'-');
+ return (fams.filter(Boolean).length>1?`<div class="jump">${fams.filter(Boolean).map(fm=>`<button type="button" data-jump="${sl(fm)}">${esc(fm)}</button>`).join('')}</div>`:'')+fams.map(fm=>{const items=list.filter(o=>(o.f||'')===fm);return `${fm?`<h4 class="tfam" id="${sl(fm)}">${esc(fm)}<span>${items.length}</span></h4>`:''}<div class="sw swt">${items.map(o=>{
   const face=kind==='lin'?(o.p==='img'?`<img loading="lazy" decoding="async" src="lin/${esc(o.id)}.jpg" alt="" style="background:${o.c}">`:`<canvas width="96" height="96" data-lin="${o.id}"></canvas>`)
    :(o.f?`<img class="bt" loading="lazy" decoding="async" src="btn/t/${esc(o.id)}.png" alt="">`:`<i class="dot" data-sp="${esc(fab().id)}"></i>`);
   return `<button type="button" data-k="${k}" data-v="${esc(o.id)}" aria-pressed="${S[k]===o.id}" title="${esc(kind==='lin'?linName(o):btnName(o))}">${face}<span>${esc(o.f?o.id:o.n)}</span></button>`}).join('')}</div>`}).join('')}
@@ -1489,7 +1574,7 @@ function filtered(){
  return FAB.filter(f=>(!col||f.col===col)&&(!pat||f.pat===pat)&&(!fam||fam[1](f.clr))&&words.every(w=>[f.id,f.fc,f.col,f.clr,f.pat,f.comp,fyarn(f.yarn),f.yarn,f.cat].join(' ').toLowerCase().replace(/super\s+/g,'super').includes(w.replace(/^super\s*/,'super'))));
 }
 const short=f=>[fcomp(f.comp),fyarn(f.yarn)].filter(Boolean).join(' · ');
-function renderFabrics(){
+function renderFabrics(){if(window.__chipDraw)__chipDraw();
  const list=filtered();
  $('fcount').textContent=FAB.length?`${list.length} of ${FAB.length} cloths`:'Opening the cloth book…';
  $('fabrics').innerHTML=list.length?list.slice(0,shown).map(f=>`<button type="button" data-k="${fabFor==='trousers'?'tfabric':'fabric'}" data-v="${esc(f.id)}" aria-pressed="${(fabFor==='trousers'?S.tfabric:S.fabric)===f.id}"><i data-sp="${esc(f.id)}" data-ar=".5"></i><b>${esc(fname(f))}</b><small>${esc(ffrom(f))} · ${esc(f.id)}</small><small>${esc(short(f))}</small></button>`).join(''):(FAB.length?'<p class="note">No cloth matches that. Try another word or clear a filter.</p>':'');
@@ -1889,6 +1974,11 @@ function renderStrip(){
  $('strip').innerHTML=ids.map(i=>{const f=FBY[i],R=ROWS[f.b]||rows(f.b),x=(f.i%10)/9*100,y=R>1?Math.floor(f.i/10)/(R-1)*100:0;return `<button type="button" data-pick="${i}"><span class="sw" style="background-image:url('fab/${f.b}.jpg');background-size:1000% ${R*100}%;background-position:${x}% ${y}%"></span><b>${esc(fname(f))}</b><span>${esc(f.col)}</span></button>`}).join('');
 }
 {const dk=document.querySelector('.dock'),app=document.querySelector('main.app');if(dk&&app&&'IntersectionObserver' in window){dk.classList.add('away');new IntersectionObserver(es=>es.forEach(en=>dk.classList.toggle('away',!en.isIntersecting))).observe(app)}}
+(function(){const ch=$('fchips');if(!ch)return;window.__chipDraw=()=>{const v=$('fclr').value;ch.innerHTML=[['','All colours'],...FAMS.map(([n])=>[n,n])].map(([a,l])=>`<button type="button" data-clr="${esc(a)}" aria-pressed="${v===a}">${esc(l)}</button>`).join('')};__chipDraw();
+ ch.addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;$('fclr').value=b.dataset.clr;$('fclr').dispatchEvent(new Event('change'))})})();
+const LOOKS={city:{fabric:'26VB017',close:'db6',lapel:'peak',piece:'two',facing:'self'},club:{fabric:'26SU082',close:'sb2',lapel:'notch',piece:'three',facing:'self'},evening:{fabric:'26SU257',close:'sb1',lapel:'peak',piece:'two',facing:'satin'},country:{fabric:'26SU067',close:'sb2',lapel:'notch',piece:'two',facing:'self'}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(!b)return;const L=LOOKS[b.dataset.look];if(!L||!FBY[L.fabric])return;push();Object.assign(S,L,{tfabric:L.fabric,mix:'same'});changed();setTab('style');$('design').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;S.fabric=b.dataset.pick;if(S.mix!=='diff')S.tfabric=S.fabric;changed();$('design').scrollIntoView({behavior:'smooth'})});
 window.__suit={renderSuit,S:()=>S,set:o=>{Object.assign(S,o);changed()},tileFor,FBY:()=>FBY,atlas,atl};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
