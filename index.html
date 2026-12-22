@@ -1288,7 +1288,7 @@ function phLayer(key,f,l,bn,tw,th,c){
   if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1));r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
   else{r=r0*s;g=g0*s;b=b0*s}
   const tl=P.lc?P.lc[i]/255:0;
-  if(tl>0){const v=s/P.lm;let lr,lg,lb;const vm=VM?VM[i]:0;if(vm===2){const vv=1+(v-1)*.4;lr=222*vv*.88;lg=220*vv*.88;lb=215*vv*.88}else if(vm){const q=vm===3?.62:.9;lr=r0*v*q;lg=g0*v*q;lb=b0*v*q}else if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
+  if(tl>0){const v=s/P.lm;let lr,lg,lb;const vm=VM?VM[i]:0;if(vm===2){const vv=1+(v-1)*.4;lr=222*vv*.88;lg=220*vv*.88;lb=215*vv*.88}else if(vm){const q=vm===3?.78:.92,vv=Math.min(1.06,1+(v-1)*.45);lr=r0*vv*q;lg=g0*vv*q;lb=b0*vv*q}else if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
   if(tl<1){const q=1-(1-CK)*(1-tl);r*=q;g*=q;b*=q}
   o[j]=r>255?255:r;o[j+1]=g>255?255:g;o[j+2]=b>255?255:b;o[j+3]=P.al[i]}
  x.putImageData(img,0,0);
