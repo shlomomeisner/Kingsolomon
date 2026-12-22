@@ -1109,7 +1109,7 @@ const PH={
  sb2_notch:{len:78},sb1_peak:{len:78},sb1_notch:{len:78},sb2_peak:{len:78},
  db4_peak:{len:78},db6_peak:{len:78},mao:{len:78},back:{len:78},inside:{len:78},trousers:{wid:44}
 };
-const PHV='26';
+const PHV='27';
 const PHD={};
 const phKey=c=>c.close==='mao'?'mao':c.close+'_'+c.lapel;
 /* photos load only when a view needs them, retry if the network drops one, and at most 4 jacket photos stay in memory,
@@ -1293,21 +1293,33 @@ function phLayer(key,f,l,bn,tw,th,c){
   o[j]=r>255?255:r;o[j+1]=g>255?255:g;o[j+2]=b>255?255:b;o[j+3]=P.al[i]}
  x.putImageData(img,0,0);
  if(c)phOverlay(x,key,P,P0,c,f,bn);
- P0.btns.forEach(b=>drawButton(x,b[0]*P.sx,b[1]*P.sy,b[2]*P.sx*1.1,bn,f));
+ P0.btns.forEach(b=>drawButton(x,b[0]*P.sx,b[1]*P.sy,b[2]*P.sx*1.06,bn,f,{sh:P.sh,w:P.w,h:P.h}));
  phC.set(ck,cv);while(phC.size>3){const k0=phC.keys().next().value,c0=phC.get(k0);phC.delete(k0);if(c0!==cv)c0.width=c0.height=0}
  return cv;
 }
 /* a real button, drawn as vector at full resolution: contact shadow, domed rim, dished centre, four holes, thread cross */
-function drawButton(x,cx,cy,r,bn,f){
+function drawButton(x,cx,cy,r,bn,f,rel){
+ /* the button is drawn on its own small canvas, then given depth: on the photo suit it takes the relief of the real button
+    photographed there (rim, dish, holes, light), elsewhere a domed bevel; then a soft contact shadow sits it on the cloth */
+ const S2=Math.ceil(r*2+6),o2=S2/2,b=document.createElement('canvas');b.width=b.height=S2;const y=b.getContext('2d',{willReadFrequently:true});
  const im=btnImg(bn);
- if(im){x.save();let g=x.createRadialGradient(cx,cy+r*.16,r*.55,cx,cy+r*.16,r*1.3);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy+r*.16,r*1.3,0,7);x.fill();
-  const d=Math.max(2,Math.round(r*2)),src=im.naturalWidth>d*2?stepDown(im,d):im;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,cx-r,cy-r,2*r,2*r);x.restore();return}
+ if(im){const d=Math.max(2,Math.round(r*2)),src=im.naturalWidth>d*2?stepDown(im,d):im;y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.save();y.beginPath();y.arc(o2,o2,r,0,7);y.clip();y.drawImage(src,o2-r,o2-r,2*r,2*r);y.restore()}
+ else btnVec(y,o2,o2,r,bn,f);
+ const bx0=Math.round(cx-o2),by0=Math.round(cy-o2),D=y.getImageData(0,0,S2,S2),q=D.data;
+ let mean=1;if(rel){let s=0,n=0;for(let j=0;j<S2;j++)for(let i=0;i<S2;i++){const dx=i-o2,dy=j-o2;if(dx*dx+dy*dy>r*r*.8)continue;const X=bx0+i,Y=by0+j;if(X<0||Y<0||X>=rel.w||Y>=rel.h)continue;s+=rel.sh[Y*rel.w+X];n++}if(n)mean=s/n||1}
+ for(let j=0;j<S2;j++)for(let i=0;i<S2;i++){const k=(j*S2+i)*4;if(!q[k+3])continue;const dx=(i-o2)/r,dy=(j-o2)/r,dd=Math.sqrt(dx*dx+dy*dy);let v;
+  if(rel){const X=bx0+i,Y=by0+j;v=(X>=0&&Y>=0&&X<rel.w&&Y<rel.h)?rel.sh[Y*rel.w+X]/mean:1;v=1+(v-1)*.85;v*=1-.1*(dx+dy)*.5}
+  else{v=1-.2*(dx+dy)*.5;if(dd>.78)v*=1-.32*Math.min(1,(dd-.78)/.22)*(.6+.4*(dx+dy+1.4)/2.8);else if(dd>.62&&dd<.74)v*=1.08}
+  v=Math.max(.38,Math.min(1.7,v));q[k]=Math.min(255,q[k]*v);q[k+1]=Math.min(255,q[k+1]*v);q[k+2]=Math.min(255,q[k+2]*v)}
+ y.putImageData(D,0,0);
+ x.save();let g=x.createRadialGradient(cx+r*.08,cy+r*.18,r*.7,cx+r*.08,cy+r*.18,r*1.32);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx+r*.08,cy+r*.18,r*1.32,0,7);x.fill();
+ x.imageSmoothingEnabled=true;x.drawImage(b,bx0,by0);x.restore();b.width=b.height=0}
+/* the drawn button when there is no photo of it: domed rim, dished centre, four holes, thread cross */
+function btnVec(x,cx,cy,r,bn,f){
  const base=hex2(bn.c||f.avg||'#333'),cov=!bn.c,m=bn.m||0;
  const sh=(k)=>`rgb(${base.map(v=>Math.round(k>0?v+(255-v)*k:v*(1+k))).join(',')})`;
  x.save();
- let g=x.createRadialGradient(cx,cy+r*.18,r*.6,cx,cy+r*.18,r*1.32);g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');
- x.fillStyle=g;x.beginPath();x.arc(cx,cy+r*.18,r*1.32,0,7);x.fill();
- g=x.createLinearGradient(cx-r*.6,cy-r,cx+r*.6,cy+r);g.addColorStop(0,sh(.22+m*.3));g.addColorStop(.5,sh(0));g.addColorStop(1,sh(-.38));
+ let g=x.createLinearGradient(cx-r*.6,cy-r,cx+r*.6,cy+r);g.addColorStop(0,sh(.22+m*.3));g.addColorStop(.5,sh(0));g.addColorStop(1,sh(-.38));
  x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
  x.lineWidth=Math.max(.6,r*.05);x.strokeStyle=sh(-.45);x.stroke();
  if(!cov){
