@@ -85,6 +85,7 @@ header a:hover{background:var(--ink);color:#fff}
 .tfam{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6a665e;margin:10px 0 7px;display:flex;gap:8px;align-items:baseline}
 .tfam span{font-weight:400;color:#9a958b}
 .grp h3 small{font-weight:400;color:#8b877e;font-size:12px;margin-left:6px;text-transform:none;letter-spacing:0}
+.rcs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.rcs img{display:block;height:24px;width:100%;object-fit:contain;object-position:left center}.thr{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}.thr i.dot{width:30px;height:30px;margin:3px auto 0}.thr button{text-align:center}.grp .note{font-size:12.5px;color:#6b665d;margin-top:8px}
 .sw i.dot{width:52px;height:52px;aspect-ratio:auto;border-radius:50%;margin:6px auto 2px}
 .cloth{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line)}
 .cloth .big{width:124px;aspect-ratio:1;background-size:cover;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
@@ -526,6 +527,20 @@ const BUTTONS=[
 {id:'KNJ072',f:'Real horn',c:'#1d1a1b',m:0,sz:'32/24/28/40'},
 {id:'KNJ080',f:'Real horn',c:'#2d2727',m:0,sz:'32/24'},
 {id:'KNJ084',f:'Real horn',c:'#201e1f',m:0,sz:'32/24'},
+{id:'KNG010',f:'Real horn',c:'#fef8f4',m:0},
+{id:'KNJ053',f:'Real horn',c:'#a95f46',m:0},
+{id:'KNJ052',f:'Real horn',c:'#4e4c50',m:0},
+{id:'KNJ039',f:'Real horn',c:'#98867b',m:0},
+{id:'KNJ031',f:'Real horn',c:'#565054',m:0},
+{id:'KNJ033',f:'Real horn',c:'#4f474b',m:0},
+{id:'KNJ012',f:'Real horn',c:'#8f3c25',m:0},
+{id:'KNJ011',f:'Real horn',c:'#302f33',m:0},
+{id:'KNJ030',f:'Real horn',c:'#2d2b2e',m:0},
+{id:'KNJ023',f:'Real horn',c:'#3b2f31',m:0},
+{id:'KNJ024',f:'Real horn',c:'#2f2d32',m:0},
+{id:'KNJ014',f:'Real horn',c:'#b36642',m:0},
+{id:'KNJ013',f:'Real horn',c:'#413e42',m:0},
+{id:'KNJ036',f:'Real horn',c:'#2d2c2e',m:0},
 {id:'KB276',f:'Shell',c:'#eee9ea',m:0,sz:'32/24'},
 {id:'KB272',f:'Shell',c:'#645853',m:0,sz:'32/24'},
 {id:'KB275',f:'Shell',c:'#f7f0eb',m:0,sz:'32/24'},
@@ -557,6 +572,17 @@ const BUTTONS=[
 {id:'KG242',f:'Corozo',c:'#a9795a',m:0,sz:'32/24'},
 {id:'KG244',f:'Corozo',c:'#1f1c1d',m:0,sz:'32/24'},
 {id:'KG226',f:'Corozo',c:'#1d1b1b',m:0,sz:'32/24/28/40/48'},
+{id:'KG108',f:'Corozo',c:'#b67454',m:0},
+{id:'KG109',f:'Corozo',c:'#474855',m:0},
+{id:'KG195',f:'Corozo',c:'#f6dacb',m:0},
+{id:'KG196',f:'Corozo',c:'#e7dad2',m:0},
+{id:'KG197',f:'Corozo',c:'#242327',m:0},
+{id:'KG198',f:'Corozo',c:'#51433a',m:0},
+{id:'KG199',f:'Corozo',c:'#383331',m:0},
+{id:'KG206',f:'Corozo',c:'#3f3841',m:0},
+{id:'KG190',f:'Corozo',c:'#99816d',m:0},
+{id:'KG192',f:'Corozo',c:'#87282f',m:0},
+{id:'KG191',f:'Corozo',c:'#25232a',m:0},
 {id:'KSZ434',f:'Polyester',c:'#8b4c31',m:0,sz:'32/24'},
 {id:'KSZ427',f:'Polyester',c:'#6b4334',m:0,sz:'32/24'},
 {id:'KSZ435',f:'Polyester',c:'#d5cbca',m:0,sz:'32/24'},
@@ -584,8 +610,50 @@ const BUTTONS=[
 {id:'KSZ449',f:'Polyester',c:'#dad4d3',m:0,sz:'32/24'},
 {id:'KW200',f:'Metal',c:'#615758',m:1,sz:'32/24/28/40'},
 {id:'KSZ450',f:'Polyester',c:'#433d3f',m:0,sz:'32/24'},
+{id:'KSZ256',f:'Polyester',c:'#efded3',m:0},
+{id:'KSZ255',f:'Polyester',c:'#9d6b48',m:0},
+{id:'KSZ259',f:'Polyester',c:'#aa8663',m:0},
+{id:'KSZ258',f:'Polyester',c:'#6f422c',m:0},
+{id:'KSZ257',f:'Polyester',c:'#585355',m:0},
+{id:'KSZ260',f:'Polyester',c:'#403a3a',m:0},
+{id:'KSZ297',f:'Polyester',c:'#e4c9b8',m:0},
+{id:'KSZ196',f:'Polyester',c:'#fce9db',m:0},
+{id:'KSZ197',f:'Polyester',c:'#c2905c',m:0},
+{id:'KSZ198',f:'Polyester',c:'#917e75',m:0},
+{id:'KSZ199',f:'Polyester',c:'#2f2b2c',m:0},
+{id:'KSZ261',f:'Polyester',c:'#f5eae7',m:0},
+{id:'KSZ263',f:'Polyester',c:'#464547',m:0},
+{id:'KSZ277',f:'Polyester',c:'#b18b77',m:0},
+{id:'KSZ276',f:'Polyester',c:'#a08681',m:0},
+{id:'KSZ262',f:'Polyester',c:'#42414e',m:0},
+{id:'KSZ298',f:'Polyester',c:'#7c7a80',m:0},
+{id:'KSZ299',f:'Polyester',c:'#4f4e53',m:0},
 {id:'KW201',f:'Metal',c:'#968c8c',m:1,sz:'40/28'},
 {id:'KB281',f:'Shell',c:'#9c969b',m:0,sz:'32/24/14/18'},
+{id:'KB010',f:'Shell',c:'#ddd6ce',m:0},
+{id:'KB002',f:'Shell',c:'#fbf1e6',m:0},
+{id:'KB028',f:'Shell',c:'#f6e3da',m:0},
+{id:'KB011',f:'Shell',c:'#53504f',m:0},
+{id:'KB001',f:'Shell',c:'#58504e',m:0},
+{id:'KB020',f:'Shell',c:'#f8f2f1',m:0},
+{id:'KB021',f:'Shell',c:'#4b4e61',m:0},
+{id:'KB022',f:'Shell',c:'#f2edef',m:0},
+{id:'KB023',f:'Shell',c:'#575b56',m:0},
+{id:'KB150',f:'Shell',c:'#f5e8da',m:0},
+{id:'KB151',f:'Shell',c:'#878694',m:0},
+{id:'KB152',f:'Shell',c:'#5e4442',m:0},
+{id:'KB016',f:'Shell',c:'#4c3640',m:0},
+{id:'KB026',f:'Shell',c:'#5d5c5b',m:0},
+{id:'KB027',f:'Shell',c:'#7b7b85',m:0},
+{id:'KB116',f:'Shell',c:'#c0aea0',m:0},
+{id:'KB008',f:'Shell',c:'#714438',m:0},
+{id:'KB114',f:'Shell',c:'#a8acbc',m:0},
+{id:'KB111',f:'Shell',c:'#55565e',m:0},
+{id:'KB115',f:'Shell',c:'#b8aeb6',m:0},
+{id:'KB1112',f:'Shell',c:'#5b595d',m:0},
+{id:'KB113',f:'Shell',c:'#e3e0e5',m:0},
+{id:'KB029',f:'Shell',c:'#908f9b',m:0},
+{id:'KB030',f:'Shell',c:'#9594a0',m:0},
 {id:'KW202',f:'Metal',c:'#856748',m:1,sz:'40/28'},
 {id:'KW206',f:'Metal',c:'#79728a',m:1,sz:'32/24'},
 {id:'KW207',f:'Metal',c:'#827a79',m:1,sz:'40/28'},
@@ -593,6 +661,49 @@ const BUTTONS=[
 {id:'KW208',f:'Metal',c:'#8d6546',m:1,sz:'40/28'},
 {id:'KW210',f:'Metal',c:'#bfa99c',m:1,sz:'32/24'},
 {id:'KW211',f:'Metal',c:'#968c8a',m:1,sz:'40/28'},
+{id:'KW136',f:'Metal',c:'#a5a0a2',m:1},
+{id:'KW137',f:'Metal',c:'#bba699',m:1},
+{id:'KW138',f:'Metal',c:'#5d534b',m:1},
+{id:'KW139',f:'Metal',c:'#6e6a70',m:1},
+{id:'KW140',f:'Metal',c:'#85746b',m:1},
+{id:'KW043',f:'Metal',c:'#a69a8e',m:1},
+{id:'KW133',f:'Metal',c:'#beb4b1',m:1},
+{id:'KW134',f:'Metal',c:'#ecd6b9',m:1},
+{id:'KW135',f:'Metal',c:'#756c6d',m:1},
+{id:'KW017',f:'Metal',c:'#131312',m:1},
+{id:'KW071',f:'Metal',c:'#5c595d',m:1},
+{id:'KW069',f:'Metal',c:'#9f9b9f',m:1},
+{id:'KW070',f:'Metal',c:'#e2c89f',m:1},
+{id:'KW002',f:'Metal',c:'#908c8c',m:1},
+{id:'KW001',f:'Metal',c:'#cec2b3',m:1},
+{id:'KW003',f:'Metal',c:'#726c6b',m:1},
+{id:'KW005',f:'Metal',c:'#cebea3',m:1},
+{id:'KW042',f:'Metal',c:'#847f84',m:1},
+{id:'KW044',f:'Metal',c:'#c9b8a4',m:1},
+{id:'KW045',f:'Metal',c:'#a29d9e',m:1},
+{id:'KW004',f:'Metal',c:'#524d4d',m:1},
+{id:'KW006',f:'Metal',c:'#958469',m:1},
+{id:'KW131',f:'Metal',c:'#3e3a49',m:1},
+{id:'KW076',f:'Metal',c:'#998575',m:1},
+{id:'KW105',f:'Metal',c:'#fad6bb',m:1},
+{id:'KW107',f:'Metal',c:'#e7d4d3',m:1},
+{id:'KW106',f:'Metal',c:'#cfc0bf',m:1},
+{id:'KW101',f:'Metal',c:'#f8e8e1',m:1},
+{id:'KW085',f:'Metal',c:'#c5a794',m:1},
+{id:'KW086',f:'Metal',c:'#8e8a90',m:1},
+{id:'KW099',f:'Metal',c:'#faecdd',m:1},
+{id:'KW100',f:'Metal',c:'#343439',m:1},
+{id:'KW090',f:'Metal',c:'#f1deda',m:1},
+{id:'KW102',f:'Metal',c:'#e6d9d8',m:1},
+{id:'KW103',f:'Metal',c:'#a1a1ac',m:1},
+{id:'KW089',f:'Metal',c:'#f6e4e2',m:1},
+{id:'KW088',f:'Metal',c:'#a89591',m:1},
+{id:'KW132',f:'Metal',c:'#535266',m:1},
+{id:'KW128',f:'Metal',c:'#3d3e66',m:1},
+{id:'KW129',f:'Metal',c:'#b1acb0',m:1},
+{id:'KW130',f:'Metal',c:'#482d33',m:1},
+{id:'KW091',f:'Metal',c:'#695a52',m:1},
+{id:'KNP002',f:'Leather',c:'#7b3e2f',m:0},
 {id:'b7',n:'Covered in cloth',c:'',r:.8,m:0}
 ];
 /* lining book photos: about 28 px per cm (a 7 cm lining card is about 198 px wide in the book) */
@@ -605,7 +716,11 @@ const TIMG={};
 function timg(src){let o=TIMG[src];if(!o){o=TIMG[src]={ok:0,im:new Image()};o.im.onload=()=>{o.ok=1;for(const k in linTile)delete linTile[k];for(const k in btnC)delete btnC[k];phC.clear();layerVer++;draw()};o.im.src=src}return o.ok?o.im:null}
 const btnImg=bn=>bn&&bn.f?timg('btn/'+bn.id+'.png'):null;
 const SQUARES=[['s0','None',''],['s1','White linen','#f1f1ee'],['s2','Burgundy silk','#7a1f2e'],['s3','Navy silk','#22305a']];
-const THREADS=[['gold','Gold','#c9a24a'],['white','White','#f2f2f2'],['burg','Burgundy','#7a1f2e'],['navy','Navy','#22305a'],['black','Black','#111']];
+/* the maker's real monogram threads (code, name from their thread book) and its 12 lettering styles RC01-RC12; preview fonts are close free matches */
+const THREADS=[['t101','Cream color','#dedbcc','101'],['t102','White','#dad7d1','102'],['t3750','Silvery grey','#a9a19f','3750'],['t3747','Light grey','#8e8a90','3747'],['t3687','Medium grey','#686369','3687'],['t3618','Grey','#4e4240','3618'],['t489','Dark grey','#463837','489'],['t3655','Navy blue','#292420','3655'],['t432','Light blue','#92a0b1','432'],['t599','Blue','#7180ad','599'],['t1059','Turquoise','#3d6eab','1059'],['t455','Dark blue','#313b80','455'],['t1203','Sapphire blue','#32283b','1203'],['t3712','Navy blue','#3a323a','3712'],['t3720','Navy blue grey','#2c252a','3720'],['t103','Black','#28221e','103'],['t352','White yellow','#d7d09c','352'],['t1017','Light yellow','#a99541','1017'],['t3077','Medium yellow','#e3cb58','3077'],['t3172','Yellow','#dcba1d','3172'],['t312','Yolk yellow','#e1b624','312'],['t321','Orange','#d86426','321'],['t392','Khaki','#93744c','392'],['t3099','Light brown','#74543b','3099'],['t3701','Light pink','#d3b4b5','3701'],['t624','Pink','#cd6f7e','624'],['t1034','Dark pink','#bb505e','1034'],['t714','Bright red','#a53733','714'],['t138','Red','#862522','138'],['t144','Crimson','#5f2424','144'],['t145','Burgundy','#562225','145'],['t1196','Jujube red','#46252a','1196'],['t1093','Turquoise','#8cbfb0','1093'],['t3334','Yellow green','#aab566','3334'],['t262','Kronbergs green','#565a28','262'],['t1116','Green','#35583c','1116'],['t3813','Medium green','#2d3b2c','3813'],['t1173','Dark olive','#423c24','1173'],['t572','Dark green','#433b2e','572'],['t3694','Dark green','#2e2a25','3694'],['t177','Light purple','#9f879f','177'],['t633','Blue purple','#6d658f','633'],['t189','Violet','#4f314d','189'],['t3601','Purple','#422d47','3601'],['t3742','Dark purple','#3d2d43','3742'],['t598','Taupe','#8c7868','598'],['t1161','Medium brown','#3e2a21','1161'],['t1162','Dark brown','#3a2922','1162'],['tMG2','Gold','#be9a48','MG2'],['tMS1','Silver','#b8b8b2','MS1']];
+const RCS=[['RC01','italic 600','\"Cormorant Garamond\"'],['RC02','400','Tinos'],['RC03','700','Arimo'],['RC04','400','\"Pinyon Script\"'],['RC05','400','\"Patrick Hand SC\"'],['RC06','400','Jost'],['RC07','600','Caveat'],['RC08','400','UnifrakturMaguntia'],['RC09','500','\"Grenze Gotisch\"'],['RC10','700','\"Crimson Pro\"'],['RC11','400','\"Sorts Mill Goudy\"'],['RC12','400','\"Gochi Hand\"']];
+const rcFont=(id,px)=>{const r=RCS.find(a=>a[0]===id)||RCS[0];return `${r[1]} ${px}px ${r[2]},Georgia,serif`};
+let rcLoaded=false;function loadRC(){if(rcLoaded)return;rcLoaded=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Caveat:wght@600&family=Crimson+Pro:wght@700&family=Gochi+Hand&family=Grenze+Gotisch:wght@500&family=Patrick+Hand+SC&family=Pinyon+Script&family=Sorts+Mill+Goudy&family=Tinos&family=UnifrakturMaguntia&display=swap';l.onload=()=>{document.fonts&&Promise.all(RCS.map(r=>document.fonts.load(rcFont(r[0],20),'ABC'))).then(()=>{try{draw();if(view==='3d'&&typeof rebuild3D==='function')rebuild3D()}catch(e){}})};document.head.appendChild(l)}
 const GROUPS={
  style:[
   ['close','Style',[['sb1','Single-breasted 1 button'],['sb2','Single-breasted 2 buttons'],['db4','Double-breasted 4 buttons'],['db6','Double-breasted 6 buttons'],['mao','Mandarin']]],
@@ -640,7 +755,7 @@ const GROUPS={
  ]
 };
 const DEF_FAB='26SU205';
-const DEF={fabric:DEF_FAB,tfabric:DEF_FAB,mix:'same',close:'sb2',lapel:'notch',lapw:'std',fit:'tailored',len:'regular',shoulder:'natural',vent:'side',hip:'flap',ticket:'no',breast:'welt',cuffbtn:'k4',piece:'two',front:'flat',waist:'loops',leg:'straight',hem:'plain',lining:'FLLYK1780-168',button:'KNJ072',facing:'self',holes:'match',tie:'t1',square:'s1',mono:'',monoThread:'gold',monoPlace:'lining',stitch:'no'};
+const DEF={fabric:DEF_FAB,tfabric:DEF_FAB,mix:'same',close:'sb2',lapel:'notch',lapw:'std',fit:'tailored',len:'regular',shoulder:'natural',vent:'side',hip:'flap',ticket:'no',breast:'welt',cuffbtn:'k4',piece:'two',front:'flat',waist:'loops',leg:'straight',hem:'plain',lining:'FLLYK1780-168',button:'KNJ072',facing:'self',holes:'match',tie:'t1',square:'s1',mono:'',monoThread:'tMG2',monoStyle:'RC02',monoPlace:'lining',stitch:'no'};
 const TABS=['fabric','style','details','review'];
 const SHORT={sb1:'One button',sb2:'Two button',db4:'Double-breasted, four buttons',db6:'Double-breasted, six buttons',mao:'Mandarin collar'};
 let fabFor='jacket';
@@ -654,7 +769,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let FAB=[],FBY={},ROWS={},S=Object.assign({},DEF),hist=[],tab='fabric',shown=PAGE;
 const KEY='suitcfg.v2';
-const fix=o=>{if(o.close==='sb3')o.close='sb2';if(!LININGS.some(l=>l.id===o.lining))o.lining=DEF.lining;if(!BUTTONS.some(b=>b.id===o.button))o.button=DEF.button;if(o.lapel==='shawl')o.lapel='notch';return o};
+const fix=o=>{if(!THREADS.some(t=>t[0]===o.monoThread))o.monoThread=DEF.monoThread;if(!RCS.some(r=>r[0]===o.monoStyle))o.monoStyle=DEF.monoStyle;if(o.close==='sb3')o.close='sb2';if(!LININGS.some(l=>l.id===o.lining))o.lining=DEF.lining;if(!BUTTONS.some(b=>b.id===o.button))o.button=DEF.button;if(o.lapel==='shawl')o.lapel='notch';return o};
 try{const sv=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('suitcfg.v1')||'null');if(sv)S=fix(Object.assign({},DEF,sv))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const PLACE={id:'',b:'',i:0,col:'',brand:'',cat:'',comp:'',yarn:'',wt:'',pat:'',clr:'Navy',fc:'',avg:'#1d2333'};
@@ -1104,7 +1219,7 @@ function drawItem(x,it,env){
  if(it.t==='buckle'){x.save();const g=x.createLinearGradient(it.x,it.y,it.x+7,it.y+9);g.addColorStop(0,'#e2ddd0');g.addColorStop(.5,'#8d887d');g.addColorStop(1,'#d2ccbd');x.fillStyle=g;x.beginPath();x.roundRect(it.x,it.y,7,9,1.2);x.fill();x.fillStyle='rgba(20,18,15,.55)';x.fillRect(it.x+1.6,it.y+2.2,3.8,4.6);x.lineWidth=.4;x.strokeStyle='rgba(0,0,0,.45)';x.beginPath();x.roundRect(it.x,it.y,7,9,1.2);x.stroke();x.restore();return}
  if(it.t==='text'){x.save();x.textAlign='center';
   if(it.label){x.fillStyle='#efe9dc';x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=.4;x.fillRect(it.x-30,it.y-8,60,16);x.strokeRect(it.x-30,it.y-8,60,16);x.fillStyle='#2a2a2a';x.font='600 6.2px "Cormorant Garamond",Georgia,serif';x.fillText(it.txt,it.x,it.y+2.2)}
-  else{x.fillStyle=it.col;x.font='italic 600 15px "Cormorant Garamond",Georgia,serif';x.fillText(it.txt,it.x,it.y)}x.restore()}
+  else{x.fillStyle=it.col;x.font=rcFont(S.monoStyle,15);x.fillText(it.txt,it.x,it.y)}x.restore()}
 }
 const rcache=new Map();
 function renderSuit(c,view,cssW,cssH,slot){
@@ -1168,15 +1283,15 @@ function trimList(k,list,kind){const fams=[...new Set(list.map(o=>o.f||''))];
    :(o.f?`<img class="bt" loading="lazy" decoding="async" src="btn/t/${esc(o.id)}.png" alt="">`:`<i class="dot" data-sp="${esc(fab().id)}"></i>`);
   return `<button type="button" data-k="${k}" data-v="${esc(o.id)}" aria-pressed="${S[k]===o.id}" title="${esc(kind==='lin'?linName(o):btnName(o))}">${face}<span>${esc(o.f?o.id:o.n)}</span></button>`}).join('')}</div>`}).join('')}
 let trimTab='lining';
-function renderPanes(){
+function renderPanes(){if(S.mono)loadRC();
  const st=GROUPS.style.filter(g=>!(g[0]==='lapel'&&S.close==='mao'));
  $('pane-style').innerHTML=groups(st);
- $('pane-details').innerHTML=`<h2 class="sec">Lining &amp; buttons</h2><div class="ffor ttab" id="ttab" role="tablist"><button type="button" role="tab" data-ttab="lining" aria-pressed="${trimTab==='lining'}">Lining <small>${LININGS.length-1}</small></button><button type="button" role="tab" data-ttab="button" aria-pressed="${trimTab==='button'}">Buttons <small>${BUTTONS.length-1}</small></button></div>${trimTab==='lining'?`<div class="grp"><h3>Lining <small>${LININGS.length-1} Kutetailor linings</small></h3>${trimList('lining',LININGS,'lin')}</div>`:`<div class="grp"><h3>Buttons <small>${BUTTONS.length-1} Kutetailor buttons</small></h3>${trimList('button',BUTTONS,'btn')}</div>`}${groups(GROUPS.lining.filter(g=>!(S.close==='mao'&&g[0]==='facing')))}<h2 class="sec">Jacket</h2>${groups(GROUPS.jacket.filter(g=>!(S.close==='mao'&&['lapw','facing','stitch'].includes(g[0]))))}<h2 class="sec">Trousers</h2>${groups(GROUPS.trousers)}<h2 class="sec">Finishing</h2><div class="grp"><h3>Monogram, up to 3 letters</h3><input class="mono" type="text" id="mono" maxlength="3" value="${esc(S.mono)}" autocomplete="off" aria-label="Monogram letters"></div><div class="grp"><h3>Monogram thread</h3>${swList('monoThread',THREADS,'dot')}</div>${groups(GROUPS.finish.filter(g=>!(S.close==='mao'&&g[0]==='stitch')))}<div class="grp"><h3>Pocket square</h3>${swList('square',SQUARES,'dot')}</div>`;
+ $('pane-details').innerHTML=`<h2 class="sec">Lining &amp; buttons</h2><div class="ffor ttab" id="ttab" role="tablist"><button type="button" role="tab" data-ttab="lining" aria-pressed="${trimTab==='lining'}">Lining <small>${LININGS.length-1}</small></button><button type="button" role="tab" data-ttab="button" aria-pressed="${trimTab==='button'}">Buttons <small>${BUTTONS.length-1}</small></button></div>${trimTab==='lining'?`<div class="grp"><h3>Lining <small>${LININGS.length-1} Kutetailor linings</small></h3>${trimList('lining',LININGS,'lin')}</div>`:`<div class="grp"><h3>Buttons <small>${BUTTONS.length-1} Kutetailor buttons</small></h3>${trimList('button',BUTTONS,'btn')}</div>`}${groups(GROUPS.lining.filter(g=>!(S.close==='mao'&&g[0]==='facing')))}<h2 class="sec">Jacket</h2>${groups(GROUPS.jacket.filter(g=>!(S.close==='mao'&&['lapw','facing','stitch'].includes(g[0]))))}<h2 class="sec">Trousers</h2>${groups(GROUPS.trousers)}<h2 class="sec">Finishing</h2><div class="grp"><h3>Monogram, up to 3 letters</h3><input class="mono" type="text" id="mono" maxlength="3" value="${esc(S.mono)}" autocomplete="off" aria-label="Monogram letters"></div><div class="grp"><h3>Monogram style</h3><div class="sw rcs">${RCS.map(r=>`<button type="button" data-k="monoStyle" data-v="${r[0]}" aria-pressed="${S.monoStyle===r[0]}"><img src="fnt/${r[0].toLowerCase()}.png" alt="Sample of style ${r[0]}" loading="lazy"><span>${r[0]}</span></button>`).join('')}</div><p class="note">Each sample is from the maker's own style sheet. The preview on the suit uses a close match.</p></div><div class="grp"><h3>Monogram thread <small>${THREADS.length} colours</small></h3><div class="sw swt thr">${THREADS.map(t=>`<button type="button" data-k="monoThread" data-v="${t[0]}" aria-pressed="${S.monoThread===t[0]}" title="${esc(t[3]+' '+t[1])}"><i class="dot" style="background:${t[2]}${/^M/.test(t[3])?';background-image:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 50%,rgba(0,0,0,.25))':''}"></i><span>${t[3]}</span></button>`).join('')}</div><p class="note">${esc((THREADS.find(t=>t[0]===S.monoThread)||THREADS[0])[1])}, thread ${esc((THREADS.find(t=>t[0]===S.monoThread)||THREADS[0])[3])}</p></div>${groups(GROUPS.finish.filter(g=>!(S.close==='mao'&&g[0]==='stitch')))}<div class="grp"><h3>Pocket square</h3>${swList('square',SQUARES,'dot')}</div>`;
  document.querySelectorAll('canvas[data-lin]').forEach(cv=>{const l=LININGS.find(o=>o.id===cv.dataset.lin);const src=liningCanvas(l);cv.getContext('2d').drawImage(src,0,0,Math.min(src.width,128),Math.min(src.height,128),0,0,96,96)});
  paintSprites($('pane-details'));
  $('ffor').hidden=S.mix!=='diff';if(S.mix!=='diff')fabFor='jacket';
  document.querySelectorAll('#ffor [data-ffor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ffor===fabFor));
- const m=$('mono');if(m)m.addEventListener('input',()=>{m.value=m.value.replace(/[^a-zA-Z.&]/g,'').toUpperCase();push();S.mono=m.value;changed(false)});
+ const m=$('mono');if(m)m.addEventListener('input',()=>{loadRC();m.value=m.value.replace(/[^a-zA-Z.&]/g,'').toUpperCase();push();S.mono=m.value;changed(false)});
 }
 function fillFilters(){
  const cnt=k=>v=>FAB.filter(f=>f[k]===v).length;
@@ -1220,7 +1335,7 @@ function summaryRows(){
   ['Lining',l.p==='img'?`${linName(l)}, ${l.cm}`:l.n,'details'],
   ['Buttons',`${btnName(b)}, ${S.holes==='match'?'buttonholes matched to the cloth':'contrast buttonholes'}`,'details'],
   ['Lapel facing',label('facing',S.facing),'details'],
-  ['Monogram',S.mono?`${S.mono} in ${th[1].toLowerCase()}, ${label('monoPlace',S.monoPlace).toLowerCase()}`:'None','details'],
+  ['Monogram',S.mono?`${S.mono}, style ${S.monoStyle}, thread ${th[3]} ${th[1].toLowerCase()}, ${label('monoPlace',S.monoPlace).toLowerCase()}`:'None','details'],
   ['Edge stitching',label('stitch',S.stitch),'details'],
   ['Pocket square',sq[1],'details']
  ];
@@ -1463,7 +1578,7 @@ function rebuild(){
  }
  // monogram on lining
  if(S.mono){
-  const cv=document.createElement('canvas');cv.width=256;cv.height=128;const x=cv.getContext('2d');x.fillStyle=THREADS.find(a=>a[0]===S.monoThread)[2];x.font='600 84px "Cormorant Garamond",Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(S.mono,128,68);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=128;const x=cv.getContext('2d');x.fillStyle=(THREADS.find(a=>a[0]===S.monoThread)||THREADS[0])[2];x.font=rcFont(S.monoStyle,84);x.textAlign='center';x.textBaseline='middle';x.fillText(S.mono,128,68);
   const mm=new THREE.Mesh(new THREE.PlaneGeometry(.08,.04),new THREE.MeshBasicMaterial({map:canvasTex(cv),transparent:true}));mm.position.set(0,1.27,tp(Math.PI,1.27,.985).z+.004);suit.add(mm);
  }
  // trousers
