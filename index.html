@@ -754,12 +754,15 @@ function phLayer(key,f,l,bn,tw,th){
  const img=x.getImageData(0,0,w,h),o=img.data;
  const lc=hex2(l.p==='match'?(f.avg||'#333'):l.c),lY=lc[0]*.299+lc[1]*.587+lc[2]*.114,lq=lc.map(v=>lY+(v-lY)*.7),own=l.p!=='match';
  let LD=null;{const lt=l.p==='img'&&P.lc?liningTile(l,f):null;if(lt){const kk=P.pxcm*lt.s/CM,ts=kk<1?shrinkTile(lt.cv,kk):null,lp=document.createElement('canvas');lp.width=w;lp.height=h;const lg=lp.getContext('2d',{willReadFrequently:true}),pt=lg.createPattern(ts||lt.cv,'repeat');pt.setTransform(ts?new DOMMatrix([lt.cv.width*kk/ts.width,0,0,lt.cv.height*kk/ts.height,w/2,0]):new DOMMatrix([kk,0,0,kk,w/2,0]));lg.fillStyle=pt;lg.fillRect(0,0,w,h);LD=lg.getImageData(0,0,w,h).data;lp.width=lp.height=0}}
+ const HLK=.4;/* softer fold highlights so the suit reads as the swatch's own colour */
  const fy=hex2(f.avg||'#333'),dk=Math.min(1,Math.max(0,(76-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/56));
- for(let i=0,n=w*h;i<n;i++){const j=i*4,s=P.sh[i],r0=o[j],g0=o[j+1],b0=o[j+2];let r,g,b;
+ const CK=1-.1*Math.min(1,Math.max(0,(150-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/90));/* a flat colour reads lighter than the same colour with weave and grain, so darker cloths sit a touch deeper to look like their swatch */
+ for(let i=0,n=w*h;i<n;i++){const j=i*4,s0=P.sh[i],s=s0>1?1+(s0-1)*HLK:s0,r0=o[j],g0=o[j+1],b0=o[j+2];let r,g,b;
   if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1));r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
   else{r=r0*s;g=g0*s;b=b0*s}
   const tl=P.lc?P.lc[i]/255:0;
   if(tl>0){const v=s/P.lm;let lr,lg,lb;if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
+  if(tl<1){const q=1-(1-CK)*(1-tl);r*=q;g*=q;b*=q}
   o[j]=r>255?255:r;o[j+1]=g>255?255:g;o[j+2]=b>255?255:b;o[j+3]=P.al[i]}
  x.putImageData(img,0,0);
  P0.btns.forEach(b=>drawButton(x,b[0]*P.sx,b[1]*P.sy,b[2]*P.sx*1.1,bn,f));
