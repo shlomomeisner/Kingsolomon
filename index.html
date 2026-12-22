@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="King Solomon">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
-<meta name="claude:search" content="A made-to-measure suit configurator with a clean product-shot preview of the jacket and folded trousers drawn in the real cloth. Customers browse 1,552 real 26SS and 26FW suiting cloths by collection, mill, pattern and colour, choose the style from line drawings (front, lapel, pockets, vents, trousers), then lining, buttons and a monogram, and see the jacket from the front, back and inside. It ends with an order summary and a request form that takes no payment.">
+<meta name="claude:search" content="A made-to-measure suit configurator with a clean product-shot preview of the jacket and folded trousers drawn in the real cloth. Customers browse 1,552 real 26SS and 26FW suiting cloths by collection, mill, pattern and color, choose the style from line drawings (front, lapel, pockets, vents, trousers), then lining, buttons and a monogram, and see the jacket from the front, back and inside. It ends with an order summary and a request form that takes no payment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ header a:hover{background:var(--ink);color:#fff}
 .pic{display:flex;align-items:center;justify-content:center}.pic canvas{display:block;max-width:100%;max-height:100%}
 .gl3{position:relative;width:100%;height:100%}.gl3 canvas{width:100%!important;height:100%!important;max-width:none;max-height:none;cursor:grab;touch-action:none}.gl3hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--mut);pointer-events:none;transition:opacity .4s}.gl3hint.off{opacity:0}.gl3msg{font-size:13px;letter-spacing:.08em;color:var(--mut)}
 .sec{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;margin:8px 0 16px;padding-top:6px;border-top:1px solid var(--line)}.sec:first-child{border-top:0;padding-top:0}
-.ffor.ttab{position:sticky;top:0;z-index:3;margin-right:52px;background:#fff;box-shadow:0 -18px 0 #fff,44px -18px 0 #fff,14px 0 0 #fff}.ttab small{font-size:11px;letter-spacing:0;opacity:.6;margin-left:4px}@media(min-width:900px){.ffor.ttab{margin-right:0}}
+.ttab small{font-size:11px;letter-spacing:0;opacity:.6;margin-left:4px}@media(min-width:900px){.ffor.ttab{margin-right:0}}
 .ffor[hidden]{display:none!important}.ffor{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:0 0 18px;border-radius:2px;overflow:hidden}.ffor button{border:0;background:#fff;min-height:44px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.ffor button[aria-pressed=true]{background:var(--ink);color:#fff}
 .docket .pv{display:flex;align-items:center;justify-content:center}
 .tag{position:absolute;top:20px;left:24px;right:24px;font-size:13px;color:var(--mut);letter-spacing:.02em}
@@ -72,7 +72,7 @@ header a:hover{background:var(--ink);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:#fff;font-size:14.5px;border-radius:2px}
 .chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.sw.sw4{grid-template-columns:repeat(4,1fr);gap:8px}
 .sw button{position:relative;display:flex;flex-direction:column;gap:7px;padding:6px 6px 9px;border:1px solid var(--line);background:#fff;font-size:13px;line-height:1.3;text-align:left;border-radius:2px}
 .sw button:hover{border-color:#bdb9b0}
 .sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
@@ -155,11 +155,13 @@ footer{color:var(--mut);padding:22px max(5vw,16px) 34px;font-size:13px;font-weig
  body{padding-bottom:72px}
  .stage{height:calc(100vh - 166px);height:calc(100svh - 166px);min-height:440px}
  .pic{inset:62px 6px 50px}
- .panel{position:fixed;top:0;bottom:0;left:0;width:min(82vw,430px);z-index:40;background:#fff;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-104%);transition:transform .3s ease;border:0;box-shadow:8px 0 30px rgba(0,0,0,.14);padding:18px 18px 0}
+ .panel{position:fixed;top:0;bottom:0;left:0;width:min(100vw,520px);z-index:40;background:#fff;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-104%);transition:transform .3s ease;border:0;box-shadow:8px 0 30px rgba(0,0,0,.14);padding:18px 18px 0}
  .panel.open{transform:none}
  .panel h1,.panel .lead{display:none}
- .x{display:grid;place-items:center;position:sticky;top:0;margin:-6px -6px 4px auto;width:44px;height:44px;border:0;background:#fff;font-size:20px;z-index:4;box-shadow:0 -18px 0 #fff}
- .steps{margin-top:-44px;margin-right:44px}
+ .phead{position:sticky;top:0;z-index:8;display:flex;align-items:stretch;background:#fff;margin:-18px -18px 16px;padding:0 0 0 8px;border-bottom:1px solid var(--line)}
+ .phead .steps{flex:1;margin:0;border-bottom:0}
+ .x{display:grid;place-items:center;flex:none;width:52px;min-height:48px;border:0;background:#fff;font-size:20px;color:var(--ink)}
+ .phead{top:-18px}
  .done{display:block;position:sticky;bottom:0;background:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:18px}
  .done .btn{width:100%;min-height:52px}
  #veil{display:block;position:fixed;inset:0;background:rgba(20,20,20,.28);z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -168,7 +170,7 @@ footer{color:var(--mut);padding:22px max(5vw,16px) 34px;font-size:13px;font-weig
  .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  .dock button{border:0;background:none;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
  .dock svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
- .dock a{display:flex;align-items:center;justify-content:center;margin:12px 12px 12px 4px;background:var(--ink);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
+ .dock a,.dock .go{display:flex;align-items:center;justify-content:center;margin:12px 12px 12px 4px;min-height:0!important;background:var(--ink);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
  .fabs{grid-template-columns:minmax(0,1fr)!important;gap:20px}
  .panel .cloth{display:none}
  header a{display:none}
@@ -300,6 +302,42 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
 .ready .btn{display:inline-flex;align-items:center;text-decoration:none;background:#f3efe8;color:#151515;border-color:#f3efe8}
 @media(max-width:900px){.dhead{padding-top:44px}.dhead .back{top:14px;left:20px}}
 #fmore[hidden]{display:none}
+
+/* round 8: design page sections, cards, order screen */
+.secbar{position:sticky;top:0;z-index:7;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid var(--line);margin:0 0 20px}
+.secbar::-webkit-scrollbar{display:none}
+.secbar button{flex:1 0 auto;border:0;background:none;padding:13px 5px 11px;min-height:46px;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.secbar button[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.dsec{padding-bottom:6px}
+@media(max-width:899px){.secbar{top:calc(var(--ph,50px) - 18px);margin:0 -18px 20px;padding:0 10px}}.dsec .sec{margin-top:4px}
+h3.sub{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;letter-spacing:0;text-transform:none;margin:6px 0 14px;padding-top:12px;border-top:1px solid var(--line)}
+.tiles.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.c3 button{font-size:12.5px;padding:8px 5px 8px;gap:7px}
+.tiles button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tiles button[aria-pressed=true]::after{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.4l3.4 3.4L17.4 8.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;width:20px;height:20px;top:6px;right:6px}
+.tiles button.tx{justify-content:center;min-height:64px}
+.tiles .ic.ph.tall{aspect-ratio:3/4}
+.moreo{margin-top:10px}.moreo summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:13px;letter-spacing:.06em;color:var(--ink);border-bottom:1px solid var(--ink);margin-bottom:10px}
+.moreo summary::-webkit-details-marker{display:none}.moreo summary::after{content:"+";font-size:16px}.moreo[open] summary::after{content:"\2212"}
+.moreo summary small{font-size:11px;color:var(--mut)}
+.mprev{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;padding:18px 12px 14px;border:1px solid var(--line);background:linear-gradient(135deg,#20324c,#2b4163);border-radius:2px}
+.mprev span{line-height:1.1;min-height:38px;text-shadow:0 1px 0 rgba(0,0,0,.35)}.mprev small{font-size:11.5px;color:#d7dbe2;text-align:center}
+.rvpic{height:min(62vh,440px);position:relative;background:#f6f5f2;margin:0 0 18px}
+.rvpic canvas{display:block;margin:0 auto}
+#revList{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px 12px;align-items:baseline}#revList dt,#revList dd{margin:0}#revList dt{font-size:11.5px}#revList button{grid-column:auto;justify-self:end;margin:0;padding:4px 0 4px 6px;min-height:0}
+.terms[hidden],fieldset[hidden],#next[hidden],.done[hidden]{display:none!important}
+.terms{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 18px;padding:14px;border:1px solid var(--line)}
+.sharebox{margin:18px 0 8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.sharebox .btn{margin-top:4px}
+#orderForm{margin-top:6px}#orderForm .sec{grid-column:1/-1;margin:14px 0 0}
+#orderForm label{display:flex;flex-direction:column;gap:5px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#orderForm input,#orderForm textarea{min-height:46px;font-size:16px;letter-spacing:0;text-transform:none;padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px;font-family:inherit}
+#orderForm input:focus,#orderForm textarea:focus{border-color:var(--ink);outline:0}#orderForm textarea{min-height:92px}
+.mopt{grid-column:1/-1;display:grid;gap:8px}
+.mopt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:2px;color:var(--ink)}
+.mopt button b{font-weight:500;font-size:15px}.mopt button span{font-size:12.5px;color:var(--mut)}
+.mopt button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#bandOrder{margin-top:8px}
+@media(min-width:900px){.panel .rvpic{height:420px}}
 </style>
 </head>
 <body>
@@ -319,7 +357,7 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
   </div>
 </section>
 <section class="facts" aria-label="At a glance">
-  <div><b>1,552</b><span>cloths</span></div><div><b>341</b><span>linings</span></div><div><b>190</b><span>buttons</span></div><div><b>1</b><span>suit, cut for you</span></div>
+  <div><b>1,552</b><span>cloths</span></div><div><b id="nLin">341</b><span>linings</span></div><div><b id="nBtn">190</b><span>buttons</span></div><div><b>1</b><span>suit, cut for you</span></div>
 </section>
 <section class="looks" id="looks" aria-label="Looks">
   <div class="hd"><div><span class="eyebrow">The looks</span><h2>Start from a look</h2><p>Pick one and the cloth and cut are set for you. Change anything you like after.</p></div></div>
@@ -368,14 +406,15 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
   </section>
 
   <aside class="panel" id="panel">
-    <button type="button" class="x" id="pclose" aria-label="Close">&#10005;</button>
     <h1>Design your suit</h1>
     <p class="lead">Choose the cloth, then every detail of the cut. The picture follows each choice.</p>
-    <div class="steps" role="tablist" id="tabs">
-      <button type="button" role="tab" data-tab="fabric" aria-selected="true"><i>1</i>Fabric</button>
-      <button type="button" role="tab" data-tab="style" aria-selected="false"><i>2</i>Style</button>
-      <button type="button" role="tab" data-tab="details" aria-selected="false"><i>3</i>Details</button>
-      <button type="button" role="tab" data-tab="review" aria-selected="false"><i>4</i>Review</button>
+    <div class="phead">
+      <div class="steps" role="tablist" id="tabs">
+        <button type="button" role="tab" data-tab="fabric" aria-selected="true"><i>1</i>Fabric</button>
+        <button type="button" role="tab" data-tab="design" aria-selected="false"><i>2</i>Design</button>
+        <button type="button" role="tab" data-tab="review" aria-selected="false"><i>3</i>Order</button>
+      </div>
+      <button type="button" class="x" id="pclose" aria-label="Close">&#10005;</button>
     </div>
 
     <div class="pane" id="pane-fabric">
@@ -385,18 +424,21 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
         <label class="q">Search fabrics<input type="text" id="fq" placeholder="Navy, flannel, Super 130s, 26SU205…" autocomplete="off"></label>
         <label>Collection<select id="fcol"></select></label>
         <label>Pattern<select id="fpat"></select></label>
-        <label>Colour<select id="fclr"></select></label>
+        <label>Color<select id="fclr"></select></label>
       </div>
-      <div class="chips" id="fchips" role="group" aria-label="Colour"></div>
+      <div class="chips" id="fchips" role="group" aria-label="Color"></div>
       <p class="count" id="fcount"></p>
       <div class="fabs" id="fabrics"></div>
       <div class="more"><button type="button" class="btn g" id="fmore" hidden>Show more</button></div>
     </div>
-    <div class="pane" id="pane-style" hidden></div>
-    <div class="pane" id="pane-details" hidden></div>
+    <div class="pane" id="pane-design" hidden></div>
     <div class="pane" id="pane-review" hidden>
+      <div class="rvpic" id="rvpic"></div>
+      <h2 class="sec">Your suit</h2>
       <dl class="rev" id="revList"></dl>
-      <p class="note">When it looks right, send the request below and we'll arrange your measurements.</p>
+      <div class="terms" id="terms" hidden></div>
+      <div class="sharebox"><p class="note" id="saveNote">Your design is saved on this device, so you can close the page and come back to it.</p><button type="button" class="btn" id="shareBtn">Share this design</button><p class="note" id="shareNote" aria-live="polite"></p></div>
+      <div id="formSlot"></div>
     </div>
 
     <div class="nav">
@@ -409,9 +451,9 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
 <div id="veil"></div>
 <nav class="dock" aria-label="Design">
   <button type="button" data-open="fabric"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg>Fabric</button>
-  <button type="button" data-open="style"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/><path d="M8.4 15.6L18 4M15.6 15.6L6 4"/></svg>Style</button>
-  <button type="button" data-open="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.5l1 1-9 9-2-2zM9.5 11.5l2 2c-.6 2.6-2.4 4.4-6.5 5.5.6-3.6 2-6.6 4.5-7.5z"/></svg>Details</button>
-  <a href="#order">Order</a>
+  <button type="button" data-open="design"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="17.5" cy="17.5" r="2.6"/><path d="M8.4 15.6L18 4M15.6 15.6L6 4"/></svg>Design</button>
+  <button type="button" data-open="design" data-sec="buttons"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r="1.1"/><circle cx="14" cy="10" r="1.1"/><circle cx="10" cy="14" r="1.1"/><circle cx="14" cy="14" r="1.1"/></svg>Buttons</button>
+  <button type="button" class="go" data-open="review">Order</button>
 </nav>
 
 <section class="band" id="order">
@@ -423,20 +465,25 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
     </div>
     <div>
       <h2>Request your suit</h2>
-      <p class="lead">Tell us how to reach you. No payment is taken here.</p>
+      <p class="lead">Check every choice, then tell us how to reach you. No payment is taken here.</p>
+      <button type="button" class="btn p" data-open="review" id="bandOrder">Review and order</button>
       <form id="orderForm" novalidate>
-        <label>Full name<input id="oName" type="text" autocomplete="name" required></label>
-        <label>Phone<input id="oPhone" type="tel" autocomplete="tel"></label>
-        <label class="w">Email<input id="oEmail" type="email" autocomplete="email" required></label>
-        <label>Needed by<input id="oDate" type="date"></label>
-        <label>Measurements<select id="oFitting"><option value="fitting">Book a fitting</option><option value="send">I'll enter my measurements</option><option value="copy">Copy a suit I own</option></select></label>
-        <fieldset>
-          <legend>Your measurements, if you know them</legend>
+        <h2 class="sec">Measurements</h2>
+        <div class="mopt" role="radiogroup" aria-label="Measurements"><button type="button" role="radio" data-mo="fitting" aria-pressed="true"><b>Book a fitting</b><span>We measure you in person</span></button><button type="button" role="radio" data-mo="send" aria-pressed="false"><b>Enter my measurements</b><span>If you know them</span></button><button type="button" role="radio" data-mo="copy" aria-pressed="false"><b>Copy a suit I own</b><span>We match one that fits you well</span></button></div>
+        <select id="oFitting" hidden aria-hidden="true"><option value="fitting">Book a fitting</option><option value="send">Enter my measurements</option><option value="copy">Copy a suit I own</option></select>
+        <fieldset id="measBox" hidden>
+          <legend>Your measurements</legend>
           <label>Height<input id="oHeight" type="text" placeholder="5'10&quot;"></label>
           <label>Weight<input id="oWeight" type="text" placeholder="170 lb"></label>
           <label>Chest<input id="oChest" type="text" inputmode="decimal" placeholder="40 in"></label>
           <label>Waist<input id="oWaist" type="text" inputmode="decimal" placeholder="34 in"></label>
         </fieldset>
+        <h2 class="sec">Event date</h2>
+        <label class="w">When do you need the suit?<input id="oDate" type="date"></label>
+        <h2 class="sec">Contact details</h2>
+        <label class="w">Full name<input id="oName" type="text" autocomplete="name" required></label>
+        <label>Phone<input id="oPhone" type="tel" autocomplete="tel"></label>
+        <label>Email<input id="oEmail" type="email" autocomplete="email" required></label>
         <label class="w">Anything else<textarea id="oNotes" placeholder="A wedding in June, a wider lapel than shown, and so on"></textarea></label>
         <button type="submit" class="btn p">Review my request</button>
       </form>
@@ -450,7 +497,7 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
   </div>
 </section>
 
-<footer>Fabrics from the 26SS and 26FW season books. Colours on screen vary with your display, and the picture is a guide to the finished suit.</footer>
+<footer>Fabrics from the 26SS and 26FW season books. Colors on screen vary with your display, and the picture is a guide to the finished suit.</footer>
 
 <script>
 {
@@ -1007,51 +1054,81 @@ const THREADS=[['t101','Cream color','#dedbcc','101'],['t102','White','#dad7d1',
 const RCS=[['RC01','italic 600','\"Cormorant Garamond\"'],['RC02','400','Tinos'],['RC03','700','Arimo'],['RC04','400','\"Pinyon Script\"'],['RC05','400','\"Patrick Hand SC\"'],['RC06','400','Jost'],['RC07','600','Caveat'],['RC08','400','UnifrakturMaguntia'],['RC09','500','\"Grenze Gotisch\"'],['RC10','700','\"Crimson Pro\"'],['RC11','400','\"Sorts Mill Goudy\"'],['RC12','400','\"Gochi Hand\"']];
 const rcFont=(id,px)=>{const r=RCS.find(a=>a[0]===id)||RCS[0];return `${r[1]} ${px}px ${r[2]},Georgia,serif`};
 let rcLoaded=false;function loadRC(){if(rcLoaded)return;rcLoaded=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Caveat:wght@600&family=Crimson+Pro:wght@700&family=Gochi+Hand&family=Grenze+Gotisch:wght@500&family=Patrick+Hand+SC&family=Pinyon+Script&family=Sorts+Mill+Goudy&family=Tinos&family=UnifrakturMaguntia&display=swap';l.onload=()=>{document.fonts&&Promise.all(RCS.map(r=>document.fonts.load(rcFont(r[0],20),'ABC'))).then(()=>{try{draw();if(view==='3d'&&typeof rebuild3D==='function')rebuild3D()}catch(e){}})};document.head.appendChild(l)}
-const GROUPS={
- style:[
-  ['close','Style',[['sb1','Single-breasted 1 button'],['sb2','Single-breasted 2 buttons'],['db4','Double-breasted 4 buttons'],['db6','Double-breasted 6 buttons'],['mao','Mandarin']]],
-  ['mix','Mix & match fabrics',[['same','Same fabric'],['diff','Different trousers']]],
-  ['lapel','Lapel style',[['notch','Notch'],['peak','Peak']]]
- ],
- jacket:[
-  ['lapw','Lapel width',[['slim','Slim'],['std','Standard'],['wide','Wide']]],
-  ['fit','Fit',[['slim','Slim'],['tailored','Tailored'],['classic','Classic']]],
-  ['len','Jacket length',[['short','Short'],['regular','Regular'],['long','Long']]],
-  ['shoulder','Shoulder',[['natural','Natural'],['structured','Structured'],['roped','Roped']]],
-  ['vent','Vents',[['none','No vent'],['center','Centre vent'],['side','Side vents']]],
-  ['hip','Hip pockets',[['flap','Flap'],['slant','Slanted flap'],['jetted','Jetted'],['patch','Patch']]],
-  ['ticket','Ticket pocket',[['no','No'],['yes','Yes']]],
-  ['breast','Breast pocket',[['welt','Welt'],['patch','Patch'],['none','None']]],
-  ['sleeveN','Sleeve buttons',[['1','1'],['2','2'],['3','3'],['4','4'],['5','5']]],
-  ['sleeveSp','Sleeve button spacing',[['kiss','Kissing (touching)'],['spaced','Spaced apart']]],
-  ['cuffWork','Sleeve buttonholes',[['no','Decorative'],['yes','Working (they open)']]],
-  ['lapHole','Lapel buttonhole',[['std','Standard'],['milanese','Milanese (hand-raised)'],['none','None']]]
- ],
- trousers:[
-  ['piece','Suit',[['two','Two piece'],['three','Three piece with waistcoat']]],
-  ['vestBtn','Waistcoat buttons',[['5','5 buttons'],['6','6 buttons']]],
-  ['front','Front',[['flat','Flat front'],['pleat1','Single pleat'],['pleat2','Double pleat']]],
-  ['waist','Waist',[['loops','Belt loops'],['adjust','Side adjusters'],['braces','Brace buttons']]],
-  ['leg','Leg',[['slim','Slim'],['straight','Straight'],['wide','Wide']]],
-  ['hem','Hem',[['plain','Plain'],['turnup','Turn-up']]]
- ],
- lining:[
-  ['facing','Lapel facing',[['self','Same cloth'],['satin','Satin (evening)']]],
-  ['holes','Buttonhole thread',[['match','Matched to the cloth'],['contrast','Contrast']]]
- ],
- finish:[
-  ['stitch','Edge stitching',[['no','None'],['yes','Pick stitching']]],
-  ['monoPlace','Monogram place',[['lining','Inside lining'],['cuff','Shirt-side cuff']]]
- ]
+/* Options. Each entry: key, title, choices, extras. n = how many choices show before "More options". */
+const CONFIG={
+ extras:false,      /* jacket construction, extra trousers, vest details, lapel buttonhole color: off until the factory confirms them */
+ price:'',          /* e.g. 'From $000'. Left empty until Shlomo gives prices: nothing shows while empty */
+ delivery:'',       /* e.g. '6 to 8 weeks from your fitting' */
+ alterations:''     /* the alterations policy, in one or two sentences */
+};
+const EXTRAS=CONFIG.extras||/[?&]preview=extras/.test(location.search);
+const OPTS={
+ piece:['Suit',[['two','Two piece'],['three','Three piece (with vest)']]],
+ close:['Style',[['sb2','Single-breasted, 2 buttons'],['sb1','Single-breasted, 1 button'],['db6','Double-breasted, 6 buttons'],['db4','Double-breasted, 4 buttons'],['mao','Mandarin collar']],{n:3}],
+ lapel:['Lapel style',[['notch','Notch'],['peak','Peak']]],
+ lapw:['Lapel width',[['slim','Slim'],['std','Standard'],['wide','Wide']]],
+ fit:['Jacket fit',[['slim','Slim'],['tailored','Regular'],['classic','Relaxed']]],
+ len:['Jacket length',[['short','Short'],['regular','Regular'],['long','Long']]],
+ shoulder:['Shoulder',[['natural','Natural'],['structured','Structured'],['roped','Roped']]],
+ vent:['Vents',[['side','Side vents'],['center','Center vent'],['none','No vent']]],
+ canvas:['Construction',[['half','Half canvas'],['full','Full canvas']],{note:'Half canvas shapes the chest and lapel. Full canvas runs the whole front, for a softer drape that lasts longer.',x:1}],
+ facing:['Lapel facing',[['self','Same cloth'],['satin','Satin (evening)']]],
+ stitch:['Pick stitching',[['no','None'],['yes','Pick stitching']]],
+ hip:['Hip pockets',[['flap','Flap'],['jetted','Jetted'],['patch','Patch'],['patchflap','Patch with flap'],['none','None']],{n:3}],
+ hipAng:['Pocket angle',[['straight','Straight'],['slant','Slanted']]],
+ ticket:['Ticket pocket',[['no','No'],['yes','Yes']]],
+ breast:['Breast pocket',[['welt','Welt'],['patch','Patch'],['none','None']]],
+ inN:['Inside pockets',[['2','2'],['3','3'],['1','1'],['4','4']],{n:2}],
+ inX:['Inside extras',[['inPen','Pen pocket'],['inPhone','Phone pocket'],['inCard','Card pocket']],{multi:1,h:'pick any'}],
+ inClose:['Inside pocket closure',[['open','Open'],['button','Button'],['zip','Zip']]],
+ sleeveN:['How many',[['3','3'],['4','4'],['5','5'],['0','None'],['1','1'],['2','2']],{n:3}],
+ sleeveSp:['Sleeve button spacing',[['kiss','Kissing (overlapping)'],['touch','Touching'],['spaced','Spaced']]],
+ cuffWork:['Sleeve buttonholes',[['no','Decorative'],['yes','Working (they open)']]],
+ lastHole:['Last sleeve buttonhole in a contrast color',[['no','No'],['yes','Yes']]],
+ lapHole:['Buttonhole style',[['std','Standard'],['milanese','Milanese (hand-raised)'],['none','None']]],
+ lapHoleC:['Lapel buttonhole color',[['match','Matching'],['contrast','Contrast']],{x:1}],
+ mix:['Trouser cloth',[['same','Same as the jacket'],['diff','A different cloth']]],
+ front:['Front',[['flat','Flat front'],['pleat1','Single pleat'],['pleat2','Double pleat']]],
+ waist:['Waist',[['loops','Belt loops'],['adjust','Side adjusters'],['braces','Suspender buttons']]],
+ leg:['Leg',[['slim','Slim'],['straight','Straight'],['wide','Wide']]],
+ hem:['Hem',[['plain','Plain hem'],['turnup','Cuffed hem']]],
+ tFront:['Front pockets',[['slant','Slanted'],['straight','Straight'],['none','None']]],
+ tBack:['Back pockets',[['right','Right only'],['none','None']]],
+ extraTr:['Extra trousers',[['no','No'],['yes','Yes, a second pair']],{x:1}],
+ vestBtn:['Vest buttons',[['5','5 buttons'],['6','6 buttons']]],
+ vestLapel:['Vest lapels',[['none','None'],['notch','Notch lapels']],{x:1}],
+ vestPock:['Vest pockets',[['2','2 welt pockets'],['4','4 welt pockets']],{x:1}],
+ vestBack:['Vest back',[['lining','Lining'],['cloth','Same cloth']],{x:1}],
+ btnThick:['Button thickness',[['std','Standard'],['thick','Thick']]],
+ holes:['Buttonhole thread',[['match','Matching'],['contrast','Contrast']]],
+ monoPlace:['Monogram placement',[['lining','Inside lining'],['cuff','Sleeve cuff']]]
+};
+/* the sections of the design page, in order, and what each holds. A string is a subheading. */
+const SECS=[
+ ['jacket','Jacket',['close','lapel','lapw','fit','len','shoulder','vent','canvas','facing','stitch','Outside pockets','hip','hipAng','ticket','breast','Inside pockets','inN','inX','inClose','Sleeve buttons','sleeveN','sleeveSp','cuffWork','lastHole','@lastThread','Lapel buttonhole','lapHole','lapHoleC','@lapThread','@square']],
+ ['trousers','Trousers',['mix','front','waist','leg','hem','tFront','tBack','extraTr']],
+ ['vest','Vest',['vestBtn','vestLapel','vestPock','vestBack']],
+ ['lining','Lining',['@lining']],
+ ['buttons','Buttons',['@button','btnThick','holes','@holeThread']],
+ ['monogram','Monogram',['@mono']]
+];
+const hipK=c=>c.hip==='flap'&&c.hipAng==='slant'?'slant':c.hip==='slant'?'slant':c.hip;
+/* when an option is offered */
+const SHOWN={
+ lapel:()=>S.close!=='mao',lapw:()=>S.close!=='mao',facing:()=>S.close!=='mao',stitch:()=>S.close!=='mao',lapHole:()=>S.close!=='mao',
+ hipAng:()=>S.hip==='flap'||S.hip==='jetted',ticket:()=>S.hip!=='none',
+ lastHole:()=>S.sleeveN!=='0','@lastThread':()=>S.sleeveN!=='0'&&S.lastHole==='yes',sleeveSp:()=>+S.sleeveN>1,cuffWork:()=>S.sleeveN!=='0',
+ lapHoleC:()=>S.close!=='mao'&&S.lapHole!=='none','@lapThread':()=>EXTRAS&&S.close!=='mao'&&S.lapHole!=='none'&&S.lapHoleC==='contrast',
+ '@holeThread':()=>S.holes==='contrast'
 };
 const DEF_FAB='26SU205';
-const DEF={fabric:DEF_FAB,tfabric:DEF_FAB,mix:'same',close:'sb2',lapel:'notch',lapw:'std',fit:'tailored',len:'regular',shoulder:'natural',vent:'side',hip:'flap',ticket:'no',breast:'welt',sleeveN:'4',sleeveSp:'kiss',cuffWork:'no',lapHole:'std',piece:'two',vestBtn:'5',front:'flat',waist:'loops',leg:'straight',hem:'plain',lining:'FLLYK1780-168',button:'KNJ072',facing:'self',holes:'match',holeThread:'t138',tie:'t1',square:'s1',mono:'',monoThread:'tMG2',monoStyle:'RC02',monoPlace:'lining',stitch:'no'};
-const TABS=['fabric','style','details','review'];
+const DEF={fabric:DEF_FAB,tfabric:DEF_FAB,mix:'same',close:'sb2',lapel:'notch',lapw:'std',fit:'tailored',len:'regular',shoulder:'natural',vent:'side',hip:'flap',hipAng:'straight',ticket:'no',breast:'welt',inN:'2',inPen:'no',inPhone:'no',inCard:'no',inClose:'button',sleeveN:'4',sleeveSp:'kiss',lastHole:'no',lastThread:'t138',btnThick:'std',tFront:'slant',tBack:'right',canvas:'half',extraTr:'no',vestLapel:'none',vestPock:'2',vestBack:'lining',lapHoleC:'match',lapThread:'t138',cuffWork:'no',lapHole:'std',piece:'two',vestBtn:'5',front:'flat',waist:'loops',leg:'straight',hem:'plain',lining:'FLLYK1780-168',button:'KNJ072',facing:'self',holes:'match',holeThread:'t138',tie:'t1',square:'s1',mono:'',monoThread:'tMG2',monoStyle:'RC02',monoPlace:'lining',stitch:'no'};
+const TABS=['fabric','design','review'];
 const SHORT={sb1:'One button',sb2:'Two button',db4:'Double-breasted, four buttons',db6:'Double-breasted, six buttons',mao:'Mandarin collar'};
 let fabFor='jacket';
 const HOUSE=['Signature Flannel','Performance Wool','Elite Wool','Weighty Wool','Tweed Wool','Innovative Fiber','Fresh Fabric for Revisited','Tuxedo I','Tuxedo II','Elite Wool I','Prestige Wool','Wool & Silk','Natural Linen','Blend Wool','Coat 25L7','Coat 25F5'];
 const MILLS=['VBC','Reda','Guabello','Marzotto','Delfino'];
-const FAMS=[['Navy',c=>/navy|dark blue/i.test(c)],['Blue',c=>/blue/i.test(c)&&!/navy|dark blue/i.test(c)],['Grey',c=>/grey/i.test(c)],['Black',c=>/^black$/i.test(c)],['Brown',c=>/brown|coffee/i.test(c)],['Green',c=>/green/i.test(c)],['Light',c=>/khaki|cream|white|yellow/i.test(c)],['Rich colours',c=>/purple|wine|red|pink|orange|maroon/i.test(c)]];
+const FAMS=[['Navy',c=>/navy|dark blue/i.test(c)],['Blue',c=>/blue/i.test(c)&&!/navy|dark blue/i.test(c)],['Grey',c=>/grey/i.test(c)],['Black',c=>/^black$/i.test(c)],['Brown',c=>/brown|coffee/i.test(c)],['Green',c=>/green/i.test(c)],['Light',c=>/khaki|cream|white|yellow/i.test(c)],['Rich colors',c=>/purple|wine|red|pink|orange|maroon/i.test(c)]];
 const PAGE=30;
 
 /* ---------- state ---------- */
@@ -1059,15 +1136,16 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let FAB=[],FBY={},ROWS={},S=Object.assign({},DEF),hist=[],tab='fabric',shown=PAGE;
 const KEY='suitcfg.v2';
-const fix=o=>{if(!THREADS.some(t=>t[0]===o.monoThread))o.monoThread=DEF.monoThread;if(!RCS.some(r=>r[0]===o.monoStyle))o.monoStyle=DEF.monoStyle;if(o.close==='sb3')o.close='sb2';if(!LININGS.some(l=>l.id===o.lining))o.lining=DEF.lining;if(!BUTTONS.some(b=>b.id===o.button))o.button=DEF.button;if(o.lapel==='shawl')o.lapel='notch';if(o.cuffbtn){const m={k4:['4','kiss','no'],w4:['4','kiss','yes'],s3:['3','spaced','no']}[o.cuffbtn];if(m)[o.sleeveN,o.sleeveSp,o.cuffWork]=m;delete o.cuffbtn}if(!/^[1-5]$/.test(o.sleeveN))o.sleeveN='4';if(!THREADS.some(t=>t[0]===o.holeThread))o.holeThread=DEF.holeThread;o.mono=String(o.mono||'').replace(/[^a-zA-Z .&]/g,'').slice(0,16);return o};
+const fix=o=>{if(!THREADS.some(t=>t[0]===o.monoThread))o.monoThread=DEF.monoThread;if(!RCS.some(r=>r[0]===o.monoStyle))o.monoStyle=DEF.monoStyle;if(o.close==='sb3')o.close='sb2';if(!LININGS.some(l=>l.id===o.lining))o.lining=DEF.lining;if(!BUTTONS.some(b=>b.id===o.button))o.button=DEF.button;if(o.lapel==='shawl')o.lapel='notch';if(o.cuffbtn){const m={k4:['4','kiss','no'],w4:['4','kiss','yes'],s3:['3','spaced','no']}[o.cuffbtn];if(m)[o.sleeveN,o.sleeveSp,o.cuffWork]=m;delete o.cuffbtn}if(!/^[0-5]$/.test(o.sleeveN))o.sleeveN='4';if(o.hip==='slant'){o.hip='flap';o.hipAng='slant'}for(const k in o)if(!(k in DEF))delete o[k];else if(typeof o[k]!=='string'||o[k].length>40)o[k]=DEF[k];if(!THREADS.some(t=>t[0]===o.holeThread))o.holeThread=DEF.holeThread;o.mono=String(o.mono||'').replace(/[^a-zA-Z .&]/g,'').slice(0,16);return o};
 try{const sv=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('suitcfg.v1')||'null');if(sv)S=fix(Object.assign({},DEF,sv))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+{const qd=new URLSearchParams(location.search).get('d');if(qd){try{S=fix(Object.assign({},DEF,JSON.parse(decodeURIComponent(escape(atob(qd.replace(/-/g,'+').replace(/_/g,'/')))))));save()}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}}
 const PLACE={id:'',b:'',i:0,col:'',brand:'',cat:'',comp:'',yarn:'',wt:'',pat:'',clr:'Navy',fc:'',avg:'#1d2333'};
 const fab=()=>FBY[S.fabric]||FBY[DEF_FAB]||FAB[0]||PLACE;
 const tfab=()=>S.mix==='diff'?(FBY[S.tfabric]||fab()):fab();
 const lin=()=>LININGS.find(f=>f.id===S.lining)||LININGS[0];
 const btn=()=>BUTTONS.find(f=>f.id===S.button)||BUTTONS[0];
-const label=(k,v)=>{for(const g of Object.values(GROUPS))for(const [kk,,o] of g)if(kk===k){const x=o.find(a=>a[0]===v);if(x)return x[1]}return v};
+const label=(k,v)=>{const o=OPTS[k];const x=o&&o[1].find(a=>a[0]===v);return x?x[1]:v};
 
 /* ---------- cloth wording, from the fabric list as printed ---------- */
 const isHouse=f=>HOUSE.includes(f.col);
@@ -1157,7 +1235,7 @@ function phScaled(key,P,tw,th,sig,c){sig=sig||'';const ck=key+'|'+sig+'|'+tw+'x'
 /* ---------- photo edits: the options the photos don't show as taken are painted onto the grey shading ----------
    ai/<key>.parts.json holds clean "erase" patches (the pocket, welt, lapel hole, sleeve buttons, vents, belt loops
    painted out) and where each detail sits, in photo pixels. The chosen details are then drawn in shading greys,
-   so they take the real cloth, and coloured parts (thread, buttons, buckles, the name) go on after. */
+   so they take the real cloth, and colored parts (thread, buttons, buckles, the name) go on after. */
 const PPT={},ppP={};
 function loadParts(k){if(PPT[k]||ppP[k]||k==='inside')return;ppP[k]=1;
  fetch('ai/'+k+'.parts.json?v='+PHV).then(r=>r.ok?r.json():null).then(J=>{if(!J)return;const ks=Object.keys(J.patch||{}),imgs={};let n=0;
@@ -1166,14 +1244,14 @@ function loadParts(k){if(PPT[k]||ppP[k]||k==='inside')return;ppP[k]=1;
 const JKEYS=/^(sb|db|mao)/;
 /* what has to be painted for this style and choice (empty = the photo as taken) */
 function phSig(key,c){if(!c)return '';const P=PPT[key];
- if(JKEYS.test(key)){if(!P)return '';const s=[];if(c.hip!=='flap')s.push('h'+c.hip);if(c.ticket==='yes')s.push('t'+c.hip);if(c.breast!=='welt')s.push('b'+c.breast);if(key!=='mao'&&c.lapHole!=='std')s.push('l'+c.lapHole);return s.join(',')}
- if(key==='back'){if(!P)return '';return ['v'+c.vent,'s'+c.sleeveN+c.sleeveSp+c.cuffWork].join(',')}
+ if(JKEYS.test(key)){if(!P)return '';const s=[];if(c.hip!=='flap')s.push('h'+c.hip);if(c.ticket==='yes'&&c.hip!=='none')s.push('t'+c.hip);if(c.breast!=='welt')s.push('b'+c.breast);if(key!=='mao'&&c.lapHole!=='std')s.push('l'+c.lapHole);return s.join(',')}
+ if(key==='back'){if(!P)return '';return ['v'+c.vent,'s'+c.sleeveN+c.sleeveSp+c.cuffWork+(c.lastHole==='yes'?'L'+c.lastThread:'')].join(',')}
  if(key==='trousers'){if(!P)return '';const s=[];if(c.front!=='flat')s.push(c.front);if(c.waist!=='loops')s.push(c.waist);if(c.hem&&c.hem!=='plain')s.push(c.hem);return s.join(',')}
  return ''}
-/* the coloured things laid on after the cloth: contrast thread, sleeve buttons, waistcoat, buckles, the name */
+/* the colored things laid on after the cloth: contrast thread, sleeve buttons, waistcoat, buckles, the name */
 function phOv(key,c){if(!c)return '';const o=[];
  if(c.holes==='contrast')o.push('h'+c.holeThread);
- if(key==='back'&&PPT.back)o.push('s'+c.sleeveN+c.sleeveSp+c.cuffWork);
+ if(key==='back'&&PPT.back)o.push('s'+c.sleeveN+c.sleeveSp+c.cuffWork+(c.lastHole==='yes'?'L'+c.lastThread:''));
  if(JKEYS.test(key)&&key!=='mao'&&c.piece==='three')o.push('v'+c.vestBtn);
  if(JKEYS.test(key))o.push('l'+c.lapHole);
  if(key==='trousers'&&PPT.trousers&&c.waist!=='loops')o.push(c.waist);
@@ -1217,9 +1295,9 @@ function phSrc(key,P0,sig,c){if(!sig)return P0.im;const ck=key+'|'+sig;if(phE.ha
   const hh=q=>(Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1])+Math.hypot(q[2][0]-q[1][0],q[2][1]-q[1][1]))/2;
   if(c.hip!=='flap'){er('hipL');er('hipR')}
   [['hipL',1],['hipR',-1]].forEach(([nm,s])=>{const q=J[nm];if(!q)return;const a=q[0],b=q[1],w=Math.hypot(b[0]-a[0],b[1]-a[1]);
-   if(c.hip==='jetted')gJetted(g,a,b);else if(c.hip==='slant')gFlap(g,a,b,hh(q),s);else if(c.hip==='patch')gPatch(g,add(a,[0,1],-14),add(b,[0,1],-14),w*1.02);
-   if(c.ticket==='yes'&&nm==='hipL'){/* the ticket pocket sits above the wearer's right hip pocket */
-    const f=frame(a,b),up=c.hip==='patch'?hh(q)*.55+60:hh(q)*1.05,ta=add(add(a,f.n,-up),f.u,w*.4),tb=add(add(b,f.n,-up),f.u,-w*.02);
+   if(c.hip==='jetted')gJetted(g,a,b);else if(c.hip==='slant')gFlap(g,a,b,hh(q),s);else if(c.hip==='patch'||c.hip==='patchflap'){gPatch(g,add(a,[0,1],-14),add(b,[0,1],-14),w*1.02);if(c.hip==='patchflap')gFlap(g,add(a,[0,1],-12),add(b,[0,1],-12),hh(q)*.9,0)}
+   if(c.ticket==='yes'&&c.hip!=='none'&&nm==='hipL'){/* the ticket pocket sits above the wearer's right hip pocket */
+    const f=frame(a,b),up=/^patch/.test(c.hip)?hh(q)*.55+60:hh(q)*1.05,ta=add(add(a,f.n,-up),f.u,w*.4),tb=add(add(b,f.n,-up),f.u,-w*.02);
     if(c.hip==='jetted')gJetted(g,ta,tb);else gFlap(g,ta,tb,hh(q)*.6,c.hip==='slant'?1:0)}});
   if(c.breast!=='welt'){er('breast');const q=J.breast;if(c.breast==='patch'&&q){const a=q[0],b=q[1];gPatch(g,[a[0],a[1]+(b[1]-a[1])*.35],[b[0],b[1]],Math.hypot(b[0]-a[0],b[1]-a[1])*1.08)}}
   if(key!=='mao'&&c.lapHole!=='std'&&J.lap){er('lap');if(c.lapHole==='milanese'){const[x0,y0,x1,y1]=J.lap,a=[x0,y0],b=[x1,y1],f=frame(a,b),A=add(a,f.u,-f.L*.12),B=add(b,f.u,f.L*.12);
@@ -1247,20 +1325,20 @@ function phSrc(key,P0,sig,c){if(!sig)return P0.im;const ck=key+'|'+sig;if(phE.ha
   if(c.hem==='turnup')er('h_turnup');
  }
  phE.set(ck,cv);while(phE.size>2){const k0=phE.keys().next().value,c0=phE.get(k0);phE.delete(k0);c0.width=c0.height=0}return cv}
-function sleevePos(J,s,i,c){const o=J.sleeve[s],r=J.r*1.15,st=c.sleeveSp==='spaced'?r*3.1:r*2.05;return[o.x+o.dx*st*i,o.y+o.dy*st*i]}
-/* coloured details, drawn on the finished layer at its own size */
+function sleevePos(J,s,i,c){const o=J.sleeve[s],r=J.r*1.15,st=c.sleeveSp==='spaced'?r*3.1:c.sleeveSp==='touch'?r*2.32:r*2.05;return[o.x+o.dx*st*i,o.y+o.dy*st*i]}
+/* colored details, drawn on the finished layer at its own size */
 function phOverlay(x,key,P,P0,c,f,bn){const sx=P.sx,sy=P.sy,PP=PPT[key],J=PP&&PP.J,TH=(THREADS.find(a=>a[0]===c.holeThread)||THREADS[0])[2],ct=c.holes==='contrast';
  const L=(pts,w,col,a)=>{x.save();x.globalAlpha=a||1;x.strokeStyle=col;x.lineWidth=w*sx;x.lineCap='round';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*sx,p[1]*sy):x.moveTo(p[0]*sx,p[1]*sy));x.stroke();x.restore()};
- const keyhole=(p0,p1,w)=>{L([p0,p1],w,TH,.92);L([p0,p1],w*.28,'rgba(0,0,0,.55)')};
+ const keyhole=(p0,p1,w,col)=>{L([p0,p1],w,col||TH,.92);L([p0,p1],w*.28,'rgba(0,0,0,.55)')},LTH=(THREADS.find(a=>a[0]===c.lastThread)||THREADS[0])[2],LPH=(THREADS.find(a=>a[0]===c.lapThread)||THREADS[0])[2];
  if(JKEYS.test(key)){
   if(ct){const bs=P0.btns,isDb=/^db/.test(key);bs.forEach((b,i)=>{const r=b[2];if(isDb&&!(key==='db4_peak'?i===0:i===2))return;keyhole([b[0]+r*.75,b[1]],[b[0]+r*2.3,b[1]],r*.3)});
    const OPEN={sb2_notch:[[942,1672],[1010,1672]],sb2_peak:[[930,1665],[992,1665]],db4_peak:[[712,1686],[775,1688]],db6_peak:[[712,1686],[775,1688]]}[key];
    if(OPEN){L([add(OPEN[0],[0,1],-4),add(OPEN[1],[0,1],-4)],5,TH,.92);L([add(OPEN[0],[0,1],4),add(OPEN[1],[0,1],4)],5,TH,.92)}
-   if(J&&J.lap&&key!=='mao'&&c.lapHole!=='none'){const[x0,y0,x1,y1]=J.lap,a=[x0,y0],b=[x1,y1],fr=frame(a,b),m=c.lapHole==='milanese';const A=m?add(a,fr.u,-fr.L*.12):a,B=m?add(b,fr.u,fr.L*.12):b;keyhole(A,B,m?14:8)}}
+   if(J&&J.lap&&key!=='mao'&&c.lapHole!=='none'){const[x0,y0,x1,y1]=J.lap,a=[x0,y0],b=[x1,y1],fr=frame(a,b),m=c.lapHole==='milanese';const A=m?add(a,fr.u,-fr.L*.12):a,B=m?add(b,fr.u,fr.L*.12):b;keyhole(A,B,m?14:8,EXTRAS&&c.lapHoleC==='contrast'?LPH:0)}}
   if(c.piece==='three'&&key!=='mao'&&P.lc){/* the waistcoat buttons in the open front; the cloth itself is laid in phLayer */
    const v=vestGeo(key,P0,c);v.btns.forEach(([bx,by])=>drawButton(x,bx*sx,by*sy,v.r*sx,bn,f))}
  }
- if(key==='back'&&J){const r=J.r*1.15;['L','R'].forEach(s=>{const ox=s==='L'?-1:1;for(let i=+c.sleeveN-1;i>=0;i--){const p=sleevePos(J,s,i,c);if(ct)keyhole([p[0]+ox*r*.4,p[1]],[p[0]+ox*r*1.9,p[1]],r*.34);drawButton(x,p[0]*sx,p[1]*sy,r*sx,bn,f)}})}
+ if(key==='back'&&J){const r=J.r*1.15;['L','R'].forEach(s=>{const ox=s==='L'?-1:1;for(let i=+c.sleeveN-1;i>=0;i--){const p=sleevePos(J,s,i,c),lh=c.lastHole==='yes'&&i===+c.sleeveN-1;if(ct||lh)keyhole([p[0]+ox*r*.4,p[1]],[p[0]+ox*r*1.9,p[1]],r*.34,lh?LTH:0);drawButton(x,p[0]*sx,p[1]*sy,r*sx,bn,f)}})}
  if(key==='trousers'&&J){const yb=xx=>205-55*Math.abs(xx-652)/550;
   if(c.waist==='adjust'&&J.buckles){J.buckles.forEach(([x0,y0,x1,y1,s])=>{const X=x0*sx,Y=y0*sy,W=(x1-x0)*sx,H=(y1-y0)*sy,t=Math.max(1.5,W*.13),rr=W*.2;
    const met=(a,b)=>{const q=x.createLinearGradient(a[0],a[1],b[0],b[1]);q.addColorStop(0,'#f4f4f2');q.addColorStop(.45,'#a9aaa8');q.addColorStop(.6,'#7d7e7c');q.addColorStop(1,'#dcdcda');return q};
@@ -1290,10 +1368,10 @@ function phLayer(key,f,l,bn,tw,th,c){
  const lc=hex2(l.p==='match'?(f.avg||'#333'):l.c),lY=lc[0]*.299+lc[1]*.587+lc[2]*.114,lq=lc.map(v=>lY+(v-lY)*.7),own=l.p!=='match';
  let LD=null;{const lt=l.p==='img'&&P.lc?liningTile(l,f):null;if(lt){const kk=P.pxcm*lt.s/CM,ts=kk<1?shrinkTile(lt.cv,kk):null,lp=document.createElement('canvas');lp.width=w;lp.height=h;const lg=lp.getContext('2d',{willReadFrequently:true}),pt=lg.createPattern(ts||lt.cv,'repeat');pt.setTransform(ts?new DOMMatrix([lt.cv.width*kk/ts.width,0,0,lt.cv.height*kk/ts.height,w/2,0]):new DOMMatrix([kk,0,0,kk,w/2,0]));lg.fillStyle=pt;lg.fillRect(0,0,w,h);LD=lg.getImageData(0,0,w,h).data;lp.width=lp.height=0}}
  let VM=null;if(c&&c.piece==='three'&&JKEYS.test(key)&&key!=='mao'&&P.lc){const v=vestGeo(key,P0,c);VM=new Uint8Array(w*h);for(let yy=0;yy<h;yy++){const ys=yy/P.sy;if(ys>v.yTop+v.r*1.2)break;for(let xx=0;xx<w;xx++){const i=yy*w+xx;if(!P.lc[i])continue;const xs=xx/P.sx,hw=Math.max(0,(v.vy-ys)*.2),dx=Math.abs(xs-v.cx);VM[i]=dx<hw?2:dx<hw+10?3:1}}}
- const HLK=.4;/* softer fold highlights so the suit reads as the swatch's own colour */
+ const HLK=.4;/* softer fold highlights so the suit reads as the swatch's own color */
  const fy=hex2(f.avg||'#333'),dk=Math.min(1,Math.max(0,(76-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/56));
- const CK=1-.05*Math.min(1,Math.max(0,(150-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/90));/* a flat colour reads lighter than the same colour with weave and grain, so darker cloths sit a touch deeper to look like their swatch */
- const fY=fy[0]*.299+fy[1]*.587+fy[2]*.114,LT=Math.min(1,Math.max(0,(fY-135)/85)),DKK=1-.38*LT,HLK2=HLK*(1-.35*LT);/* light cloths: gentler shadows and highlights, so the suit keeps the swatch's own colour and seams read as soft shadow, not dirt */
+ const CK=1-.05*Math.min(1,Math.max(0,(150-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/90));/* a flat color reads lighter than the same color with weave and grain, so darker cloths sit a touch deeper to look like their swatch */
+ const fY=fy[0]*.299+fy[1]*.587+fy[2]*.114,LT=Math.min(1,Math.max(0,(fY-135)/85)),DKK=1-.38*LT,HLK2=HLK*(1-.35*LT);/* light cloths: gentler shadows and highlights, so the suit keeps the swatch's own color and seams read as soft shadow, not dirt */
  for(let i=0,n=w*h;i<n;i++){const j=i*4,s0=P.sh[i],s=s0>1?1+(s0-1)*HLK2:1-(1-s0)*DKK,r0=o[j],g0=o[j+1],b0=o[j+2];let r,g,b;
   if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1));r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
   else{r=r0*s;g=g0*s;b=b0*s}
@@ -1417,7 +1495,7 @@ function tileFor(f){
 /* the book photos of blue cloths come out a little violet and over-bright on screen: pull navy and blue
    cloths toward a true navy hue (about 222 degrees) and calm the strongest ones, keeping the weave as it is */
 function trueNavy(cv,f){
- return cv; /* the suit now keeps the swatch's own colour, so the two match */
+ return cv; /* the suit now keeps the swatch's own color, so the two match */
  if(!/^(Navy|Blue|Dark Blue|Light Blue)$/.test(f.clr||''))return cv;
  const w=cv.width,h=cv.height,g=cv.getContext('2d',{willReadFrequently:true}),img=g.getImageData(0,0,w,h),d=img.data,n=w*h;
  let r=0,gg=0,b=0;for(let i=0;i<n;i++){r+=d[i*4];gg+=d[i*4+1];b+=d[i*4+2]}r/=n;gg/=n;b/=n;
@@ -1514,7 +1592,7 @@ function build(c,view,noT){
   const{X,sx,cuffY}=g;
   part('sleeve'+(s>0?'R':'L'),sleeveD(g,s,c),'cloth',{sh:'body',drop:.16,folds:[[`M${pt([X(s,sx-4),262])} q${s*12} -5 ${s*24} 1`,3,.1],[`M${pt([X(s,sx-6),276])} q${s*10} -3 ${s*18} 3`,2.5,.07],[`M${pt([X(s,sx-12),150])} Q${pt([X(s,sx-6),200])} ${pt([X(s,sx-9),240])}`,5,.07]]});
   line(`M${pt([X(s,sx+15),g.sy+46])} C${pt([X(s,sx+21),200])} ${pt([X(s,sx+29),300])} ${pt([X(s,sx+34),cuffY-30])}`,{w:.5,a:.12});
-  const nb=+c.sleeveN||4,sp=c.sleeveSp==='spaced'?9:6.3,r=2.9;
+  const nb=c.sleeveN==null?4:+c.sleeveN,sp=c.sleeveSp==='spaced'?9:c.sleeveSp==='touch'?7.1:6.3,r=2.9;
   for(let i=0;i<nb;i++){const y=cuffY-9-i*sp,xo=sx+38-((cuffY-9-y)*.1);btn(X(s,xo),y,r)}
  });
  const ty=t=>{const tg=trouserG(c);return tg};
@@ -1556,8 +1634,9 @@ function build(c,view,noT){
    if(c.hip==='flap'){line(`M${r1(x-26)} ${y+1.2} L${r1(x+26)} ${y+1.2}`,{w:1.6,a:.6});part('flap'+(s>0?'R':'L'),`M${r1(x-26)} ${y} L${r1(x+26)} ${y} L${r1(x+26.5)} ${y+15} Q${r1(x+26.5)} ${y+18} ${r1(x+23)} ${y+18} L${r1(x-23)} ${y+18} Q${r1(x-26.5)} ${y+18} ${r1(x-26.5)} ${y+15}Z`,'cloth',{sh:'small',drop:.34})}
    if(c.hip==='slant'){const k=s*-5;line(`M${r1(x-26)} ${r1(y+1.2-k)} L${r1(x+26)} ${r1(y+1.2+k)}`,{w:1.6,a:.6});part('flap'+(s>0?'R':'L'),`M${r1(x-26)} ${r1(y-k)} L${r1(x+26)} ${r1(y+k)} L${r1(x+26.5)} ${r1(y+k+16)} Q${r1(x+26.5)} ${r1(y+k+19)} ${r1(x+23)} ${r1(y+k+19)} L${r1(x-23)} ${r1(y-k+19)} Q${r1(x-26.5)} ${r1(y-k+19)} ${r1(x-26.5)} ${r1(y-k+16)}Z`,'cloth',{sh:'small',drop:.34})}
    if(c.hip==='jetted'){part('jet'+(s>0?'R':'L'),rect(x-25,y+2,50,3.6,1),'slit',{sh:'none'});line(`M${r1(x-25)} ${y+3.8} L${r1(x+25)} ${y+3.8}`,{w:.5,a:.4})}
-   if(c.hip==='patch'){part('patch'+(s>0?'R':'L'),rect(x-30,y-6,60,48,7),'cloth',{sh:'small',drop:.22});line(rect(x-27,y-3,54,42,5),{w:.5,a:.4,dash:[1.6,1.4]})}
-   if(c.ticket==='yes'&&s<0){const tx=x+2,tY=y-24;if(c.hip==='jetted')part('ticketJ',rect(tx-18,tY+2,36,3.2,1),'slit',{sh:'none'});else part('ticket',`M${r1(tx-18)} ${tY} L${r1(tx+18)} ${tY} L${r1(tx+18.5)} ${tY+11} Q${r1(tx+18.5)} ${tY+13} ${r1(tx+16)} ${tY+13} L${r1(tx-16)} ${tY+13} Q${r1(tx-18.5)} ${tY+13} ${r1(tx-18.5)} ${tY+11}Z`,'cloth',{sh:'small',drop:.3})}
+   if(c.hip==='patch'||c.hip==='patchflap'){part('patch'+(s>0?'R':'L'),rect(x-30,y-6,60,48,7),'cloth',{sh:'small',drop:.22});line(rect(x-27,y-3,54,42,5),{w:.5,a:.4,dash:[1.6,1.4]})}
+   if(c.hip==='patchflap'){part('pflap'+(s>0?'R':'L'),`M${r1(x-30)} ${y-6} L${r1(x+30)} ${y-6} L${r1(x+30)} ${y+10} Q${r1(x+30)} ${y+13} ${r1(x+27)} ${y+13} L${r1(x-27)} ${y+13} Q${r1(x-30)} ${y+13} ${r1(x-30)} ${y+10}Z`,'cloth',{sh:'small',drop:.3})}
+   if(c.ticket==='yes'&&c.hip!=='none'&&s<0){const tx=x+2,tY=y-24;if(c.hip==='jetted')part('ticketJ',rect(tx-18,tY+2,36,3.2,1),'slit',{sh:'none'});else part('ticket',`M${r1(tx-18)} ${tY} L${r1(tx+18)} ${tY} L${r1(tx+18.5)} ${tY+11} Q${r1(tx+18.5)} ${tY+13} ${r1(tx+16)} ${tY+13} L${r1(tx-16)} ${tY+13} Q${r1(tx-18.5)} ${tY+13} ${r1(tx-18.5)} ${tY+11}Z`,'cloth',{sh:'small',drop:.3})}
   });
   const bx=g.X(1,76),by=150;
   if(c.breast==='welt'){
@@ -1683,7 +1762,7 @@ function renderDetail(c,cv,W,H){const key=phKey(c),PJ=PHD[key];if(!PJ)return fal
  const cw=.74,ch=cw*PJ.w*H/W/PJ.h,cy=Math.min(.06,1-ch),s=Math.min(1,W/(cw*PJ.w)),jw=Math.round(PJ.w*s),jh=Math.round(PJ.h*s);
  const J=phLayer(key,f,l,bn,jw,jh,c);if(!J)return false;const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
  x.drawImage(J,(1-cw)/2*jw,cy*jh,cw*jw,ch*jh,0,0,W,H);return true}
-function renderSuit(c,view,cssW,cssH,slot){
+function renderSuit(c,view,cssW,cssH,slot){c=Object.assign({},c,{hip:hipK(c)});
  const vb=view==='detail'?VB.detail:VB.main,v=view==='detail'?'front':view,dpr0=Math.min(MOB?4:6,Math.max(3,(window.devicePixelRatio||1)*2));
  const k0=Math.max(.2,Math.min(cssW/vb[2],cssH/vb[3])),area=vb[2]*vb[3]*k0*k0,dpr=Math.min(dpr0,Math.sqrt((MOB?4.5e6:8.5e6)*CAPK/Math.max(1,area))),k=k0*dpr,W=Math.round(vb[2]*k),H=Math.round(vb[3]*k);
  const f=FBY[c.fabric]||fab(),tf=c.mix==='diff'?(FBY[c.tfabric]||f):f;
@@ -1730,39 +1809,74 @@ const ICON={ /* which part of the line drawing each option picture shows */
  holes:{box:'150 200 100 130'},piece:{box:'86 8 228 340'},vestBtn:{box:'86 8 228 340'},front:{box:'250 480 140 120'},waist:{box:'250 480 140 156'},
  leg:{box:'16 476 380 196'},hem:{box:'16 476 380 196'}
 };
-const OPH=new Set(['vestBtn_5','vestBtn_6','sleeveN_1','sleeveN_2','sleeveN_3','sleeveN_4','sleeveN_5','sleeveSp_kiss','sleeveSp_spaced','cuffWork_no','cuffWork_yes','lapHole_std','lapHole_none','lapHole_milanese','hip_slant','breast_none','breast_patch','breast_welt','facing_satin','facing_self','front_flat','front_pleat1','front_pleat2','hem_plain','hem_turnup','hip_flap','hip_jetted','hip_patch','holes_contrast','holes_match','leg_slim','leg_straight','leg_wide','piece_three','piece_two','stitch_no','stitch_yes','ticket_no','ticket_yes','vent_center','vent_none','vent_side','waist_adjust','waist_braces','waist_loops']);/* option photos in opt/ */
-const icon=(k,v)=>{if(OPH.has(k+'_'+v))return `<span class="ic ph" aria-hidden="true"><img src="opt/${k}_${v}.jpg" alt="" loading="lazy"></span>`;const ic=ICON[k];if(!ic)return '';const c=Object.assign({},S,{[k]:v});if(k==='lapel'&&g_mao())c.close='sb2';return `<span class="ic" aria-hidden="true">${lineArt(c,ic.view||'front',ic.box,k==='mix'&&v==='diff')}</span>`};
+const OPH=new Set(['breast_none','breast_patch','breast_welt','btnThick_std','btnThick_thick','cuffWork_no','cuffWork_yes','facing_satin','facing_self','front_flat','front_pleat1','front_pleat2','hem_plain','hem_turnup','hipAng_slant','hipAng_straight','hip_flap','hip_jetted','hip_none','hip_patch','hip_patchflap','hip_slant','holes_contrast','holes_match','inCard_yes','inClose_button','inClose_open','inClose_zip','inN_1','inN_2','inN_3','inN_4','inPen_yes','inPhone_yes','lapHole_milanese','lapHole_none','lapHole_std','lastHole_no','lastHole_yes','leg_slim','leg_straight','leg_wide','piece_three','piece_two','sleeveN_0','sleeveN_1','sleeveN_2','sleeveN_3','sleeveN_4','sleeveN_5','sleeveSp_kiss','sleeveSp_spaced','sleeveSp_touch','stitch_no','stitch_yes','tBack_none','tBack_right','tFront_none','tFront_slant','tFront_straight','ticket_no','ticket_yes','vent_center','vent_none','vent_side','vestBtn_5','vestBtn_6','waist_adjust','waist_braces','waist_loops']);/* option photos in opt/ */
+const icon=(k,v)=>{if(OPH.has(k+'_'+v))return `<span class="ic ph${k==='leg'?' tall':''}" aria-hidden="true"><img src="opt/${k}_${v}.jpg" alt="" loading="lazy"></span>`;const ic=ICON[k];if(!ic)return '';const c=Object.assign({},S,{[k]:v});if(k==='lapel'&&g_mao())c.close='sb2';return `<span class="ic" aria-hidden="true">${lineArt(c,ic.view||'front',ic.box,k==='mix'&&v==='diff')}</span>`};
 const g_mao=()=>S.close==='mao';
 function chips(k,opts){return `<div class="chips">${opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${esc(t)}</button>`).join('')}</div>`}
-function tiles(k,opts){return `<div class="tiles">${opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${icon(k,v)}<span>${esc(t)}</span></button>`).join('')}</div>`}
+function tiles(k,opts,multi){const n=opts.length;return `<div class="tiles ${n===2||n===4?'c2':'c3'}">${opts.map(([v,t])=>{const on=multi?S[v]==='yes':S[k]===v,ic=multi?icon(v,'yes'):icon(k,v);return `<button type="button" ${multi?`data-tog="${v}"`:`data-k="${k}" data-v="${v}"`} aria-pressed="${on}"${ic?'':' class="tx"'}>${ic}<span>${esc(t)}</span></button>`}).join('')}</div>`}
+const OPENMORE=new Set();
+function grp(k){const d=OPTS[k];if(!d)return '';const [t,o,x={}]=d;if(x.x&&!EXTRAS)return '';if(SHOWN[k]&&!SHOWN[k]())return '';
+ const n=x.n||o.length,common=o.slice(0,n),more=o.slice(n),open=OPENMORE.has(k)||more.some(a=>a[0]===S[k]);
+ return `<div class="grp" id="g-${k}"><h3>${esc(t)}${x.h?` <small>${esc(x.h)}</small>`:''}</h3>${tiles(k,common,x.multi)}${more.length?`<details class="moreo" data-more="${k}"${open?' open':''}><summary>More options <small>${more.length}</small></summary>${tiles(k,more,x.multi)}</details>`:''}${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`}
+/* the long lists (linings, buttons): the first few, then every one under More options */
+function trimShort(k,list,kind,noun){const real=list.filter(o=>o.f),top=real.slice(0,8),sel=real.find(o=>o.id===S[k]);if(sel&&!top.includes(sel))top.unshift(sel),top.pop();
+ return `<div class="grp" id="g-${k}"><h3>${noun} <small>${real.length} to choose from</small></h3>${trimList(k,top,kind,1)}<details class="moreo big" data-more="${k}"${OPENMORE.has(k)?' open':''}><summary>All ${real.length} ${noun.toLowerCase()}</summary>${trimList(k,list,kind)}</details></div>`}
+function monoBlock(){const th=THREADS.find(t=>t[0]===S.monoThread)||THREADS[0],rc=RCS.find(r=>r[0]===S.monoStyle)||RCS[0];
+ return `<div class="grp" id="g-mono"><h3>Your initials <small>up to 3 letters, or a name up to 16</small></h3><input class="mono" type="text" id="mono" maxlength="16" value="${esc(S.mono)}" autocomplete="off" autocapitalize="characters" placeholder="e.g. SM" aria-label="Initials to sew inside">
+ <div class="mprev" id="mprev" aria-live="polite"><span style="font:${rc[1]} 34px ${rc[2].replace(/"/g,"'")};color:${th[2]}">${esc(S.mono||'ABC')}</span><small>${S.mono?'Preview':'Sample'} · style ${rc[0]} · ${esc(th[1].toLowerCase())} thread · ${esc(label('monoPlace',S.monoPlace).toLowerCase())}</small></div></div>
+ ${grp('monoPlace')}
+ <div class="grp"><h3>Monogram style</h3><div class="sw rcs">${RCS.map(r=>`<button type="button" data-k="monoStyle" data-v="${r[0]}" aria-pressed="${S.monoStyle===r[0]}"><img src="fnt/${r[0].toLowerCase()}.png" alt="Sample of style ${r[0]}" loading="lazy"><span>${r[0]}</span></button>`).join('')}</div><p class="note">Each sample is from the maker's own style sheet. The preview uses a close match.</p></div>
+ <div class="grp"><h3>Monogram thread color <small>${THREADS.length} colors</small></h3>${threadSw('monoThread')}</div>`}
+function part(it){
+ if(it[0]!=='@')return OPTS[it]?grp(it):`<h3 class="sub">${esc(it)}</h3>`;
+ if(SHOWN[it]&&!SHOWN[it]())return '';
+ const k=it.slice(1);
+ if(k==='lining')return trimShort('lining',LININGS,'lin','Linings');
+ if(k==='button')return trimShort('button',BUTTONS,'btn','Buttons');
+ if(k==='mono')return monoBlock();
+ if(k==='square')return `<div class="grp" id="g-square"><h3>Pocket square</h3>${swList('square',SQUARES,'dot')}</div>`;
+ const tt={holeThread:'Buttonhole thread color',lastThread:'Contrast buttonhole color',lapThread:'Lapel buttonhole color'}[k];
+ return `<div class="grp" id="g-${k}"><h3>${tt} <small>${THREADS.length} colors</small></h3>${threadSw(k)}</div>`}
+function secOn(id){return id!=='vest'||S.piece==='three'}
 function groups(list){return list.map(([k,t,o])=>`<div class="grp"><h3>${esc(t)}</h3>${ICON[k]?tiles(k,o):chips(k,o)}</div>`).join('')}
-function swList(k,list,kind){return `<div class="sw">${list.map(o=>{const id=o.id||o[0],c=o.c||o[2]||'transparent';
+function swList(k,list,kind){return `<div class="sw${list.length===4?' sw4':''}">${list.map(o=>{const id=o.id||o[0],c=o.c||o[2]||'transparent';
  const face=kind==='lin'?`<canvas width="96" height="96" data-lin="${id}"></canvas>`:id==='b7'?`<i class="dot" data-sp="${esc(fab().id)}"></i>`:kind==='btn'||kind==='dot'?`<i class="dot" style="background:${c}${kind==='btn'?`;background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,${o.m?.6:.3}),rgba(255,255,255,0) 50%,rgba(0,0,0,.25))`:''}"></i>`:`<i style="background:${c}"></i>`;
  return `<button type="button" data-k="${k}" data-v="${id}" aria-pressed="${S[k]===id}">${face}${esc(o.n||o[1])}</button>`}).join('')}</div>`}
 /* the real Kutetailor linings and buttons, grouped as in their trims book */
-function trimList(k,list,kind){const fams=[...new Set(list.map(o=>o.f||''))];const sl=t=>k+'-'+t.toLowerCase().replace(/[^a-z]+/g,'-');
- return (fams.filter(Boolean).length>1?`<div class="jump">${fams.filter(Boolean).map(fm=>`<button type="button" data-jump="${sl(fm)}">${esc(fm)}</button>`).join('')}</div>`:'')+fams.map(fm=>{const items=list.filter(o=>(o.f||'')===fm);return `${fm?`<h4 class="tfam" id="${sl(fm)}">${esc(fm)}<span>${items.length}</span></h4>`:''}<div class="sw swt">${items.map(o=>{
+function trimList(k,list,kind,flat){const fams=flat?['']:[...new Set(list.map(o=>o.f||''))];const sl=t=>k+'-'+t.toLowerCase().replace(/[^a-z]+/g,'-');
+ return (fams.filter(Boolean).length>1?`<div class="jump">${fams.filter(Boolean).map(fm=>`<button type="button" data-jump="${sl(fm)}">${esc(fm)}</button>`).join('')}</div>`:'')+fams.map(fm=>{const items=flat?list:list.filter(o=>(o.f||'')===fm);return `${fm?`<h4 class="tfam" id="${sl(fm)}">${esc(fm)}<span>${items.length}</span></h4>`:''}<div class="sw swt">${items.map(o=>{
   const face=kind==='lin'?(o.p==='img'?`<img loading="lazy" decoding="async" src="lin/${esc(o.id)}.jpg" alt="" style="background:${o.c}">`:`<canvas width="96" height="96" data-lin="${o.id}"></canvas>`)
    :(o.f?`<img class="bt" loading="lazy" decoding="async" src="btn/t/${esc(o.id)}.png" alt="">`:`<i class="dot" data-sp="${esc(fab().id)}"></i>`);
   return `<button type="button" data-k="${k}" data-v="${esc(o.id)}" aria-pressed="${S[k]===o.id}" title="${esc(kind==='lin'?linName(o):btnName(o))}">${face}<span>${esc(o.f?o.id:o.n)}</span></button>`}).join('')}</div>`}).join('')}
 const threadSw=k=>`<div class="sw swt thr">${THREADS.map(t=>`<button type="button" data-k="${k}" data-v="${t[0]}" aria-pressed="${S[k]===t[0]}" title="${esc(t[3]+' '+t[1])}"><i class="dot" style="background:${t[2]}${/^M/.test(t[3])?';background-image:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 50%,rgba(0,0,0,.25))':''}"></i><span>${t[3]}</span></button>`).join('')}</div><p class="note">${esc((THREADS.find(t=>t[0]===S[k])||THREADS[0])[1])}, thread ${esc((THREADS.find(t=>t[0]===S[k])||THREADS[0])[3])}</p>`;
-let trimTab='lining';
 function renderPanes(){if(S.mono)loadRC();
- const st=GROUPS.style.filter(g=>!(g[0]==='lapel'&&S.close==='mao'));
- $('pane-style').innerHTML=groups(st);
- $('pane-details').innerHTML=`<h2 class="sec">Lining &amp; buttons</h2><div class="ffor ttab" id="ttab" role="tablist"><button type="button" role="tab" data-ttab="lining" aria-pressed="${trimTab==='lining'}">Lining <small>${LININGS.length-1}</small></button><button type="button" role="tab" data-ttab="button" aria-pressed="${trimTab==='button'}">Buttons <small>${BUTTONS.length-1}</small></button></div>${trimTab==='lining'?`<div class="grp"><h3>Lining <small>${LININGS.length-1} Kutetailor linings</small></h3>${trimList('lining',LININGS,'lin')}</div>`:`<div class="grp"><h3>Buttons <small>${BUTTONS.length-1} Kutetailor buttons</small></h3>${trimList('button',BUTTONS,'btn')}</div>`}${groups(GROUPS.lining.filter(g=>!(S.close==='mao'&&g[0]==='facing')))}${S.holes==='contrast'?`<div class="grp"><h3>Buttonhole thread colour <small>${THREADS.length} colours</small></h3>${threadSw('holeThread')}</div>`:''}<h2 class="sec">Jacket</h2>${groups(GROUPS.jacket.filter(g=>!(S.close==='mao'&&['lapw','facing','stitch','lapHole'].includes(g[0]))))}<h2 class="sec">Trousers</h2>${groups(GROUPS.trousers.filter(g=>!(g[0]==='vestBtn'&&S.piece!=='three')))}<h2 class="sec">Finishing</h2><div class="grp"><h3>Your name or initials <small>up to 16 letters, sewn inside</small></h3><input class="mono" type="text" id="mono" maxlength="16" value="${esc(S.mono)}" autocomplete="off" autocapitalize="words" aria-label="Name or initials to sew inside"></div><div class="grp"><h3>Monogram style</h3><div class="sw rcs">${RCS.map(r=>`<button type="button" data-k="monoStyle" data-v="${r[0]}" aria-pressed="${S.monoStyle===r[0]}"><img src="fnt/${r[0].toLowerCase()}.png" alt="Sample of style ${r[0]}" loading="lazy"><span>${r[0]}</span></button>`).join('')}</div><p class="note">Each sample is from the maker's own style sheet. The preview on the suit uses a close match.</p></div><div class="grp"><h3>Monogram thread <small>${THREADS.length} colours</small></h3><div class="sw swt thr">${THREADS.map(t=>`<button type="button" data-k="monoThread" data-v="${t[0]}" aria-pressed="${S.monoThread===t[0]}" title="${esc(t[3]+' '+t[1])}"><i class="dot" style="background:${t[2]}${/^M/.test(t[3])?';background-image:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,0) 50%,rgba(0,0,0,.25))':''}"></i><span>${t[3]}</span></button>`).join('')}</div><p class="note">${esc((THREADS.find(t=>t[0]===S.monoThread)||THREADS[0])[1])}, thread ${esc((THREADS.find(t=>t[0]===S.monoThread)||THREADS[0])[3])}</p></div>${groups(GROUPS.finish.filter(g=>!(S.close==='mao'&&g[0]==='stitch')))}<div class="grp"><h3>Pocket square</h3>${swList('square',SQUARES,'dot')}</div>`;
+ const pane=$('pane-design'),y=panel.scrollTop;
+ pane.innerHTML=`<div class="grp" id="g-piece"><h3>Suit</h3>${tiles('piece',OPTS.piece[1])}</div>
+ <nav class="secbar" id="secbar" aria-label="Sections">${SECS.filter(([id])=>secOn(id)).map(([id,t])=>`<button type="button" data-sec="${id}" aria-current="false">${t}</button>`).join('')}</nav>
+ ${SECS.filter(([id])=>secOn(id)).map(([id,t,items])=>`<section class="dsec" id="sec-${id}"><h2 class="sec">${t}</h2>${items.map(part).join('')}</section>`).join('')}`;
  document.querySelectorAll('canvas[data-lin]').forEach(cv=>{const l=LININGS.find(o=>o.id===cv.dataset.lin);const src=liningCanvas(l);cv.getContext('2d').drawImage(src,0,0,Math.min(src.width,128),Math.min(src.height,128),0,0,96,96)});
- paintSprites($('pane-details'));
+ paintSprites(pane);
  $('ffor').hidden=S.mix!=='diff';if(S.mix!=='diff')fabFor='jacket';
  document.querySelectorAll('#ffor [data-ffor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ffor===fabFor));
- const m=$('mono');if(m)m.addEventListener('input',()=>{loadRC();m.value=m.value.replace(/[^a-zA-Z .&]/g,'').replace(/^ +/,'').replace(/  +/g,' ').slice(0,16);if(m.value.length<=3)m.value=m.value.toUpperCase();push();S.mono=m.value;if(view!=='inside'&&view!=='3d'&&S.monoPlace==='lining')setView('inside');changed(false)});
+ const m=$('mono');if(m)m.addEventListener('input',()=>{loadRC();m.value=m.value.replace(/[^a-zA-Z .&]/g,'').replace(/^ +/,'').replace(/  +/g,' ').slice(0,16);if(m.value.length<=3)m.value=m.value.toUpperCase();push();S.mono=m.value;
+  const mp=$('mprev');if(mp){mp.firstElementChild.textContent=S.mono||'ABC';mp.lastElementChild.textContent=mp.lastElementChild.textContent.replace(/^(Preview|Sample)/,S.mono?'Preview':'Sample')}
+  if(view!=='inside'&&view!=='3d'&&S.monoPlace==='lining')setView('inside');changed(false)});
+ panel.scrollTop=y;spy();
 }
+/* the section tabs follow the scroll */
+function scroller(){return matchMedia('(max-width:899px)').matches?panel:null}
+function spy(){const bar=$('secbar');if(!bar||tab!=='design')return;const top=bar.getBoundingClientRect().bottom+12;let cur=null;
+ document.querySelectorAll('.dsec').forEach(sec=>{if(sec.getBoundingClientRect().top<=top)cur=sec.id.slice(4)});cur=cur||'jacket';
+ bar.querySelectorAll('[data-sec]').forEach(b=>{const on=b.dataset.sec===cur;if((b.getAttribute('aria-current')==='true')!==on){b.setAttribute('aria-current',on);if(on)bar.scrollTo({left:b.offsetLeft-bar.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}})}
+function goSec(id){const el=$(id.startsWith('g-')?id:'sec-'+id);if(!el)return;const bar=$('secbar'),hb=bar?bar.getBoundingClientRect().bottom:0,sc=scroller();
+ if(sc)sc.scrollTo({top:sc.scrollTop+el.getBoundingClientRect().top-(hb-sc.getBoundingClientRect().top)-(id.startsWith('g-')?14:0)+(id.startsWith('g-')?0:1),behavior:'smooth'});
+ else scrollTo({top:scrollY+el.getBoundingClientRect().top-hb+1,behavior:'smooth'})}
 function fillFilters(){
  const cnt=k=>v=>FAB.filter(f=>f[k]===v).length;
  $('fcol').innerHTML=`<option value="">All collections</option><optgroup label="House collections">${HOUSE.filter(c=>FAB.some(f=>f.col===c)).map(c=>`<option>${esc(c)}</option>`).join('')}</optgroup><optgroup label="Mill cloths">${MILLS.filter(c=>FAB.some(f=>f.col===c)).map(c=>`<option>${esc(c)}</option>`).join('')}</optgroup>`;
  const pats=[...new Set(FAB.map(f=>f.pat).filter(Boolean))].sort((a,b)=>cnt('pat')(b)-cnt('pat')(a));
  $('fpat').innerHTML=`<option value="">Any pattern</option>${pats.map(p=>`<option>${esc(p)}</option>`).join('')}`;
- $('fclr').innerHTML=`<option value="">Any colour</option>${FAMS.map(([n])=>`<option>${esc(n)}</option>`).join('')}`;
+ $('fclr').innerHTML=`<option value="">Any color</option>${FAMS.map(([n])=>`<option>${esc(n)}</option>`).join('')}`;
 }
 function filtered(){
  const q=$('fq').value.trim().toLowerCase(),col=$('fcol').value,pat=$('fpat').value,fam=FAMS.find(a=>a[0]===$('fclr').value);
@@ -1786,38 +1900,45 @@ function renderCloth(){
 function summaryRows(){
  const f=fab(),l=lin(),b=btn();
  const sq=SQUARES.find(a=>a[0]===S.square)||SQUARES[0],th=THREADS.find(a=>a[0]===S.monoThread)||THREADS[0];
+ const tn=k=>(t=>t[1].toLowerCase()+' thread '+t[3])(THREADS.find(a=>a[0]===S[k])||THREADS[0]);
+ const lo=(k)=>label(k,S[k]).toLowerCase();
+ const inx=[['inPen','pen'],['inPhone','phone'],['inCard','card']].filter(([k])=>S[k]==='yes').map(a=>a[1]);
  return [
+  ['Suit',label('piece',S.piece),'g-piece'],
   ['Cloth',`${fname(f)}, ${ffrom(f)}, ${f.id}${f.fc?' (mill ref '+f.fc+')':''}${f.comp?', '+fcomp(f.comp):''}`,'fabric'],
   ...(S.mix==='diff'?[['Trouser cloth',(t=>`${fname(t)}, ${ffrom(t)}, ${t.id}${t.fc?' (mill ref '+t.fc+')':''}`)(tfab()),'fabric']]:[]),
-  ['Jacket',S.close==='mao'?'Mandarin collar, five buttons':`${label('close',S.close)}, ${label('lapel',S.lapel).toLowerCase()} lapel, ${label('lapw',S.lapw).toLowerCase()} width`,'style'],
-  ['Fit',`${label('fit',S.fit)}, ${label('len',S.len).toLowerCase()} length, ${label('shoulder',S.shoulder).toLowerCase()} shoulder`,'details'],
-  ['Vents',label('vent',S.vent),'details'],
-  ['Pockets',`${label('hip',S.hip)} hip pockets${S.ticket==='yes'?' with ticket pocket':''}, ${S.breast==='none'?'no breast pocket':label('breast',S.breast).toLowerCase()+' breast pocket'}`,'details'],
-  ['Sleeves',`${S.sleeveN} button${S.sleeveN==='1'?'':'s'}, ${S.sleeveSp==='kiss'?'kissing':'spaced apart'}, ${S.cuffWork==='yes'?'working buttonholes':'decorative buttonholes'}`,'details'],
-  ...(S.close==='mao'?[]:[['Lapel buttonhole',label('lapHole',S.lapHole),'details']]),
-  ...(S.piece==='three'?[['Waistcoat',label('vestBtn',S.vestBtn),'details']]:[]),
-  ['Trousers',`${label('front',S.front)}, ${label('waist',S.waist).toLowerCase()}, ${label('leg',S.leg).toLowerCase()} leg, ${label('hem',S.hem).toLowerCase()} hem`,'details'],
-  ['Suit',label('piece',S.piece),'details'],
-  ['Lining',l.p==='img'?`${linName(l)}, ${l.cm}`:l.n,'details'],
-  ['Buttons',`${btnName(b)}, ${S.holes==='match'?'buttonholes matched to the cloth':'contrast buttonholes in '+(t=>t[1].toLowerCase()+' thread '+t[3])(THREADS.find(a=>a[0]===S.holeThread)||THREADS[0])}`,'details'],
-  ['Lapel facing',label('facing',S.facing),'details'],
-  ['Name or initials',S.mono?`${S.mono}, style ${S.monoStyle}, thread ${th[3]} ${th[1].toLowerCase()}, ${label('monoPlace',S.monoPlace).toLowerCase()}`:'None','details'],
-  ['Edge stitching',label('stitch',S.stitch),'details'],
-  ['Pocket square',sq[1],'details']
+  ['Jacket',S.close==='mao'?'Mandarin collar, five buttons':`${label('close',S.close)}, ${lo('lapel')} lapel, ${lo('lapw')} width`,'g-close'],
+  ['Fit',`${label('fit',S.fit)} fit, ${lo('len')} length, ${lo('shoulder')} shoulder`,'g-fit'],
+  ['Vents',label('vent',S.vent),'g-vent'],
+  ...(EXTRAS?[['Construction',label('canvas',S.canvas),'g-canvas']]:[]),
+  ['Outside pockets',`${S.hip==='none'?'No hip pockets':label('hip',S.hip)+(S.hip==='flap'||S.hip==='jetted'?', '+lo('hipAng'):'')+' hip pockets'}${S.ticket==='yes'&&S.hip!=='none'?', ticket pocket':''}, ${S.breast==='none'?'no breast pocket':lo('breast')+' breast pocket'}`,'g-hip'],
+  ['Inside pockets',`${S.inN} inside pocket${S.inN==='1'?'':'s'}${inx.length?', plus '+inx.join(', ')+' pocket'+(inx.length>1?'s':''):''}, ${S.inClose==='open'?'open':'closed with a '+S.inClose}`,'g-inN'],
+  ['Sleeves',S.sleeveN==='0'?'No sleeve buttons':`${S.sleeveN} button${S.sleeveN==='1'?'':'s'}${+S.sleeveN>1?', '+lo('sleeveSp'):''}, ${S.cuffWork==='yes'?'working buttonholes':'decorative buttonholes'}${S.lastHole==='yes'?', last buttonhole in '+tn('lastThread'):''}`,'g-sleeveN'],
+  ...(S.close==='mao'?[]:[['Lapel',`${label('lapHole',S.lapHole)} buttonhole${EXTRAS&&S.lapHoleC==='contrast'&&S.lapHole!=='none'?' in '+tn('lapThread'):''}, ${lo('facing')} facing${S.stitch==='yes'?', pick stitching':''}`,'g-lapHole']]),
+  ['Trousers',`${label('front',S.front)}, ${lo('waist')}, ${lo('leg')} leg, ${lo('hem')}`,'g-front'],
+  ['Trouser pockets',`${S.tFront==='none'?'No front pockets':(t=>t[0].toUpperCase()+t.slice(1))(lo('tFront'))+' front pockets'}, ${S.tBack==='none'?'no back pocket':'back pocket on the right'}`,'g-tFront'],
+  ...(EXTRAS&&S.extraTr==='yes'?[['Extra trousers','A second pair','g-extraTr']]:[]),
+  ...(S.piece==='three'?[['Vest',[label('vestBtn',S.vestBtn),...(EXTRAS?[lo('vestLapel')==='none'?'no lapels':lo('vestLapel'),lo('vestPock'),lo('vestBack')+' back']:[])].join(', '),'g-vestBtn']]:[]),
+  ['Lining',l.p==='img'?`${linName(l)}, ${l.cm}`:l.n,'g-lining'],
+  ['Buttons',`${btnName(b)}, ${lo('btnThick')} thickness, ${S.holes==='match'?'matching buttonholes':'contrast buttonholes in '+tn('holeThread')}`,'g-button'],
+  ['Monogram',S.mono?`${S.mono}, style ${S.monoStyle}, ${th[1].toLowerCase()} thread ${th[3]}, ${lo('monoPlace')}`:'None','g-mono'],
+  ['Pocket square',sq[1],'g-square']
  ];
 }
 function renderSummary(){
  const rows=summaryRows();
- $('revList').innerHTML=rows.map(([a,b,t])=>`<dt>${a}</dt><dd>${esc(b)}</dd><button type="button" data-go="${t}">Change</button>`).join('');
+ $('revList').innerHTML=rows.map(([a,b,t])=>`<dt>${a}</dt><dd>${esc(b)}</dd><button type="button" data-go="${t}">Edit</button>`).join('');
+ renderTerms();
  $('sumList').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
  const f=fab();$('tagName').textContent=f.id?fname(f):'Your suit';$('tagSub').textContent=[ffrom(f),S.close==='mao'?SHORT.mao:`${SHORT[S.close]||label('close',S.close)}, ${label('lapel',S.lapel).toLowerCase()} lapel`,S.piece==='three'?'three piece':'',S.mix==='diff'&&tfab().id&&tfab().id!==f.id?'trousers in '+fname(tfab()).toLowerCase():''].filter(Boolean).join(' · ');
  $('docketSub').textContent=S.mono?`Made to measure · ${S.mono}`:'Made to measure';
  renderCloth();
 }
 function setTab(t){
- tab=t;TABS.forEach(x=>{$('pane-'+x).hidden=x!==t});
+ if(t==='style'||t==='details')t='design';tab=t;TABS.forEach(x=>{$('pane-'+x).hidden=x!==t});
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
  const i=TABS.indexOf(t);$('prev').disabled=i===0;$('next').textContent=i===TABS.length-1?'Request this suit':'Continue';
+ if(t==='review')draw();$('next').hidden=t==='review';document.querySelector('.done').hidden=t==='review';spy();
  snap();
 }
 function push(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
@@ -1825,28 +1946,32 @@ function changed(full=true){save();if(full){renderPanes();renderFabrics()}render
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-k][data-v]');
  if(b){push();S[b.dataset.k]=b.dataset.v;if(b.dataset.k==='facing'&&b.dataset.v==='satin'&&S.lapel==='notch')S.lapel='peak';
-  const kk=b.dataset.k;if(view==='3d'){}else if(['vent','sleeveN','sleeveSp','cuffWork'].includes(kk)){if(view!=='back')setView('back')}else if(['lapHole','holes','holeThread'].includes(kk)){if(view!=='detail')setView('detail')}else if(['piece','vestBtn','front','waist'].includes(kk)){if(view!=='front')setView('front')}else if(b.dataset.k==='vent'&&view!=='back')setView('back');else if(b.dataset.k==='lining'&&view!=='inside')setView('inside');else if([...GROUPS.jacket,...GROUPS.style].some(g=>g[0]===b.dataset.k)&&view!=='front'&&view!=='detail'&&b.dataset.k!=='vent')setView('front');
+  const kk=b.dataset.k;if(view==='3d'){}else if(['vent','sleeveN','sleeveSp','cuffWork','lastHole','lastThread'].includes(kk)){if(view!=='back')setView('back')}else if(['lapHole','holes','holeThread','lapHoleC','lapThread','btnThick'].includes(kk)){if(view!=='detail')setView('detail')}else if(['lining','inN','inClose'].includes(kk)){if(view!=='inside')setView('inside')}else if(['close','lapel','lapw','fit','len','shoulder','facing','stitch','hip','hipAng','ticket','breast','piece','vestBtn','front','waist','leg','hem','mix','tFront'].includes(kk)&&view!=='front'&&view!=='detail')setView('front');
   if(b.dataset.k==='mix'&&b.dataset.v==='diff'&&S.tfabric===S.fabric)S.tfabric=S.fabric;
   changed();return}
- const tt=e.target.closest('[data-ttab]');if(tt){trimTab=tt.dataset.ttab;renderPanes();const t=$('ttab');if(t&&(matchMedia('(max-width:899px)').matches||t.getBoundingClientRect().top<0)){t.style.scrollMarginTop='56px';t.scrollIntoView({block:'start'})}return}
+ const tg=e.target.closest('[data-tog]');if(tg){push();S[tg.dataset.tog]=S[tg.dataset.tog]==='yes'?'no':'yes';if(view!=='inside'&&view!=='3d')setView('inside');changed();return}
+ const sb=e.target.closest('.secbar [data-sec]');if(sb){goSec(sb.dataset.sec);return}
+ const mo=e.target.closest('[data-mo]');if(mo){$('oFitting').value=mo.dataset.mo;syncMeas();saveForm();return}
  const ff=e.target.closest('[data-ffor]');if(ff){fabFor=ff.dataset.ffor;renderPanes();renderFabrics();renderCloth();return}
  const t=e.target.closest('[data-tab]');if(t){setTab(t.dataset.tab);return}
- const g=e.target.closest('[data-go]');if(g){setTab(g.dataset.go);document.querySelector('.panel').scrollIntoView({behavior:'smooth'});return}
+ const g=e.target.closest('[data-go]');if(g){const go=g.dataset.go;if(go==='fabric'){setTab('fabric');(scroller()||window).scrollTo({top:scroller()?0:panel.offsetTop})}else{setTab('design');requestAnimationFrame(()=>goSec(go))}return}
  const v=e.target.closest('[data-view]');if(v){setView(v.dataset.view);return}
 });
 ['fq','fcol','fpat','fclr'].forEach(i=>$(i).addEventListener(i==='fq'?'input':'change',()=>{shown=PAGE;renderFabrics();snap()}));
 $('fmore').addEventListener('click',()=>{shown+=PAGE*2;renderFabrics()});
 $('prev').addEventListener('click',()=>{const i=TABS.indexOf(tab);if(i>0)setTab(TABS[i-1])});
-$('next').addEventListener('click',()=>{const i=TABS.indexOf(tab);if(i<TABS.length-1)setTab(TABS[i+1]);else{closePanel();$('order').scrollIntoView({behavior:'smooth'})}});
+$('next').addEventListener('click',()=>{const i=TABS.indexOf(tab);if(i<TABS.length-1){setTab(TABS[i+1]);(scroller()||window).scrollTo({top:scroller()?0:panel.offsetTop})}else $('orderForm').requestSubmit()});
 $('undo').addEventListener('click',()=>{const h=hist.pop();if(h){S=JSON.parse(h);changed()}});
 $('reset').addEventListener('click',()=>{push();S=Object.assign({},DEF);changed()});
 addEventListener('claude:export',e=>e.detail.setRows('#fabrics',filtered().map(f=>({Cloth:fname(f),From:ffrom(f),'Book code':f.id,'Mill ref':f.fc,Composition:fcomp(f.comp),Yarn:fyarn(f.yarn),Weight:fwt(f.wt),Chosen:S.fabric===f.id?'Yes':''}))));
 
 /* ---------- phone drawer ---------- */
 const panel=$('panel');
-function openPanel(t){if(t)setTab(t);panel.classList.add('open');$('veil').classList.add('on');panel.scrollTop=0}
+function openPanel(t,sec){const ph=document.querySelector('.phead');if(t)setTab(t);panel.classList.add('open');$('veil').classList.add('on');panel.scrollTop=0;requestAnimationFrame(()=>panel.style.setProperty('--ph',ph.offsetHeight+'px'));if(!scroller())panel.scrollIntoView({behavior:'smooth'});if(sec)setTimeout(()=>goSec(sec),60)}
 function closePanel(){panel.classList.remove('open');$('veil').classList.remove('on')}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open,b.dataset.sec)));
+panel.addEventListener('scroll',spy,{passive:true});addEventListener('scroll',spy,{passive:true});
+panel.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.more){d.open?OPENMORE.add(d.dataset.more):OPENMORE.delete(d.dataset.more);if(d.open)paintSprites(d)}},true);
 ['pclose','pdone','veil'].forEach(i=>$(i).addEventListener('click',closePanel));
 addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
 const G3URL=null;/* set to a .glb file to turn the 3D view back on */
@@ -1863,7 +1988,7 @@ function draw(){
  [f,t].forEach(x=>{if(x.b&&!(atl[x.b]&&atl[x.b].done))needCloth(x,draw)});
  const put=(el,v,c=S,ff=f)=>{const r=el.getBoundingClientRect();let cv;try{cv=rs()}catch(e){freeRender();CAPK=Math.max(.3,CAPK*.6);try{cv=rs()}catch(e2){el.replaceChildren();return}}
   function rs(){return renderSuit(c,v,Math.max(200,r.width-(el.id==='pv'?20:0)),Math.max(240,r.height-(el.id==='pv'?20:0)),el.id)}cv.setAttribute('role','img');cv.setAttribute('aria-label',`${fname(ff)} suit, ${VN[v]} view`);if(el.firstChild!==cv)el.replaceChildren(cv)};
- if(view==='3d')G3.show3D($('pic'));else put($('pic'),view);put($('pv'),'front');
+ if(view==='3d')G3.show3D($('pic'));else put($('pic'),view);put($('pv'),'front');if(tab==='review'&&$('rvpic').offsetParent)put($('rvpic'),'front');
  const hp=$('heroPic'),hf=FBY[DEF_FAB];if(hp&&hf){if(hf.b&&!(atl[hf.b]&&atl[hf.b].done))needCloth(hf,draw);put(hp,'front',Object.assign({},DEF),hf);$('heroCap').textContent=fname(hf)}
 }
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(draw,150)});
@@ -2004,10 +2129,10 @@ function rebuild(){
  const yP={short:.86,regular:.84,long:.82}[S.len];
  [-1,1].forEach(s=>{
   const thc=s*1.02;
-  if(S.hip==='flap'){patch(suit,M.clothD,thc,yP-.052,yP,.078,1.011);patch(suit,M.dark,thc,yP-.002,yP+.001,.078,1.006)}
-  if(S.hip==='jetted')patch(suit,M.dark,thc,yP-.004,yP,.075,1.006);
-  if(S.hip==='patch')patch(suit,M.clothD,thc,yP-.16,yP,.085,1.01);
-  if(S.ticket==='yes'&&s===1){patch(suit,M.clothD,thc-.06,yP+.042,yP+.08,.058,1.011)}
+  if(hipK(S)==='flap'){patch(suit,M.clothD,thc,yP-.052,yP,.078,1.011);patch(suit,M.dark,thc,yP-.002,yP+.001,.078,1.006)}
+  if(hipK(S)==='jetted')patch(suit,M.dark,thc,yP-.004,yP,.075,1.006);
+  if(/^patch/.test(S.hip))patch(suit,M.clothD,thc,yP-.16,yP,.085,1.01);
+  if(S.ticket==='yes'&&S.hip!=='none'&&s===1){patch(suit,M.clothD,thc-.06,yP+.042,yP+.08,.058,1.011)}
  });
  const bth=-.62;
  if(S.breast==='welt')patch(suit,M.clothD,bth,1.268,1.292,.052,1.012);
@@ -2031,7 +2156,7 @@ function rebuild(){
   const wr=crv.getPointAt(1),wt=crv.getTangentAt(1);
   const cuff=new THREE.Mesh(new THREE.CylinderGeometry(r1*.84,r1*.84,.022,24,1,true),M.shirt);cuff.position.copy(wr).addScaledVector(wt,.006);cuff.quaternion.setFromUnitVectors(V(0,-1,0),wt);g.add(cuff);
   const ci=new THREE.Mesh(new THREE.CircleGeometry(r1*.8,20),M.dark);ci.position.copy(wr).addScaledVector(wt,.016);ci.quaternion.setFromUnitVectors(V(0,0,1),wt);g.add(ci);
-  const nb=+S.sleeveN||4,sp=S.sleeveSp==='spaced'?.022:.016;
+  const nb=S.sleeveN==null?4:+S.sleeveN,sp=S.sleeveSp==='spaced'?.022:S.sleeveSp==='touch'?.018:.016;
   for(let i=0;i<nb;i++){const t=1-(.035+i*sp)/.62,th=Math.atan2(-.8,s*.6),q=ring(t,th,1.0),c0=crv.getPointAt(t),n=q.clone().sub(c0).normalize();addBtn(g,M.btn,q,n,.0072)}
  });
  // shirt, tie, waistcoat
@@ -2126,14 +2251,26 @@ return{show3D,rebuild3D,MODEL3D};
 })();
 
 /* ---------- order form ---------- */
+{const a=$('nLin'),b=$('nBtn');if(a)a.textContent=LININGS.filter(o=>o.f).length;if(b)b.textContent=BUTTONS.filter(o=>o.f).length}
 const FORM=['oName','oPhone','oEmail','oDate','oFitting','oHeight','oWeight','oChest','oWaist','oNotes'];
+$('formSlot').append($('orderForm'),$('out'));
+const FKEY='suitform.v1';
+function saveForm(){try{localStorage.setItem(FKEY,JSON.stringify(Object.fromEntries(FORM.map(i=>[i,$(i).value]))))}catch(e){}}
+function syncMeas(){const v=$('oFitting').value;document.querySelectorAll('[data-mo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mo===v));$('measBox').hidden=v!=='send'}
+try{const fv=JSON.parse(localStorage.getItem(FKEY)||'null');if(fv)FORM.forEach(i=>{if(typeof fv[i]==='string')$(i).value=fv[i]})}catch(e){}
+FORM.forEach(i=>$(i).addEventListener('input',saveForm));syncMeas();
+function renderTerms(){const r=[['Price',CONFIG.price],['Delivery',CONFIG.delivery],['Alterations',CONFIG.alterations]].filter(a=>a[1]);$('terms').hidden=!r.length;$('terms').innerHTML=r.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}
+function shareURL(){const d={};for(const k in S)if(S[k]!==DEF[k])d[k]=S[k];const j=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return location.origin+location.pathname+'?d='+j+'#design'}
+$('shareBtn').addEventListener('click',()=>{const u=shareURL(),n=$('shareNote');
+ if(navigator.share)navigator.share({title:'My suit design',url:u}).then(()=>{n.textContent=''}).catch(()=>{});
+ else navigator.clipboard.writeText(u).then(()=>{n.textContent='Link copied. Anyone with it sees this design.'}).catch(()=>{n.textContent=u})});
 $('orderForm').addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>$(id).value.trim();
  if(!v('oName')||!v('oEmail')){$('out').hidden=false;$('outText').textContent='Please add your name and email first.';return}
- const fit=$('oFitting').selectedOptions[0].textContent;
+ const fit=$('oFitting').selectedOptions[0].textContent;saveForm();
  const meas=[['Height','oHeight'],['Weight','oWeight'],['Chest','oChest'],['Waist','oWaist']].filter(([,i])=>v(i)).map(([a,i])=>`${a} ${v(i)}`).join(', ');
- const txt=[`Suit request from ${v('oName')}`,`Email: ${v('oEmail')}`,v('oPhone')?`Phone: ${v('oPhone')}`:null,v('oDate')?`Needed by: ${v('oDate')}`:null,`Measurements: ${fit}${meas?' ('+meas+')':''}`,'',...summaryRows().map(([a,b])=>`${a}: ${b}`),v('oNotes')?`\nNotes: ${v('oNotes')}`:null].filter(l=>l!==null).join('\n');
+ const txt=[`Suit request from ${v('oName')}`,`Email: ${v('oEmail')}`,v('oPhone')?`Phone: ${v('oPhone')}`:null,v('oDate')?`Event date: ${v('oDate')}`:null,`Measurements: ${fit}${meas?' ('+meas+')':''}`,'',...summaryRows().map(([a,b])=>`${a}: ${b}`),'',`Design link: ${shareURL()}`,v('oNotes')?`\nNotes: ${v('oNotes')}`:null].filter(l=>l!==null).join('\n');
  $('outText').textContent=txt;$('out').hidden=false;$('copyNote').textContent='Nothing is sent from this page.';
 });
 $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('outText').textContent).then(()=>{$('copyNote').textContent='Copied.'}).catch(()=>{$('copyNote').textContent='Copy was blocked here. Select the text above instead.'})});
@@ -2173,7 +2310,7 @@ function renderStrip(){
  $('strip').innerHTML=ids.map(i=>{const f=FBY[i],R=ROWS[f.b]||rows(f.b),x=(f.i%10)/9*100,y=R>1?Math.floor(f.i/10)/(R-1)*100:0;return `<button type="button" data-pick="${i}"><span class="sw" style="background-image:url('fab/${f.b}.jpg');background-size:1000% ${R*100}%;background-position:${x}% ${y}%"></span><b>${esc(fname(f))}</b><span>${esc(f.col)}</span></button>`}).join('');
 }
 {const dk=document.querySelector('.dock'),app=document.querySelector('main.app');if(dk&&app&&'IntersectionObserver' in window){dk.classList.add('away');new IntersectionObserver(es=>es.forEach(en=>dk.classList.toggle('away',!en.isIntersecting))).observe(app)}}
-(function(){const ch=$('fchips');if(!ch)return;window.__chipDraw=()=>{const v=$('fclr').value;ch.innerHTML=[['','All colours'],...FAMS.map(([n])=>[n,n])].map(([a,l])=>`<button type="button" data-clr="${esc(a)}" aria-pressed="${v===a}">${esc(l)}</button>`).join('')};__chipDraw();
+(function(){const ch=$('fchips');if(!ch)return;window.__chipDraw=()=>{const v=$('fclr').value;ch.innerHTML=[['','All colors'],...FAMS.map(([n])=>[n,n])].map(([a,l])=>`<button type="button" data-clr="${esc(a)}" aria-pressed="${v===a}">${esc(l)}</button>`).join('')};__chipDraw();
  ch.addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;$('fclr').value=b.dataset.clr;$('fclr').dispatchEvent(new Event('change'))})})();
 const LOOKS={city:{fabric:'26VB017',close:'db6',lapel:'peak',piece:'two',facing:'self'},club:{fabric:'26SU082',close:'sb2',lapel:'notch',piece:'three',facing:'self'},evening:{fabric:'26SU257',close:'sb1',lapel:'peak',piece:'two',facing:'satin'},country:{fabric:'26SU067',close:'sb2',lapel:'notch',piece:'two',facing:'self'}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(!b)return;const L=LOOKS[b.dataset.look];if(!L||!FBY[L.fabric])return;push();Object.assign(S,L,{tfabric:L.fabric,mix:'same'});changed();setTab('style');goDesign()});
