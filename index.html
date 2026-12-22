@@ -1108,13 +1108,20 @@ const PH={
 const PHV='26';
 const PHD={};
 const phKey=c=>c.close==='mao'?'mao':c.close+'_'+c.lapel;
-const hasPhoto=c=>!!(PHD[phKey(c)]&&PHD.trousers);
+/* photos load only when a view needs them, retry if the network drops one, and at most 4 jacket photos stay in memory,
+   so a phone never runs out of picture memory and leaves an old style on screen */
+const phP={},phUse=[];
+function touchPhoto(k){const i=phUse.indexOf(k);if(i>=0)phUse.splice(i,1);phUse.push(k);
+ while(phUse.length>4){const o=phUse.shift();if(PHD[o]){const r=PHD[o].rimCv;if(r)r.width=r.height=0;delete PHD[o]}phS.forEach((v,kk)=>{if(kk.startsWith(o+'|'))phS.delete(kk)})}}
+function needPhoto(k){if(!k||!PH[k])return;if(k!=='trousers')touchPhoto(k);if(PHD[k]||phP[k])return;phP[k]=1;loadPhoto(k,PH[k],0)}
+const hasPhoto=c=>{const k=phKey(c);needPhoto('trousers');needPhoto(k);return !!(PHD[k]&&PHD.trousers)};
 /* each style is a big grey shading photo (ai/<key>.jpg, 128 = the cloth's own tone, 2400 px tall) plus smooth
    vector outlines (ai/<key>.paths.json: the garment edge, the inside lining, button centres). The edges are
    filled as curves at whatever size the suit is drawn, so they stay smooth at any zoom. */
 function covMask(path,sx,sy,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
  g.setTransform(sx,0,0,sy,0,0);g.fillStyle='#fff';g.fill(path,'evenodd');const d=g.getImageData(0,0,w,h).data,a=new Uint8Array(w*h);for(let i=0;i<w*h;i++)a[i]=d[i*4+3];c.width=c.height=0;return a}
-function loadPhotos(){Object.entries(PH).forEach(([k,o])=>{
+function loadPhotos(){needPhoto('trousers');needPhoto(phKey(S))}
+function loadPhoto(k,o,tries){{
  Promise.all([fetch('ai/'+k+'.paths.json?v='+PHV).then(r=>r.json()),new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='ai/'+k+'.jpg?v='+PHV})]).then(([J,im])=>{
   const w=im.naturalWidth,h=im.naturalHeight,sc=J.sc||1,outline=new Path2D(J.outline),lining=J.lining?new Path2D(J.lining):null;
   /* lining tone and the rim map, worked out on a small copy */
@@ -1126,7 +1133,7 @@ function loadPhotos(){Object.entries(PH).forEach(([k,o])=>{
   const rim=edgeMap(qw,qh,al,cl,Math.max(3,Math.round(pxcm/q*1.1)));
   const rc=document.createElement('canvas');rc.width=qw;rc.height=qh;{const rg=rc.getContext('2d'),id=rg.createImageData(qw,qh);for(let i=0;i<qw*qh;i++){id.data[i*4]=Math.round(rim[i]*255);id.data[i*4+3]=255}rg.putImageData(id,0,0)}
   c.width=c.height=0;
-  PHD[k]={im,w,h,outline,lining,rimCv:rc,lm,pxcm,btns:J.btns||[]};layerVer++;rcache.clear();draw()}).catch(()=>{})})}
+  if(k!=='trousers'&&phUse.indexOf(k)<0){delete phP[k];return}PHD[k]={im,w,h,outline,lining,rimCv:rc,lm,pxcm,btns:J.btns||[]};delete phP[k];layerVer++;freeRender();draw()}).catch(()=>{if(tries<4)setTimeout(()=>loadPhoto(k,o,tries+1),1200*(tries+1));else delete phP[k]})}}
 /* how close each cloth pixel is to an edge (outline, lapel against lining): used to rim-light dark cloth */
 function edgeMap(w,h,al,cl,R){const n=w*h,m=new Float32Array(n),t=new Float32Array(n),u=new Float32Array(n),e=new Float32Array(n);
  for(let i=0;i<n;i++)m[i]=al[i]>128&&cl[i]===0?1:0;
@@ -1168,7 +1175,7 @@ function phLayer(key,f,l,bn,tw,th){
   o[j]=r>255?255:r;o[j+1]=g>255?255:g;o[j+2]=b>255?255:b;o[j+3]=P.al[i]}
  x.putImageData(img,0,0);
  P0.btns.forEach(b=>drawButton(x,b[0]*P.sx,b[1]*P.sy,b[2]*P.sx*1.1,bn,f));
- phC.set(ck,cv);while(phC.size>3){const k0=phC.keys().next().value,c0=phC.get(k0);phC.delete(k0);if(c0!==cv){}}
+ phC.set(ck,cv);while(phC.size>3){const k0=phC.keys().next().value,c0=phC.get(k0);phC.delete(k0);if(c0!==cv)c0.width=c0.height=0}
  return cv;
 }
 /* a real button, drawn as vector at full resolution: contact shadow, domed rim, dished centre, four holes, thread cross */
@@ -1520,21 +1527,30 @@ function drawItem(x,it,env){
   if(it.label){x.fillStyle='#efe9dc';x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=.4;x.fillRect(it.x-30,it.y-8,60,16);x.strokeRect(it.x-30,it.y-8,60,16);x.fillStyle='#2a2a2a';x.font='600 6.2px "Cormorant Garamond",Georgia,serif';x.fillText(it.txt,it.x,it.y+2.2)}
   else{x.fillStyle=it.col;x.font=rcFont(S.monoStyle,15);x.fillText(it.txt,it.x,it.y)}x.restore()}
 }
-const rcache=new Map();
+const rcache=new Map(),MOB=matchMedia('(pointer:coarse)').matches;let CAPK=1;
+/* give back picture memory: phones have a hard limit, and past it new pictures silently fail */
+function freeRender(){rcache.forEach(c=>{if(!c.isConnected)c.width=c.height=0});rcache.clear();phC.forEach(c=>c.width=c.height=0);phC.clear();phS.clear()}
+/* close-up: the chest and lapel of the same photo suit as the front view, so Detail always shows the chosen style */
+function renderDetail(c,cv,W,H){const key=phKey(c),PJ=PHD[key];if(!PJ)return false;
+ const f=FBY[c.fabric]||fab(),l=LININGS.find(a=>a.id===c.lining)||LININGS[0],bn=BUTTONS.find(a=>a.id===c.button)||BUTTONS[0];
+ const cw=.74,ch=cw*PJ.w*H/W/PJ.h,cy=Math.min(.06,1-ch),s=Math.min(1,W/(cw*PJ.w)),jw=Math.round(PJ.w*s),jh=Math.round(PJ.h*s);
+ const J=phLayer(key,f,l,bn,jw,jh);if(!J)return false;const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.drawImage(J,(1-cw)/2*jw,cy*jh,cw*jw,ch*jh,0,0,W,H);return true}
 function renderSuit(c,view,cssW,cssH,slot){
- const vb=view==='detail'?VB.detail:VB.main,v=view==='detail'?'front':view,dpr0=Math.min(6,Math.max(3,(window.devicePixelRatio||1)*2));
- const k0=Math.max(.2,Math.min(cssW/vb[2],cssH/vb[3])),area=vb[2]*vb[3]*k0*k0,dpr=Math.min(dpr0,Math.sqrt(8.5e6/Math.max(1,area))),k=k0*dpr,W=Math.round(vb[2]*k),H=Math.round(vb[3]*k);
+ const vb=view==='detail'?VB.detail:VB.main,v=view==='detail'?'front':view,dpr0=Math.min(MOB?4:6,Math.max(3,(window.devicePixelRatio||1)*2));
+ const k0=Math.max(.2,Math.min(cssW/vb[2],cssH/vb[3])),area=vb[2]*vb[3]*k0*k0,dpr=Math.min(dpr0,Math.sqrt((MOB?4.5e6:8.5e6)*CAPK/Math.max(1,area))),k=k0*dpr,W=Math.round(vb[2]*k),H=Math.round(vb[3]*k);
  const f=FBY[c.fabric]||fab(),tf=c.mix==='diff'?(FBY[c.tfabric]||f):f;
  const key=JSON.stringify([slot,c,view,W,H,!!tileFor(f),!!tileFor(tf),layerVer]);
  if(rcache.has(key))return rcache.get(key);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.width=W/dpr+'px';cv.style.height=H/dpr+'px';
  const x=cv.getContext('2d');x.setTransform(k,0,0,k,-vb[0]*k,-vb[1]*k);
  const env={k,f,tf,vb,g:geo(c),l:LININGS.find(a=>a.id===c.lining)||LININGS[0],bn:BUTTONS.find(a=>a.id===c.button)||BUTTONS[0]};
- if(Object.keys(LIMG).length){env.layer=document.createElement('canvas');env.layer.width=W;env.layer.height=H}
+ if(Object.keys(LIMG).length)Object.defineProperty(env,'layer',{get(){if(!env.L){env.L=document.createElement('canvas');env.L.width=W;env.L.height=H}return env.L}});
  const PT=PHD.trousers,pt2=(view==='back'||view==='inside')&&PT;
  const bkey=view==='back'&&c.vent==='side'?'back':view==='inside'&&/^sb/.test(c.close)?'inside':null;
  if(view==='front'&&hasPhoto(c)&&(x.setTransform(1,0,0,1,0,0),renderPhoto(c,cv,W,H,dpr))){}
- else if(bkey&&PHD[bkey]&&PT&&(x.setTransform(1,0,0,1,0,0),renderPhoto(c,cv,W,H,dpr,bkey))){}
+ else if(view==='detail'&&hasPhoto(c)&&(x.setTransform(1,0,0,1,0,0),renderDetail(c,cv,W,H))){}
+ else if(bkey&&(needPhoto(bkey),PHD[bkey])&&PT&&(x.setTransform(1,0,0,1,0,0),renderPhoto(c,cv,W,H,dpr,bkey))){}
  else if(pt2){
   /* back and inside: the same photographed trousers as the front, laid under the jacket at one true scale */
   const top=-6,jb=env.g.hemY+6-top,gapU=3*CM,tu=PT.h/PT.pxcm*CM,twu=PT.w/PT.pxcm*CM,kk=Math.min(W*.97/vb[2],H*.985/(jb+gapU+tu)),y0=Math.round((H-(jb+gapU+tu)*kk)/2);
@@ -1543,7 +1559,8 @@ function renderSuit(c,view,cssW,cssH,slot){
   if(T){x.setTransform(1,0,0,1,0,0);x.save();x.shadowColor='rgba(40,30,20,.16)';x.shadowBlur=H*.016;x.shadowOffsetY=H*.005;edgeShadow(x,PT,tx,ty,tw,th,dpr);x.drawImage(T,tx,ty);x.restore()}
  }
  else{x.setTransform(k,0,0,k,-vb[0]*k,-vb[1]*k);build(c,v).forEach(it=>drawItem(x,it,env))}
- rcache.set(key,cv);{let px=0;rcache.forEach(v=>px+=v.width*v.height);while(rcache.size>1&&px>2.6e7){const k1=rcache.keys().next().value,c1=rcache.get(k1);rcache.delete(k1);px-=c1.width*c1.height}}
+ if(env.L)env.L.width=env.L.height=0;
+ rcache.set(key,cv);{let px=0;rcache.forEach(v=>px+=v.width*v.height);while(rcache.size>1&&px>(MOB?1.2e7:2.6e7)){const k1=rcache.keys().next().value,c1=rcache.get(k1);rcache.delete(k1);px-=c1.width*c1.height;if(!c1.isConnected)c1.width=c1.height=0}}
  return cv;
 }
 /* the same parts as clean line drawings, for the option pictures */
@@ -1694,7 +1711,8 @@ $('vnext').addEventListener('click',()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VI
 function draw(){
  const f=fab(),t=tfab();
  [f,t].forEach(x=>{if(x.b&&!(atl[x.b]&&atl[x.b].done))needCloth(x,draw)});
- const put=(el,v,c=S,ff=f)=>{const r=el.getBoundingClientRect(),cv=renderSuit(c,v,Math.max(200,r.width-(el.id==='pv'?20:0)),Math.max(240,r.height-(el.id==='pv'?20:0)),el.id);cv.setAttribute('role','img');cv.setAttribute('aria-label',`${fname(ff)} suit, ${VN[v]} view`);if(el.firstChild!==cv)el.replaceChildren(cv)};
+ const put=(el,v,c=S,ff=f)=>{const r=el.getBoundingClientRect();let cv;try{cv=rs()}catch(e){freeRender();CAPK=Math.max(.3,CAPK*.6);try{cv=rs()}catch(e2){el.replaceChildren();return}}
+  function rs(){return renderSuit(c,v,Math.max(200,r.width-(el.id==='pv'?20:0)),Math.max(240,r.height-(el.id==='pv'?20:0)),el.id)}cv.setAttribute('role','img');cv.setAttribute('aria-label',`${fname(ff)} suit, ${VN[v]} view`);if(el.firstChild!==cv)el.replaceChildren(cv)};
  if(view==='3d')G3.show3D($('pic'));else put($('pic'),view);put($('pv'),'front');
  const hp=$('heroPic'),hf=FBY[DEF_FAB];if(hp&&hf){if(hf.b&&!(atl[hf.b]&&atl[hf.b].done))needCloth(hf,draw);put(hp,'front',Object.assign({},DEF),hf);$('heroCap').textContent=fname(hf)}
 }
