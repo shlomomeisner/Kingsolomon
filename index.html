@@ -68,7 +68,7 @@ header a:hover{background:var(--ink);color:#fff}
 .tiles button[aria-pressed=true]::after{content:"";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;border:1.5px solid #2f9e5b;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.4l3.4 3.4L17.4 8.6' fill='none' stroke='%232f9e5b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-sizing:border-box}
 .tiles .ic{width:100%;height:118px;display:block}
 .tiles .ic svg{width:100%;height:100%}
-.tiles .ic.ph{height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:1px}.tiles .ic.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tiles .ic.ph{height:auto;aspect-ratio:4/3;overflow:hidden;border-radius:1px}.tiles .ic.ph img,.tiles .ic.ph canvas{width:100%;height:100%;object-fit:cover;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:#fff;font-size:14.5px;border-radius:2px}
 .chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
@@ -1046,7 +1046,7 @@ const linName=l=>l.p==='img'?`${l.f} lining ${l.id}`:l.n;
 const btnName=b=>b.f?`${b.f} button ${b.id}`:b.n;
 /* real lining and button photos load on demand; when one arrives the cached renders are dropped and the suit redraws */
 const TIMG={};
-function timg(src){let o=TIMG[src];if(!o){o=TIMG[src]={ok:0,im:new Image()};o.im.onload=()=>{o.ok=1;for(const k in linTile)delete linTile[k];for(const k in btnC)delete btnC[k];phC.clear();layerVer++;draw()};o.im.src=src}return o.ok?o.im:null}
+function timg(src){let o=TIMG[src];if(!o){o=TIMG[src]={ok:0,im:new Image()};o.im.onload=()=>{o.ok=1;for(const k in linTile)delete linTile[k];for(const k in btnC)delete btnC[k];phC.clear();cardC.clear();layerVer++;draw();if(typeof paintCards==='function')paintCards()};o.im.src=src}return o.ok?o.im:null}
 const btnImg=bn=>bn&&bn.f?timg('btn/'+bn.id+'.png'):null;
 const SQUARES=[['s0','None',''],['s1','White linen','#f1f1ee'],['s2','Burgundy silk','#7a1f2e'],['s3','Navy silk','#22305a']];
 /* the maker's real monogram threads (code, name from their thread book) and its 12 lettering styles RC01-RC12; preview fonts are close free matches */
@@ -1084,7 +1084,7 @@ const OPTS={
  sleeveN:['How many',[['3','3'],['4','4'],['5','5'],['0','None'],['1','1'],['2','2']],{n:3}],
  sleeveSp:['Sleeve button spacing',[['kiss','Kissing (overlapping)'],['touch','Touching'],['spaced','Spaced']]],
  cuffWork:['Sleeve buttonholes',[['no','Decorative'],['yes','Working (they open)']]],
- lastHole:['Last sleeve buttonhole in a contrast color',[['no','No'],['yes','Yes']]],
+ lastHole:['Contrast buttonhole',[['no','No'],['yes','Yes']]],
  lapHole:['Buttonhole style',[['std','Standard'],['milanese','Milanese (hand-raised)'],['none','None']]],
  lapHoleC:['Lapel buttonhole color',[['match','Matching'],['contrast','Contrast']],{x:1}],
  mix:['Trouser cloth',[['same','Same as the jacket'],['diff','A different cloth']]],
@@ -1308,7 +1308,9 @@ function phSrc(key,P0,sig,c){if(!sig)return P0.im;const ck=key+'|'+sig;if(phE.ha
    soft(g,4,84,x=>{pth(x,[[x0+3,t],[x0+5,hb]]);x.stroke()},7);soft(g,1.2,62,x=>{pth(x,[[x0,t+4],[x0-1,hb]]);x.stroke()},2.5);soft(g,1.5,156,x=>{pth(x,[[x0-6,t+10],[x0-8,hb]]);x.stroke()},2.5)}
   er('slL');er('slR');
   const r=J.r*1.15;['L','R'].forEach(s=>{const o=J.sleeve[s],ox=s==='L'?-1:1;for(let i=0;i<+c.sleeveN;i++){const p=sleevePos(J,s,i,c);
-   soft(g,1.2,c.cuffWork==='yes'?52:90,x=>{pth(x,[[p[0]+ox*r*.4,p[1]],[p[0]+ox*r*1.9,p[1]+o.dy*0]]);x.stroke()},c.cuffWork==='yes'?4:3)}});
+   const un=c.cuffWork==='yes'&&i===0;/* working: the button nearest the cuff opening is left undone */
+   if(un){soft(g,1.4,36,x=>{pth(x,[[p[0]+ox*r*.45,p[1]],[p[0]+ox*r*1.95,p[1]]]);x.stroke()},6);soft(g,1,150,x=>{pth(x,[[p[0]+ox*r*.45,p[1]-4],[p[0]+ox*r*1.95,p[1]-4]]);x.stroke()},2)}
+   else soft(g,1.2,c.cuffWork==='yes'?52:90,x=>{pth(x,[[p[0]+ox*r*.4,p[1]],[p[0]+ox*r*1.9,p[1]+o.dy*0]]);x.stroke()},c.cuffWork==='yes'?4:3)}});
  }else if(key==='trousers'){
   const yb=x=>205-55*Math.abs(x-652)/550;
   const gp=nm=>J.patch[nm]&&PP.imgs[nm];
@@ -1338,7 +1340,9 @@ function phOverlay(x,key,P,P0,c,f,bn){const sx=P.sx,sy=P.sy,PP=PPT[key],J=PP&&PP
   if(c.piece==='three'&&key!=='mao'&&P.lc){/* the waistcoat buttons in the open front; the cloth itself is laid in phLayer */
    const v=vestGeo(key,P0,c);v.btns.forEach(([bx,by])=>drawButton(x,bx*sx,by*sy,v.r*sx,bn,f))}
  }
- if(key==='back'&&J){const r=J.r*1.15;['L','R'].forEach(s=>{const ox=s==='L'?-1:1;for(let i=+c.sleeveN-1;i>=0;i--){const p=sleevePos(J,s,i,c),lh=c.lastHole==='yes'&&i===+c.sleeveN-1;if(ct||lh)keyhole([p[0]+ox*r*.4,p[1]],[p[0]+ox*r*1.9,p[1]],r*.34,lh?LTH:0);drawButton(x,p[0]*sx,p[1]*sy,r*sx,bn,f)}})}
+ if(key==='back'&&J){const r=J.r*1.15;['L','R'].forEach(s=>{const ox=s==='L'?-1:1;for(let i=+c.sleeveN-1;i>=0;i--){const p=sleevePos(J,s,i,c),lh=c.lastHole==='yes'&&i===0,un=c.cuffWork==='yes'&&i===0;
+  if(un){if(ct||lh)keyhole([p[0]+ox*r*.45,p[1]],[p[0]+ox*r*1.95,p[1]],r*.34,lh?LTH:0);drawButton(x,(p[0]-ox*r*.55)*sx,p[1]*sy,r*sx,bn,f)}
+  else{if(ct||lh)keyhole([p[0]+ox*r*.4,p[1]],[p[0]+ox*r*1.9,p[1]],r*.34,lh?LTH:0);drawButton(x,p[0]*sx,p[1]*sy,r*sx,bn,f)}}})}
  if(key==='trousers'&&J){const yb=xx=>205-55*Math.abs(xx-652)/550;
   if(c.waist==='adjust'&&J.buckles){J.buckles.forEach(([x0,y0,x1,y1,s])=>{const X=x0*sx,Y=y0*sy,W=(x1-x0)*sx,H=(y1-y0)*sy,t=Math.max(1.5,W*.13),rr=W*.2;
    const met=(a,b)=>{const q=x.createLinearGradient(a[0],a[1],b[0],b[1]);q.addColorStop(0,'#f4f4f2');q.addColorStop(.45,'#a9aaa8');q.addColorStop(.6,'#7d7e7c');q.addColorStop(1,'#dcdcda');return q};
@@ -1358,7 +1362,7 @@ function vestGeo(key,P0,c){const bs=P0.btns,top=bs.reduce((m,b)=>b[1]<m[1]?b:m,b
 const phC=new Map();
 function phLayer(key,f,l,bn,tw,th,c){
  const P0=PHD[key];if(!P0)return null;tw=Math.max(8,Math.round(tw||P0.w));th=Math.max(8,Math.round(th||P0.h));
- const sig=phSig(key,c),ov=phOv(key,c),ck=[key,f.id,l.id,bn.id,!!tileFor(f),!!liningTile(l,f),!!btnImg(bn),tw,th,sig,ov].join('|');if(phC.has(ck))return phC.get(ck);
+ const sig=phSig(key,c),ov=phOv(key,c);BTK=c&&c.btnThick==='thick'?1:0;const ck=['k'+BTK,key,f.id,l.id,bn.id,!!tileFor(f),!!liningTile(l,f),!!btnImg(bn),tw,th,sig,ov].join('|');if(phC.has(ck))return phC.get(ck);
  const P=phScaled(key,P0,tw,th,sig,c);
  const {w,h}=P,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});
  const t=tileFor(f);
@@ -1400,8 +1404,12 @@ function drawButton(x,cx,cy,r,bn,f,rel){
   else{v=1-.2*(dx+dy)*.5;if(dd>.78)v*=1-.32*Math.min(1,(dd-.78)/.22)*(.6+.4*(dx+dy+1.4)/2.8);else if(dd>.62&&dd<.74)v*=1.08}
   v=Math.max(.38,Math.min(1.7,v));q[k]=Math.min(255,q[k]*v);q[k+1]=Math.min(255,q[k+1]*v);q[k+2]=Math.min(255,q[k+2]*v)}
  y.putImageData(D,0,0);
- x.save();let g=x.createRadialGradient(cx+r*.08,cy+r*.18,r*.7,cx+r*.08,cy+r*.18,r*1.32);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx+r*.08,cy+r*.18,r*1.32,0,7);x.fill();
+ const tk=BTK?1:0,sr=r*(1.32+tk*.16);
+ x.save();let g=x.createRadialGradient(cx+r*.08,cy+r*(.18+tk*.1),r*.7,cx+r*.08,cy+r*(.18+tk*.1),sr);g.addColorStop(0,`rgba(0,0,0,${.5+tk*.12})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx+r*.08,cy+r*(.18+tk*.1),sr,0,7);x.fill();
+ if(tk){/* a thick button shows its side wall below the face */const bc=hex2(bn.c||f.avg||'#333'),dk=k=>`rgb(${bc.map(v=>Math.round(v*k)).join(',')})`,wg=x.createLinearGradient(cx-r,0,cx+r,0);wg.addColorStop(0,dk(.42));wg.addColorStop(.45,dk(.7));wg.addColorStop(1,dk(.36));x.fillStyle=wg;x.beginPath();x.arc(cx+r*.05,cy+r*.2,r*.99,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=Math.max(.5,r*.04);x.stroke()}
  x.imageSmoothingEnabled=true;x.drawImage(b,bx0,by0);x.restore();b.width=b.height=0}
+/* thick buttons: set from the choice being drawn, read by drawButton */
+let BTK=0;
 /* the drawn button when there is no photo of it: domed rim, dished centre, four holes, thread cross */
 function btnVec(x,cx,cy,r,bn,f){
  const base=hex2(bn.c||f.avg||'#333'),cov=!bn.c,m=bn.m||0;
@@ -1810,7 +1818,58 @@ const ICON={ /* which part of the line drawing each option picture shows */
  leg:{box:'16 476 380 196'},hem:{box:'16 476 380 196'}
 };
 const OPH=new Set(['breast_none','breast_patch','breast_welt','btnThick_std','btnThick_thick','cuffWork_no','cuffWork_yes','facing_satin','facing_self','front_flat','front_pleat1','front_pleat2','hem_plain','hem_turnup','hipAng_slant','hipAng_straight','hip_flap','hip_jetted','hip_none','hip_patch','hip_patchflap','hip_slant','holes_contrast','holes_match','inCard_yes','inClose_button','inClose_open','inClose_zip','inN_1','inN_2','inN_3','inN_4','inPen_yes','inPhone_yes','lapHole_milanese','lapHole_none','lapHole_std','lastHole_no','lastHole_yes','leg_slim','leg_straight','leg_wide','piece_three','piece_two','sleeveN_0','sleeveN_1','sleeveN_2','sleeveN_3','sleeveN_4','sleeveN_5','sleeveSp_kiss','sleeveSp_spaced','sleeveSp_touch','stitch_no','stitch_yes','tBack_none','tBack_right','tFront_none','tFront_slant','tFront_straight','ticket_no','ticket_yes','vent_center','vent_none','vent_side','vestBtn_5','vestBtn_6','waist_adjust','waist_braces','waist_loops']);/* option photos in opt/ */
-const icon=(k,v)=>{if(OPH.has(k+'_'+v))return `<span class="ic ph${k==='leg'?' tall':''}" aria-hidden="true"><img src="opt/${k}_${v}.jpg" alt="" loading="lazy"></span>`;const ic=ICON[k];if(!ic)return '';const c=Object.assign({},S,{[k]:v});if(k==='lapel'&&g_mao())c.close='sb2';return `<span class="ic" aria-hidden="true">${lineArt(c,ic.view||'front',ic.box,k==='mix'&&v==='diff')}</span>`};
+/* ---------- option cards that follow the customer's buttons ----------
+   a clean photo (buttons and buttonholes painted out), then the chosen button drawn on top, with its count, spacing,
+   thickness, buttonholes and thread; each card changes only its own option and keeps every other choice */
+const CBASE={};
+function cbase(n){let o=CBASE[n];if(!o){o=CBASE[n]={ok:0,im:new Image()};o.im.onload=()=>{o.ok=1;cardC.clear();paintCards()};o.im.src='opt/base_'+n+'.jpg?v='+PHV}return o.ok?o.im:null}
+const CW=640,CH=480,CS=CW/480;
+function cardSpec(k,v){
+ if(['sleeveN','sleeveSp','cuffWork','lastHole'].includes(k))return 'sleeve';
+ if(k==='btnThick')return 'thick';if(k==='holes')return 'holes';
+ if(k==='vestBtn')return 'vest'+v;if(k==='waist'&&(v==='braces'||v==='loops'))return v;return ''}
+const thr=id=>(THREADS.find(a=>a[0]===id)||THREADS[0])[2];
+/* a stitched buttonhole from a (the keyhole end) to b, w wide */
+function cHole(x,a,b,w,col,cut,open){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]);
+ x.save();x.translate(a[0],a[1]);x.rotate(an);
+ x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(L/2+1,1.5,L/2+w*.6,w*.75,0,0,7);x.fill();
+ x.fillStyle=col;x.beginPath();x.arc(w*.55,0,w*.68,0,7);x.fill();x.fillRect(w*.55,-w/2,L-w*.55,w);x.beginPath();x.arc(L,0,w/2,-Math.PI/2,Math.PI/2);x.fill();
+ x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=Math.max(.6,w*.08);for(let t=w*.2;t<L;t+=w*.22){x.beginPath();x.moveTo(t,-w/2);x.lineTo(t+w*.06,-w*.12);x.moveTo(t,w/2);x.lineTo(t+w*.06,w*.12);x.stroke()}
+ x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=Math.max(.5,w*.07);x.beginPath();x.moveTo(w*.6,-w*.42);x.lineTo(L,-w*.42);x.stroke();
+ if(cut||open){x.fillStyle=open?'rgba(0,0,0,.85)':'rgba(0,0,0,.55)';const hw=open?w*.2:w*.07;x.beginPath();x.arc(w*.55,0,open?w*.34:w*.18,0,7);x.fill();x.fillRect(w*.55,-hw,L-w*.75,hw*2)}
+ x.restore()}
+function holeCol(c,base){return c.holes==='contrast'?thr(c.holeThread):base}
+const cardC=new Map();
+function cardDraw(k,v){const c=Object.assign({},S,{[k]:v}),sp=cardSpec(k,v),bn=BUTTONS.find(a=>a.id===c.button)||BUTTONS[0],f=FBY[c.fabric]||fab();
+ const base=cbase(sp==='thick'||sp==='holes'?'cloth':sp==='vest5'||sp==='vest6'?sp:sp);if(!base)return null;
+ const ck=[k,v,sp,bn.id,!!btnImg(bn),bn.id==='b7'?f.id:'',c.btnThick,c.sleeveN,c.sleeveSp,c.cuffWork,c.lastHole,c.lastThread,c.holes,c.holeThread].join('|');
+ if(cardC.has(ck))return cardC.get(ck);
+ const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ const Z=sp==='sleeve'?[80,88,360]:[0,0,480];/* the sleeve cards close in on the cuff, so the buttons read */
+ x.scale(CS*480/Z[2],CS*480/Z[2]);x.translate(-Z[0],-Z[1]);x.drawImage(base,0,0,480,360);
+ BTK=c.btnThick==='thick'?1:0;const NAVY='#222a44';
+ if(sp==='sleeve'){const n=+c.sleeveN,r=19.5,X0=330,Y0=205,st=c.sleeveSp==='spaced'?r*3:c.sleeveSp==='touch'?r*2:r*1.68;
+  const pos=[];for(let i=0;i<n;i++)pos.push([X0-st*i,Y0]);/* i=0 sits nearest the cuff opening, at the right */
+  pos.forEach(([px,py],i)=>{const lh=c.lastHole==='yes'&&i===0,un=c.cuffWork==='yes'&&i===0,col=lh?thr(c.lastThread):holeCol(c,NAVY);
+   if(un)cHole(x,[px,py+r*.95],[px,py-r*.85],r*.44,col,0,1);else cHole(x,[px,py-r*.7],[px,py-r*2.75],r*.4,col,c.cuffWork==='yes',0)});
+  for(let i=n-1;i>=0;i--){const[px,py]=pos[i],un=c.cuffWork==='yes'&&i===0;drawButton(x,un?px+r*.2:px,un?py-r*2.05:py,r,bn,f)}}
+ else if(sp==='thick'){/* one large button seen at an angle, so its thickness shows */
+  const r=92,cx=240,cy=176,sq=.66,wall=r*(BTK?.42:.2),b=document.createElement('canvas');b.width=b.height=Math.ceil(r*2*CS+8);const y=b.getContext('2d');
+  const sv=BTK;BTK=0;drawButton(y,b.width/2,b.height/2,r*CS,bn,f);BTK=sv;
+  const bc=hex2(bn.c||f.avg||'#333'),dk=q=>`rgb(${bc.map(v=>Math.round(v*q)).join(',')})`;
+  x.save();let g=x.createRadialGradient(cx+8,cy+wall+r*sq*.4,r*.3,cx+8,cy+wall+r*sq*.4,r*1.25);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.ellipse(cx+8,cy+wall+r*sq*.35,r*1.25,r*sq*1.2,0,0,7);x.fill();
+  const wg=x.createLinearGradient(cx-r,0,cx+r,0);wg.addColorStop(0,dk(.38));wg.addColorStop(.35,dk(.78));wg.addColorStop(.7,dk(.55));wg.addColorStop(1,dk(.3));x.fillStyle=wg;
+  x.beginPath();x.ellipse(cx,cy+wall,r,r*sq,0,0,Math.PI);x.lineTo(cx-r,cy);x.ellipse(cx,cy,r,r*sq,0,Math.PI,0,true);x.closePath();x.fill();
+  x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=1;x.beginPath();x.ellipse(cx,cy+wall,r,r*sq,0,0,Math.PI);x.stroke();
+  x.save();x.translate(cx,cy);x.scale(1,sq);x.drawImage(b,-b.width/2/CS,-b.height/2/CS,b.width/CS,b.height/CS);x.restore();x.restore()}
+ else if(sp==='holes'){const r=52;cHole(x,[214,182],[420,182],30,holeCol(c,'#1c2338'),1,0);drawButton(x,128,182,r,bn,f)}
+ else if(sp==='vest5'||sp==='vest6'){const P=sp==='vest5'?[[239,196],[239,291]]:[[238,161],[238,242],[238,322]];P.forEach(([px,py])=>drawButton(x,px,py,7.6,bn,f));drawButton(x,241,364,11,bn,f)}
+ else if(sp==='braces'){[[130,114,8.6],[192,115,8.6],[286,114,8.2],[346,114,8.6],[194,148,8.8]].forEach(([px,py,r])=>drawButton(x,px,py,r,bn,f))}
+ else if(sp==='loops'){drawButton(x,196,148,9.4,bn,f)}
+ BTK=0;cardC.set(ck,cv);while(cardC.size>48)cardC.delete(cardC.keys().next().value);return cv}
+/* draw every live card in place; the canvas keeps its size, so nothing moves */
+function paintCards(root){(root||document).querySelectorAll('canvas[data-card]').forEach(cv=>{const[k,v]=cv.dataset.card.split('|'),src=cardDraw(k,v);if(!src)return;const g=cv.getContext('2d');g.drawImage(src,0,0)})}
+const icon=(k,v)=>{if(cardSpec(k,v))return `<span class="ic ph" aria-hidden="true"><canvas width="${CW}" height="${CH}" data-card="${k}|${v}"></canvas></span>`;if(OPH.has(k+'_'+v))return `<span class="ic ph${k==='leg'?' tall':''}" aria-hidden="true"><img src="opt/${k}_${v}.jpg" alt="" loading="lazy"></span>`;const ic=ICON[k];if(!ic)return '';const c=Object.assign({},S,{[k]:v});if(k==='lapel'&&g_mao())c.close='sb2';return `<span class="ic" aria-hidden="true">${lineArt(c,ic.view||'front',ic.box,k==='mix'&&v==='diff')}</span>`};
 const g_mao=()=>S.close==='mao';
 function chips(k,opts){return `<div class="chips">${opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${S[k]===v}">${esc(t)}</button>`).join('')}</div>`}
 function tiles(k,opts,multi){const n=opts.length;return `<div class="tiles ${n===2||n===4?'c2':'c3'}">${opts.map(([v,t])=>{const on=multi?S[v]==='yes':S[k]===v,ic=multi?icon(v,'yes'):icon(k,v);return `<button type="button" ${multi?`data-tog="${v}"`:`data-k="${k}" data-v="${v}"`} aria-pressed="${on}"${ic?'':' class="tx"'}>${ic}<span>${esc(t)}</span></button>`}).join('')}</div>`}
@@ -1855,7 +1914,7 @@ function renderPanes(){if(S.mono)loadRC();
  <nav class="secbar" id="secbar" aria-label="Sections">${SECS.filter(([id])=>secOn(id)).map(([id,t])=>`<button type="button" data-sec="${id}" aria-current="false">${t}</button>`).join('')}</nav>
  ${SECS.filter(([id])=>secOn(id)).map(([id,t,items])=>`<section class="dsec" id="sec-${id}"><h2 class="sec">${t}</h2>${items.map(part).join('')}</section>`).join('')}`;
  document.querySelectorAll('canvas[data-lin]').forEach(cv=>{const l=LININGS.find(o=>o.id===cv.dataset.lin);const src=liningCanvas(l);cv.getContext('2d').drawImage(src,0,0,Math.min(src.width,128),Math.min(src.height,128),0,0,96,96)});
- paintSprites(pane);
+ paintSprites(pane);paintCards(pane);
  $('ffor').hidden=S.mix!=='diff';if(S.mix!=='diff')fabFor='jacket';
  document.querySelectorAll('#ffor [data-ffor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ffor===fabFor));
  const m=$('mono');if(m)m.addEventListener('input',()=>{loadRC();m.value=m.value.replace(/[^a-zA-Z .&]/g,'').replace(/^ +/,'').replace(/  +/g,' ').slice(0,16);if(m.value.length<=3)m.value=m.value.toUpperCase();push();S.mono=m.value;
@@ -1913,7 +1972,7 @@ function summaryRows(){
   ...(EXTRAS?[['Construction',label('canvas',S.canvas),'g-canvas']]:[]),
   ['Outside pockets',`${S.hip==='none'?'No hip pockets':label('hip',S.hip)+(S.hip==='flap'||S.hip==='jetted'?', '+lo('hipAng'):'')+' hip pockets'}${S.ticket==='yes'&&S.hip!=='none'?', ticket pocket':''}, ${S.breast==='none'?'no breast pocket':lo('breast')+' breast pocket'}`,'g-hip'],
   ['Inside pockets',`${S.inN} inside pocket${S.inN==='1'?'':'s'}${inx.length?', plus '+inx.join(', ')+' pocket'+(inx.length>1?'s':''):''}, ${S.inClose==='open'?'open':'closed with a '+S.inClose}`,'g-inN'],
-  ['Sleeves',S.sleeveN==='0'?'No sleeve buttons':`${S.sleeveN} button${S.sleeveN==='1'?'':'s'}${+S.sleeveN>1?', '+lo('sleeveSp'):''}, ${S.cuffWork==='yes'?'working buttonholes':'decorative buttonholes'}${S.lastHole==='yes'?', last buttonhole in '+tn('lastThread'):''}`,'g-sleeveN'],
+  ['Sleeves',S.sleeveN==='0'?'No sleeve buttons':`${S.sleeveN} button${S.sleeveN==='1'?'':'s'}${+S.sleeveN>1?', '+lo('sleeveSp'):''}, ${S.cuffWork==='yes'?'working buttonholes':'decorative buttonholes'}${S.lastHole==='yes'?', contrast buttonhole nearest the cuff in '+tn('lastThread'):''}`,'g-sleeveN'],
   ...(S.close==='mao'?[]:[['Lapel',`${label('lapHole',S.lapHole)} buttonhole${EXTRAS&&S.lapHoleC==='contrast'&&S.lapHole!=='none'?' in '+tn('lapThread'):''}, ${lo('facing')} facing${S.stitch==='yes'?', pick stitching':''}`,'g-lapHole']]),
   ['Trousers',`${label('front',S.front)}, ${lo('waist')}, ${lo('leg')} leg, ${lo('hem')}`,'g-front'],
   ['Trouser pockets',`${S.tFront==='none'?'No front pockets':(t=>t[0].toUpperCase()+t.slice(1))(lo('tFront'))+' front pockets'}, ${S.tBack==='none'?'no back pocket':'back pocket on the right'}`,'g-tFront'],
