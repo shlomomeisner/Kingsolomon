@@ -285,6 +285,20 @@ header a.hgo{background:var(--ink);color:#fff;border-color:var(--ink)}header a.h
  .find{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media (max-width:480px){.steps{gap:0}.steps button i{display:none}.steps button{padding:12px 7px 11px;letter-spacing:.05em;font-size:12px}}
+
+/* design mode */
+body:not(.designing) .dhead,body:not(.designing) main.app,body:not(.designing) .dock,body:not(.designing) #order{display:none}
+body.designing .hgo{display:none}
+body.designing .hero,body.designing .facts,body.designing .looks,body.designing .atelier,body.designing .fit,body.designing .cloths,body.designing .ready{display:none}
+.dhead{position:relative}
+.dhead .back{position:absolute;left:max(4vw,20px);top:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+.dhead .back:hover{color:var(--ink)}
+.ready{text-align:center;padding:clamp(56px,8vw,110px) max(5vw,24px);background:#151515;color:#f3efe8}
+.ready .eyebrow{color:#c9a96e}
+.ready h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,4vw,54px);font-weight:400;margin:10px 0 8px}
+.ready p{margin:0 auto 26px;max-width:46ch;color:#cfc8bd;font-weight:300}
+.ready .btn{display:inline-flex;align-items:center;text-decoration:none;background:#f3efe8;color:#151515;border-color:#f3efe8}
+@media(max-width:900px){.dhead{padding-top:44px}.dhead .back{top:14px;left:20px}}
 </style>
 </head>
 <body>
@@ -325,11 +339,18 @@ header a.hgo{background:var(--ink);color:#fff;border-color:var(--ink)}header a.h
   <div><b>03</b><h2>Book your fitting</h2><p>Send your design with your measurements, or book a fitting and we take them for you.</p></div>
 </div>
 </section>
+<section class="fit" aria-label="Your fitting">
+  <img src="look/fitting.jpg" alt="A tailor measuring a client's shoulders at a fitting" loading="lazy" width="960" height="720">
+  <div><span class="eyebrow">Your fitting</span><h2>Measured by hand</h2><p>Come in and we take your measurements, or send your own. Either way your suit is cut to you, not to a size.</p><a class="btn d" href="#design">Design your suit</a></div>
+</section>
 <section class="cloths" id="cloths" aria-label="Featured cloths">
-  <div class="hd"><h2>From the cloth book</h2><a href="#design">All cloths</a></div>
+  <div class="hd"><h2>From the cloth book</h2><a href="#design" data-dtab="fabric">All cloths</a></div>
   <div class="strip" id="strip"></div>
 </section>
-<div class="dhead" id="design"><h2>Design your suit</h2><p>Every choice shows on the suit as you make it.</p></div>
+<section class="ready" aria-label="Start designing">
+  <span class="eyebrow">Your suit</span><h2>Ready to design yours?</h2><p>Pick the cloth, the cut, the lining and the buttons. It takes a few minutes, and nothing is sent until you ask.</p><a class="btn" href="#design">Design your suit</a>
+</section>
+<div class="dhead" id="design"><a class="back" href="#">&#8249; Back to the home page</a><h2>Design your suit</h2><p>Every choice shows on the suit as you make it.</p></div>
 <main class="app">
   <section class="stage" id="stage" aria-label="Suit preview">
     <div class="tag"><b id="tagName">Your suit</b><span id="tagSub"></span></div>
@@ -392,10 +413,6 @@ header a.hgo{background:var(--ink);color:#fff;border-color:var(--ink)}header a.h
   <a href="#order">Order</a>
 </nav>
 
-<section class="fit" aria-label="Your fitting">
-  <img src="look/fitting.jpg" alt="A tailor measuring a client's shoulders at a fitting" loading="lazy" width="960" height="720">
-  <div><span class="eyebrow">Your fitting</span><h2>Measured by hand</h2><p>Come in and we take your measurements, or send your own. Either way your suit is cut to you, not to a size.</p><a class="btn d" href="#order">Request your suit</a></div>
-</section>
 <section class="band" id="order">
   <div class="two">
     <div>
@@ -1977,12 +1994,20 @@ function renderStrip(){
 (function(){const ch=$('fchips');if(!ch)return;window.__chipDraw=()=>{const v=$('fclr').value;ch.innerHTML=[['','All colours'],...FAMS.map(([n])=>[n,n])].map(([a,l])=>`<button type="button" data-clr="${esc(a)}" aria-pressed="${v===a}">${esc(l)}</button>`).join('')};__chipDraw();
  ch.addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;$('fclr').value=b.dataset.clr;$('fclr').dispatchEvent(new Event('change'))})})();
 const LOOKS={city:{fabric:'26VB017',close:'db6',lapel:'peak',piece:'two',facing:'self'},club:{fabric:'26SU082',close:'sb2',lapel:'notch',piece:'three',facing:'self'},evening:{fabric:'26SU257',close:'sb1',lapel:'peak',piece:'two',facing:'satin'},country:{fabric:'26SU067',close:'sb2',lapel:'notch',piece:'two',facing:'self'}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(!b)return;const L=LOOKS[b.dataset.look];if(!L||!FBY[L.fabric])return;push();Object.assign(S,L,{tfabric:L.fabric,mix:'same'});changed();setTab('style');$('design').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(!b)return;const L=LOOKS[b.dataset.look];if(!L||!FBY[L.fabric])return;push();Object.assign(S,L,{tfabric:L.fabric,mix:'same'});changed();setTab('style');goDesign()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;S.fabric=b.dataset.pick;if(S.mix!=='diff')S.tfabric=S.fabric;changed();$('design').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;S.fabric=b.dataset.pick;if(S.mix!=='diff')S.tfabric=S.fabric;changed();setTab('fabric');goDesign()});
+/* design mode: the designer is its own page, opened from a Design button or a look */
+function route(){const h=location.hash,d=h==='#design'||h==='#order';document.body.classList.toggle('designing',d);
+ if(d){requestAnimationFrame(()=>{draw();if(h==='#order')$('order').scrollIntoView();else scrollTo(0,0)})}
+ else{const t=h&&h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView();else scrollTo(0,0)}}
+function goDesign(){if(location.hash==='#design')route();else location.hash='#design'}
+addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dtab]');if(a)setTab(a.dataset.dtab)});
 window.__suit={renderSuit,S:()=>S,set:o=>{Object.assign(S,o);changed()},tileFor,FBY:()=>FBY,atlas,atl};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+
 </script>
 </body>
 </html>
