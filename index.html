@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="King Solomon">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
-<meta name="claude:search" content="A made-to-measure suit configurator with a clean product-shot preview of the jacket and folded trousers drawn in the real cloth. Customers browse 1,551 real 26SS and 26FW suiting cloths by collection, mill, pattern and colour, choose the style from line drawings (front, lapel, pockets, vents, trousers), then lining, buttons and a monogram, and see the jacket from the front, back and inside. It ends with an order summary and a request form that takes no payment.">
+<meta name="claude:search" content="A made-to-measure suit configurator with a clean product-shot preview of the jacket and folded trousers drawn in the real cloth. Customers browse 1,552 real 26SS and 26FW suiting cloths by collection, mill, pattern and colour, choose the style from line drawings (front, lapel, pockets, vents, trousers), then lining, buttons and a monogram, and see the jacket from the front, back and inside. It ends with an order summary and a request form that takes no payment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -313,12 +313,12 @@ body.designing .hero,body.designing .facts,body.designing .looks,body.designing 
   <div class="txt">
     <span class="eyebrow">Made to measure</span>
     <h1>A suit cut for you, in the <em>cloth you choose.</em></h1>
-    <p>Pick from 1,551 cloths, then shape every detail: lapels, buttons, pockets, lining. See it change as you go, and send us your design when it feels right.</p>
+    <p>Pick from 1,552 cloths, then shape every detail: lapels, buttons, pockets, lining. See it change as you go, and send us your design when it feels right.</p>
     <div class="cta"><a class="btn" href="#design">Design your suit</a><a class="btn ghost" href="#looks">See the looks</a></div>
   </div>
 </section>
 <section class="facts" aria-label="At a glance">
-  <div><b>1,551</b><span>cloths</span></div><div><b>341</b><span>linings</span></div><div><b>190</b><span>buttons</span></div><div><b>1</b><span>suit, cut for you</span></div>
+  <div><b>1,552</b><span>cloths</span></div><div><b>341</b><span>linings</span></div><div><b>190</b><span>buttons</span></div><div><b>1</b><span>suit, cut for you</span></div>
 </section>
 <section class="looks" id="looks" aria-label="Looks">
   <div class="hd"><div><span class="eyebrow">The looks</span><h2>Start from a look</h2><p>Pick one and the cloth and cut are set for you. Change anything you like after.</p></div></div>
@@ -1104,7 +1104,7 @@ const PH={
  sb2_notch:{len:78},sb1_peak:{len:78},sb1_notch:{len:78},sb2_peak:{len:78},
  db4_peak:{len:78},db6_peak:{len:78},mao:{len:78},back:{len:78},inside:{len:78},trousers:{wid:44}
 };
-const PHV='24';
+const PHV='25';
 const PHD={};
 const phKey=c=>c.close==='mao'?'mao':c.close+'_'+c.lapel;
 const hasPhoto=c=>!!(PHD[phKey(c)]&&PHD.trousers);
@@ -1149,15 +1149,16 @@ function phLayer(key,f,l,bn,tw,th){
  const P=phScaled(key,P0,tw,th);
  const {w,h}=P,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});
  const t=tileFor(f);
- if(t){const k=SWCM*P.pxcm/200,ts=k<1?shrinkTile(t.cv,k):null,pat=x.createPattern(ts||t.cv,'repeat');pat.setTransform(ts?new DOMMatrix([t.cv.width*k/ts.width,0,0,t.cv.height*k/ts.height,w/2,0]):new DOMMatrix([k,0,0,k,w/2,0]));x.imageSmoothingEnabled=!!ts;x.fillStyle=pat}else x.fillStyle=f.avg||'#333';
+ if(t){const k=SWCM*P.pxcm/200,ts=k<1?shrinkTile(t.cv,k):growTile(t.cv,k),pat=x.createPattern(ts,'repeat');pat.setTransform(new DOMMatrix([t.cv.width*k/ts.width,0,0,t.cv.height*k/ts.height,w/2,0]));x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle=pat}else x.fillStyle=f.avg||'#333';
  x.fillRect(0,0,w,h);x.imageSmoothingEnabled=true;
  const img=x.getImageData(0,0,w,h),o=img.data;
  const lc=hex2(l.p==='match'?(f.avg||'#333'):l.c),lY=lc[0]*.299+lc[1]*.587+lc[2]*.114,lq=lc.map(v=>lY+(v-lY)*.7),own=l.p!=='match';
  let LD=null;{const lt=l.p==='img'&&P.lc?liningTile(l,f):null;if(lt){const kk=P.pxcm*lt.s/CM,ts=kk<1?shrinkTile(lt.cv,kk):null,lp=document.createElement('canvas');lp.width=w;lp.height=h;const lg=lp.getContext('2d',{willReadFrequently:true}),pt=lg.createPattern(ts||lt.cv,'repeat');pt.setTransform(ts?new DOMMatrix([lt.cv.width*kk/ts.width,0,0,lt.cv.height*kk/ts.height,w/2,0]):new DOMMatrix([kk,0,0,kk,w/2,0]));lg.fillStyle=pt;lg.fillRect(0,0,w,h);LD=lg.getImageData(0,0,w,h).data;lp.width=lp.height=0}}
  const HLK=.4;/* softer fold highlights so the suit reads as the swatch's own colour */
  const fy=hex2(f.avg||'#333'),dk=Math.min(1,Math.max(0,(76-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/56));
- const CK=1-.1*Math.min(1,Math.max(0,(150-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/90));/* a flat colour reads lighter than the same colour with weave and grain, so darker cloths sit a touch deeper to look like their swatch */
- for(let i=0,n=w*h;i<n;i++){const j=i*4,s0=P.sh[i],s=s0>1?1+(s0-1)*HLK:s0,r0=o[j],g0=o[j+1],b0=o[j+2];let r,g,b;
+ const CK=1-.05*Math.min(1,Math.max(0,(150-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/90));/* a flat colour reads lighter than the same colour with weave and grain, so darker cloths sit a touch deeper to look like their swatch */
+ const fY=fy[0]*.299+fy[1]*.587+fy[2]*.114,LT=Math.min(1,Math.max(0,(fY-135)/85)),DKK=1-.38*LT,HLK2=HLK*(1-.35*LT);/* light cloths: gentler shadows and highlights, so the suit keeps the swatch's own colour and seams read as soft shadow, not dirt */
+ for(let i=0,n=w*h;i<n;i++){const j=i*4,s0=P.sh[i],s=s0>1?1+(s0-1)*HLK2:1-(1-s0)*DKK,r0=o[j],g0=o[j+1],b0=o[j+2];let r,g,b;
   if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1));r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
   else{r=r0*s;g=g0*s;b=b0*s}
   const tl=P.lc?P.lc[i]/255:0;
@@ -1196,6 +1197,18 @@ function drawButton(x,cx,cy,r,bn,f){
 }
 /* cloth tile shrunk with proper averaging (no shimmer on fine checks), cached per size */
 const tileS=new WeakMap();
+/* cloth tile enlarged smoothly, then lightly sharpened, so the weave stays crisp on a phone instead of blocky or soft; wraps at the edges so it still tiles */
+const tileG=new WeakMap();
+function growTile(cv,k){k=Math.min(k,4);let m=tileG.get(cv);if(!m){m=new Map();tileG.set(cv,m)}const tw=Math.max(2,Math.round(cv.width*k)),th=Math.max(2,Math.round(cv.height*k)),ck=tw+'x'+th;if(m.has(ck))return m.get(ck);
+ const b=document.createElement('canvas');b.width=tw*3;b.height=th*3;const bg=b.getContext('2d');bg.imageSmoothingEnabled=true;bg.imageSmoothingQuality='high';
+ for(let yy=0;yy<3;yy++)for(let xx=0;xx<3;xx++)bg.drawImage(cv,xx*tw,yy*th,tw,th);
+ const c=document.createElement('canvas');c.width=tw;c.height=th;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(b,tw,th,tw,th,0,0,tw,th);b.width=b.height=0;
+ if(k>1.05){const im=g.getImageData(0,0,tw,th),d=im.data,src=new Uint8ClampedArray(d),a=Math.min(.9,.35+.25*(k-1)),r=Math.max(1,Math.round(k*.6));
+  for(let y=0;y<th;y++)for(let x0=0;x0<tw;x0++){const j=(y*tw+x0)*4;let s0=0,s1=0,s2=0,n=0;
+   for(let dy=-r;dy<=r;dy+=r)for(let dx=-r;dx<=r;dx+=r){const q=(((y+dy+th)%th)*tw+((x0+dx+tw)%tw))*4;s0+=src[q];s1+=src[q+1];s2+=src[q+2];n++}
+   d[j]=src[j]+a*(src[j]-s0/n);d[j+1]=src[j+1]+a*(src[j+1]-s1/n);d[j+2]=src[j+2]+a*(src[j+2]-s2/n)}
+  g.putImageData(im,0,0)}
+ m.set(ck,c);if(m.size>6)m.delete(m.keys().next().value);return c}
 function shrinkTile(cv,k){let m=tileS.get(cv);if(!m){m=new Map();tileS.set(cv,m)}const tw=Math.max(2,Math.round(cv.width*k)),th=Math.max(2,Math.round(cv.height*k)),ck=tw+'x'+th;if(m.has(ck))return m.get(ck);
  const c0=stepDown(cv,tw),c=document.createElement('canvas');c.width=tw;c.height=th;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c0,0,0,tw,th);m.set(ck,c);if(m.size>8)m.delete(m.keys().next().value);return c}
 function stepDown(src,tw){let c=src;while(c.width>tw*2){const n=document.createElement('canvas');n.width=Math.round(c.width/2);n.height=Math.round(c.height/2);const g=n.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,n.width,n.height);c=n}return c}
