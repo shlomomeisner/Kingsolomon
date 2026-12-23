@@ -1148,7 +1148,7 @@ const SHORT={sb1:'One button',sb2:'Two button',db4:'Double-breasted, four button
 let fabFor='jacket';
 const HOUSE=['Signature Flannel','Performance Wool','Elite Wool','Weighty Wool','Tweed Wool','Innovative Fiber','Fresh Fabric for Revisited','Tuxedo I','Tuxedo II','Elite Wool I','Prestige Wool','Wool & Silk','Natural Linen','Blend Wool','Coat 25L7','Coat 25F5'];
 const MILLS=['VBC','Reda','Guabello','Marzotto','Delfino'];
-const FAMS=[['Navy',c=>/navy|dark blue/i.test(c)],['Blue',c=>/blue/i.test(c)&&!/navy|dark blue/i.test(c)],['Grey',c=>/grey/i.test(c)],['Black',c=>/^black$/i.test(c)],['Brown',c=>/brown|coffee/i.test(c)],['Green',c=>/green/i.test(c)],['Light',c=>/khaki|cream|white|yellow/i.test(c)],['Rich colors',c=>/purple|wine|red|pink|orange|maroon/i.test(c)]];
+const FAMS=[['Navy',c=>/navy|dark blue/i.test(c)],['Blue',c=>/blue/i.test(c)&&!/navy|dark blue/i.test(c)],['Grey',c=>/grey/i.test(c)],['Black',c=>/^black$/i.test(c)],['Brown',c=>/brown|coffee|camel|taupe/i.test(c)],['Green',c=>/green|sage|olive|teal/i.test(c)],['Light',c=>/khaki|cream|white|yellow|sand/i.test(c)],['Rich colors',c=>/purple|wine|red|pink|orange|maroon|rust|copper|coral|plum/i.test(c)]];
 const PAGE=30;
 
 /* ---------- state ---------- */
@@ -1413,7 +1413,7 @@ function phLayer(key,f,l,bn,tw,th,c){
   if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1)+GL[i]*GLK);r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
   else{r=r0*s;g=g0*s;b=b0*s}
   const tl=P.lc?P.lc[i]/255:0;
-  if(tl>0){const v=Math.max(.45,Math.min(.97,s/P.lm));/* the lining keeps an even tone right to the lapel edge: no bright fringe where the photo lit the edge */let lr,lg,lb;const vm=VM?VM[i]:0;if(vm===2){const vv=1+(v-1)*.4;lr=222*vv*.88;lg=220*vv*.88;lb=215*vv*.88}else if(vm){const q=vm===3?.78:.92,vv=Math.min(1.06,1+(v-1)*.45);lr=r0*vv*q;lg=g0*vv*q;lb=b0*vv*q}else if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
+  if(tl>0){const v=Math.max(.45,Math.min(.97,s/P.lm));/* the lining keeps an even tone right to the lapel edge: no bright fringe where the photo lit the edge */let lr,lg,lb;const vm=VM?VM[i]:0;if(vm===2){const vv=1+(v-1)*.35;lr=240*vv*.93;lg=239*vv*.93;lb=235*vv*.93}else if(vm){const q=vm===3?(.86-.08*dk0):.97,vv=Math.min(1.06,1+(v-1)*.45);lr=r0*vv*q;lg=g0*vv*q;lb=b0*vv*q}else if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
   if(tl<1){const q=1-(1-CK)*(1-tl);r*=q;g*=q;b*=q}
   o[j]=r>255?255:r;o[j+1]=g>255?255:g;o[j+2]=b>255?255:b;o[j+3]=P.al[i]}
  x.putImageData(img,0,0);
@@ -1980,7 +1980,7 @@ function fillFilters(){
 function filtered(){
  const q=$('fq').value.trim().toLowerCase(),col=$('fcol').value,pat=$('fpat').value,fam=FAMS.find(a=>a[0]===$('fclr').value),sea=$('fsea').value;
  const words=q.split(/\s+/).filter(Boolean);
- return FAB.filter(f=>(!col||f.col===col)&&(!pat||f.pat===pat)&&(!fam||fam[1](f.clr))&&(!sea||season(f)===sea)&&words.every(w=>[f.id,f.fc,f.col,f.clr,f.pat,f.comp,fyarn(f.yarn),f.yarn,f.cat,fname(f)].join(' ').toLowerCase().replace(/super\s+/g,'super').includes(w.replace(/^super\s*/,'super'))));
+ return FAB.filter(f=>(!col||f.col===col)&&(!pat||f.pat===pat)&&(!fam||fam[1](f.clr))&&(!sea||season(f)===sea)&&words.every(w=>[f.id,f.fc,f.col,f.clr,f.bk,f.pat,f.comp,fyarn(f.yarn),f.yarn,f.cat,fname(f)].join(' ').toLowerCase().replace(/super\s+/g,'super').includes(w.replace(/^super\s*/,'super'))));
 }
 const short=f=>[fcomp(f.comp),fyarn(f.yarn)].filter(Boolean).join(' · ');
 const fcard=f=>`<div class="fc"><button type="button" class="fz" data-zoom="${esc(f.id)}" aria-label="See ${esc(fname(f))} larger"><i data-sp="${esc(f.id)}" data-ar="${fcols===1?.5:.667}" data-hi></i></button><button type="button" data-k="${fabFor==='trousers'?'tfabric':'fabric'}" data-v="${esc(f.id)}" aria-pressed="${(fabFor==='trousers'?S.tfabric:S.fabric)===f.id}"><b>${esc(fname(f))}</b><small>${esc(ffrom(f))} · ${esc(f.id)}</small><small>${esc(short(f))}</small></button></div>`;
@@ -1996,7 +1996,7 @@ function moreFabrics(){const list=filtered(),from=Math.min(shown,list.length);sh
 function fmoreSet(list){$('fmore').hidden=list.length<=shown;$('fmore').textContent=`Show more (${list.length-shown})`}
 function openZoom(id){const f=FBY[id];if(!f)return;const z=$('zimg');z.removeAttribute('style');z.dataset.sp=f.id;z.dataset.ar=1;z.setAttribute('data-hi','');delete z.dataset.hiOn;paintSprites(z.parentNode);
  const k=fabFor==='trousers'?'tfabric':'fabric',on=(fabFor==='trousers'?S.tfabric:S.fabric)===f.id;
- const rows=[['Book code',f.id],['Mill ref',f.fc],['Composition',fcomp(f.comp)],['Yarn',fyarn(f.yarn)],['Weight',fwt(f.wt)],['For',f.cat]].filter(r=>r[1]);
+ const rows=[['Book code',f.id],['Book name',f.bk?[f.bk,(f.pat||'').toLowerCase()].filter(Boolean).join(' '):''],['Mill ref',f.fc],['Composition',fcomp(f.comp)],['Yarn',fyarn(f.yarn)],['Weight',fwt(f.wt)],['For',f.cat]].filter(r=>r[1]);
  $('zinfo').innerHTML=`<h2>${esc(fname(f))}</h2><p>${esc(ffrom(f))}</p><dl class="spec">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><button type="button" class="btn" data-k="${k}" data-v="${esc(f.id)}"${on?' disabled':''}>${on?'This is your cloth':'Choose this cloth'}</button>`;
  const d=$('fzoom');if(!d.open)(d.showModal?d.showModal():d.setAttribute('open',''))}
 function renderFabrics(){if(window.__chipDraw)__chipDraw();$('fabrics').className='fabs c'+fcols;document.querySelectorAll('[data-cols]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cols===fcols));
@@ -2008,7 +2008,7 @@ function renderFabrics(){if(window.__chipDraw)__chipDraw();$('fabrics').classNam
 }
 function renderCloth(){
  const f=fabFor==='trousers'?tfab():fab(),oc=$('cpv')&&$('cpv').firstChild;
- const rows=[['Book code',f.id],['Mill ref',f.fc],['Composition',fcomp(f.comp)],['Yarn',fyarn(f.yarn)],['Weight',fwt(f.wt)],['For',f.cat]].filter(r=>r[1]);
+ const rows=[['Book code',f.id],['Book name',f.bk?[f.bk,(f.pat||'').toLowerCase()].filter(Boolean).join(' '):''],['Mill ref',f.fc],['Composition',fcomp(f.comp)],['Yarn',fyarn(f.yarn)],['Weight',fwt(f.wt)],['For',f.cat]].filter(r=>r[1]);
  $('cloth').innerHTML=`<div class="cpv" id="cpv" aria-hidden="true"></div><i class="big" data-sp="${esc(f.id)}" data-hi role="button" aria-label="See your cloth larger"></i><div><span class="eyebrow" style="font-size:10px">Your cloth</span><h2>${esc(fname(f))}</h2><p>${esc(ffrom(f))}</p><dl class="spec">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
  paintSprites($('cloth'));if(oc)$('cpv').append(oc);
 }
@@ -2020,8 +2020,8 @@ function summaryRows(){
  const inx=[['inPen','pen'],['inPhone','phone'],['inCard','card']].filter(([k])=>S[k]==='yes').map(a=>a[1]);
  return [
   ['Suit',label('piece',S.piece),'g-piece'],
-  ['Cloth',`${fname(f)}, ${ffrom(f)}, ${f.id}${f.fc?' (mill ref '+f.fc+')':''}${f.comp?', '+fcomp(f.comp):''}`,'fabric'],
-  ...(S.mix==='diff'?[['Trouser cloth',(t=>`${fname(t)}, ${ffrom(t)}, ${t.id}${t.fc?' (mill ref '+t.fc+')':''}`)(tfab()),'fabric']]:[]),
+  ['Cloth',`${fname(f)}${f.bk?' (book name: '+[f.bk,(f.pat||'').toLowerCase()].filter(Boolean).join(' ')+')':''}, ${ffrom(f)}, ${f.id}${f.fc?' (mill ref '+f.fc+')':''}${f.comp?', '+fcomp(f.comp):''}`,'fabric'],
+  ...(S.mix==='diff'?[['Trouser cloth',(t=>`${fname(t)}${t.bk?' (book name: '+[t.bk,(t.pat||'').toLowerCase()].filter(Boolean).join(' ')+')':''}, ${ffrom(t)}, ${t.id}${t.fc?' (mill ref '+t.fc+')':''}`)(tfab()),'fabric']]:[]),
   ['Jacket',S.close==='mao'?'Mandarin collar, five buttons':`${label('close',S.close)}, ${lo('lapel')} lapel, ${lo('lapw')} width`,'g-close'],
   ['Fit',`${label('fit',S.fit)} fit, ${lo('len')} length, ${lo('shoulder')} shoulder`,'g-fit'],
   ['Vents',label('vent',S.vent),'g-vent'],
@@ -2420,7 +2420,7 @@ $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('outText
 
 /* ---------- the cloth book ---------- */
 function loadBook(){
- return fetch('fabrics.json?v='+HIV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ return fetch('fabrics.json?v='+HIV+'n').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   const g=f=>{const h=HOUSE.indexOf(f.col);return h>=0?h:100+MILLS.indexOf(f.col)};
   FAB=d.map((f,n)=>Object.assign(f,{n})).sort((a,b)=>g(a)-g(b)||a.n-b.n);FBY={};ROWS={};
   FAB.forEach(f=>{ROWS[f.b]=Math.max(ROWS[f.b]||0,Math.floor(f.i/10)+1)});
