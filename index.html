@@ -36,7 +36,8 @@ header a:hover{background:var(--ink);color:#fff}
 .app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr)}
 .stage{position:sticky;top:0;height:calc(100vh - 80px);height:calc(100dvh - 80px);min-height:520px;background:radial-gradient(ellipse 70% 60% at 50% 45%,#f8f7f5,#ecebe7);overflow:hidden;z-index:2}
 .pic{position:absolute;inset:70px 40px 64px}
-.pic{display:flex;align-items:center;justify-content:center}.pic canvas{display:block;max-width:100%;max-height:100%}
+.pic{display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y;overflow:hidden}.pic canvas{will-change:transform}.pic.zoomed{touch-action:none;cursor:grab;z-index:3}
+.zout{position:absolute;right:16px;top:70px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);font-size:22px;line-height:1;color:var(--ink)}.pic canvas{display:block;max-width:100%;max-height:100%}
 .gl3{position:relative;width:100%;height:100%}.gl3 canvas{width:100%!important;height:100%!important;max-width:none;max-height:none;cursor:grab;touch-action:none}.gl3hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;letter-spacing:.08em;color:var(--mut);pointer-events:none;transition:opacity .4s}.gl3hint.off{opacity:0}.gl3msg{font-size:13px;letter-spacing:.08em;color:var(--mut)}
 .sec{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;margin:8px 0 16px;padding-top:6px;border-top:1px solid var(--line)}.sec:first-child{border-top:0;padding-top:0}
 .ttab small{font-size:11px;letter-spacing:0;opacity:.6;margin-left:4px}@media(min-width:900px){.ffor.ttab{margin-right:0}}
@@ -100,7 +101,29 @@ header a:hover{background:var(--ink);color:#fff}
 .find input,.find select{min-height:46px;font-size:16px;letter-spacing:0;text-transform:none;padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:2px}
 .find input:focus,.find select:focus{border-color:var(--ink);outline:0}
 .count{font-size:13px;color:var(--mut);margin:0 0 12px}
-.fabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}
+.fabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.fabs.c1{grid-template-columns:minmax(0,1fr)!important}.fabs.c2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.fabs .fc{display:flex;flex-direction:column;min-width:0}
+.fabs .fz{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.fabs .fc>button[data-k]{flex:1}
+.fabs.c2 i{aspect-ratio:3/2}.fabs.c1 i{aspect-ratio:2/1}
+.fabs .fc:has(button[aria-pressed=true]) i{outline-color:var(--ink)}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.fbar .count{margin:0}
+.fview{display:flex;border:1px solid var(--line);border-radius:2px}
+.fview button{width:40px;height:34px;border:0;background:#fff;display:grid;place-items:center;padding:0}
+.fview button+button{border-left:1px solid var(--line)}
+.fview svg{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:1.2}
+.fview button[aria-pressed=true]{background:var(--ink)}.fview button[aria-pressed=true] svg{stroke:#fff}
+.fzoom{border:0;padding:0;width:min(94vw,620px);max-height:94vh;background:#fff;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:auto}
+.fzoom::backdrop{background:rgba(20,20,20,.55)}
+.fzoom .zimg{width:100%;aspect-ratio:1;background-color:#ddd;background-size:cover;background-position:center}
+.fzoom .zinfo{padding:16px 18px 20px}.fzoom h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:500;margin:0}
+.fzoom p{margin:2px 0 10px;color:var(--mut);font-size:14px}.fzoom .btn{width:100%;margin-top:14px;background:var(--ink);color:#fff;border-color:var(--ink)}.fzoom .btn:disabled{background:var(--soft);color:var(--mut);border-color:var(--line)}
+.fzoom .x{position:absolute;top:10px;right:10px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:16px;z-index:2}
+.cloth{position:sticky;top:0;z-index:4;background:#fff;grid-template-columns:auto auto minmax(0,1fr)!important;gap:12px!important;align-items:center!important;padding:10px 0 12px!important;margin:0 0 16px!important}
+.cloth .cpv{width:62px;height:88px;display:flex;align-items:center;justify-content:center;background:var(--soft);border-radius:2px}.cloth .cpv canvas{max-width:100%;max-height:100%}
+.cloth .big{width:64px!important;cursor:zoom-in}.cloth h2{font-size:22px!important;line-height:1.15}.cloth p{margin:0!important;font-size:13px!important}
+.cloth .spec{display:none}
 .fabs button{display:flex;flex-direction:column;gap:2px;padding:0;border:0;background:none;text-align:left;font-size:14px;line-height:1.35}
 .fabs i{display:block;width:100%;aspect-ratio:2/1;border-radius:3px;margin-bottom:7px;background-size:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);outline:1.5px solid transparent;outline-offset:3px}
 .fabs button:hover i{outline-color:#cfcbc3}
@@ -162,6 +185,7 @@ footer{color:var(--mut);padding:22px max(5vw,16px) 34px;font-size:13px;font-weig
  .phead .steps{flex:1;margin:0;border-bottom:0}
  .x{display:grid;place-items:center;flex:none;width:52px;min-height:48px;border:0;background:#fff;font-size:20px;color:var(--ink)}
  .phead{top:-18px}
+ .panel .cloth{top:31px}
  .done{display:block;position:sticky;bottom:0;background:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:18px}
  .done .btn{width:100%;min-height:52px}
  #veil{display:block;position:fixed;inset:0;background:rgba(20,20,20,.28);z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -172,7 +196,6 @@ footer{color:var(--mut);padding:22px max(5vw,16px) 34px;font-size:13px;font-weig
  .dock svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
  .dock a,.dock .go{display:flex;align-items:center;justify-content:center;margin:12px 12px 12px 4px;min-height:0!important;background:var(--ink);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-radius:2px}
  .fabs{grid-template-columns:minmax(0,1fr)!important;gap:20px}
- .panel .cloth{display:none}
  header a{display:none}
  .find{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.find .q{grid-column:1/-1}.find label{font-size:0;gap:0}.find .q{font-size:0}.find select{font-size:14px;padding:8px 6px}
  .two{grid-template-columns:minmax(0,1fr)}
@@ -201,7 +224,7 @@ footer{color:var(--mut);padding:22px max(5vw,16px) 34px;font-size:13px;font-weig
 .hero .shot{position:relative;background:radial-gradient(ellipse 70% 62% at 50% 46%,#f7f5f1,#e7e4dd);display:flex;align-items:center;justify-content:center;padding:40px 30px}
 .hero .shot .pic2{width:100%;height:100%;max-height:calc(100vh - 140px);min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .hero .shot{min-width:0;overflow:hidden}
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 canvas{max-width:100%!important;height:auto!important}
 .hero .shot .cap{position:absolute;left:28px;bottom:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
@@ -394,6 +417,7 @@ h3.sub{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:
   <section class="stage" id="stage" aria-label="Suit preview">
     <div class="tag"><b id="tagName">Your suit</b><span id="tagSub"></span></div>
     <div class="pic" id="pic"></div>
+    <button type="button" class="zout" id="zout" hidden aria-label="Back to the whole suit">&#8722;</button>
     <button type="button" class="arr l" id="vprev" aria-label="Previous view">&#8249;</button>
     <button type="button" class="arr r" id="vnext" aria-label="Next view">&#8250;</button>
     <div class="views" id="views">
@@ -425,11 +449,13 @@ h3.sub{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:
         <label>Collection<select id="fcol"></select></label>
         <label>Pattern<select id="fpat"></select></label>
         <label>Color<select id="fclr"></select></label>
+        <label>Season<select id="fsea"><option value="">Any season</option><option value="ss">Spring and summer</option><option value="all">All year</option><option value="aw">Autumn and winter</option></select></label>
       </div>
       <div class="chips" id="fchips" role="group" aria-label="Color"></div>
-      <p class="count" id="fcount"></p>
-      <div class="fabs" id="fabrics"></div>
+      <div class="fbar"><p class="count" id="fcount"></p><div class="fview" role="group" aria-label="Swatches per row"><button type="button" data-cols="1" aria-pressed="false" aria-label="One per row"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/></svg></button><button type="button" data-cols="2" aria-pressed="true" aria-label="Two per row"><svg viewBox="0 0 16 16"><rect x="1.5" y="2" width="5.5" height="12"/><rect x="9" y="2" width="5.5" height="12"/></svg></button></div></div>
+      <div class="fabs c2" id="fabrics"></div>
       <div class="more"><button type="button" class="btn g" id="fmore" hidden>Show more</button></div>
+      <dialog class="fzoom" id="fzoom" aria-label="Cloth, larger"><button type="button" class="x" data-zclose aria-label="Close">&#10005;</button><div class="zimg" id="zimg"></div><div class="zinfo" id="zinfo"></div></dialog>
     </div>
     <div class="pane" id="pane-design" hidden></div>
     <div class="pane" id="pane-review" hidden>
@@ -502,6 +528,7 @@ h3.sub{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:
 <script>
 {
 /* ---------- options ---------- */
+/* set aside Dec 23: prints that read as photos of faces or people (FLLDL091 lion, FLLDL092 wolf, FLLXH001C, JFLLXH095, JFLLXH103, JFLLXH105, JFLLXH115) */
 const LININGS=[
 {id:'FLLYK1780-112',f:'Bemberg',cm:'100% cupro',c:'#cfd8dc',p:'img'},
 {id:'FLLYK1780-110',f:'Bemberg',cm:'100% cupro',c:'#a2afc0',p:'img'},
@@ -549,10 +576,7 @@ const LININGS=[
 {id:'FLLXH009C',f:'Artistic',cm:'100% polyester',c:'#a3a3aa',p:'img'},
 {id:'FLLXH010C',f:'Artistic',cm:'100% polyester',c:'#b49ea4',p:'img'},
 {id:'FLLXH011C',f:'Artistic',cm:'100% polyester',c:'#b7adae',p:'img'},
-{id:'JFLLXH103',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#b0aeac',p:'img'},
-{id:'FLLXH001C',f:'Artistic',cm:'100% polyester',c:'#bbb7b8',p:'img'},
 {id:'FLLXH002C',f:'Artistic',cm:'100% polyester',c:'#cdb1a4',p:'img'},
-{id:'JFLLXH095',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#938d8f',p:'img'},
 {id:'FLLXH003C',f:'Artistic',cm:'100% polyester',c:'#807a7c',p:'img'},
 {id:'JFLLXH101',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#9b9a98',p:'img'},
 {id:'FLLXH012C',f:'Artistic',cm:'100% polyester',c:'#7a757c',p:'img'},
@@ -565,7 +589,6 @@ const LININGS=[
 {id:'FLLXH006C',f:'Artistic',cm:'100% polyester',c:'#475455',p:'img'},
 {id:'FLLXH007C',f:'Artistic',cm:'100% polyester',c:'#586467',p:'img'},
 {id:'FLLXH025C',f:'Artistic',cm:'100% polyester',c:'#695a61',p:'img'},
-{id:'JFLLXH115',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#b3aaa0',p:'img'},
 {id:'JFLLXH079',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#8694a9',p:'img'},
 {id:'JFLLXH080',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#c7c6ce',p:'img'},
 {id:'FLLXH015C',f:'Artistic',cm:'100% polyester',c:'#9496a7',p:'img'},
@@ -583,7 +606,6 @@ const LININGS=[
 {id:'JFLLXH123',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#748692',p:'img'},
 {id:'JFLLXH054',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#9ca7b6',p:'img'},
 {id:'JFLLXH059',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#495853',p:'img'},
-{id:'JFLLXH105',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#586e83',p:'img'},
 {id:'FLLXH021C',f:'Artistic',cm:'100% polyester',c:'#5c6171',p:'img'},
 {id:'JFLLXH037',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#c4bcb8',p:'img'},
 {id:'JFLLXH035',f:'Artistic',cm:'61% polyester, 39% viscose',c:'#7a9492',p:'img'},
@@ -831,8 +853,6 @@ const LININGS=[
 {id:'FLLYH138',f:'Printed',cm:'100% polyester',c:'#645c77',p:'img'},
 {id:'FLLYH134',f:'Printed',cm:'100% polyester',c:'#585d6a',p:'img'},
 {id:'FLLYH133',f:'Printed',cm:'100% polyester',c:'#68393d',p:'img'},
-{id:'FLLDL091',f:'Printed',cm:'100% polyester',c:'#b297a0',p:'img'},
-{id:'FLLDL092',f:'Printed',cm:'100% polyester',c:'#474752',p:'img'},
 {id:'FLLDL093',f:'Printed',cm:'100% polyester',c:'#515169',p:'img'},
 {id:'FLLYH148',f:'Printed',cm:'100% polyester',c:'#b4b0b1',p:'img'},
 {id:'FLLYH145',f:'Printed',cm:'100% polyester',c:'#a7a4aa',p:'img'},
@@ -1164,8 +1184,8 @@ function atlas(b){
 function spritePos(f,ar=1){const c=f.i%10,r=Math.floor(f.i/10),n=ROWS[f.b]||1;return `${c*100/9}% ${n>ar&&r?r*100/(n-ar):0}%`}
 function paintSprites(root){
  const els=[...root.querySelectorAll('[data-sp]')];
- els.forEach(el=>{const f=FBY[el.dataset.sp];if(!f)return;el.style.backgroundColor=f.avg;el.style.backgroundSize='1000% auto';el.style.backgroundPosition=spritePos(f,+(el.dataset.ar||1));
-  atlas(f.b).then(a=>{el.style.backgroundImage=`url("${a.u}")`}).catch(()=>{})});
+ els.forEach(el=>{const f=FBY[el.dataset.sp];if(!f)return;el.style.backgroundColor=f.avg;if(el.dataset.hiOn&&f.hr)return;if(el.hasAttribute('data-hi')&&f.hr){if(hiIO)hiIO.observe(el);else hiLoad(el)}el.style.backgroundSize='1000% auto';el.style.backgroundPosition=spritePos(f,+(el.dataset.ar||1));
+  atlas(f.b).then(a=>{if(!el.dataset.hiOn)el.style.backgroundImage=`url("${a.u}")`}).catch(()=>{})});
 }
 const texC={};
 function needCloth(f,then){if(!f.b)return;atlas(f.b).then(r=>{atl[f.b].done=r;then&&then()}).catch(()=>{})}
@@ -1187,7 +1207,7 @@ const PH={
  sb2_notch:{len:78},sb1_peak:{len:78},sb1_notch:{len:78},sb2_peak:{len:78},
  db4_peak:{len:78},db6_peak:{len:78},mao:{len:78},back:{len:78},inside:{len:78},trousers:{wid:44}
 };
-const PHV='28';
+const PHV='31';
 const PHD={};
 const phKey=c=>c.close==='mao'?'mao':c.close+'_'+c.lapel;
 /* photos load only when a view needs them, retry if the network drops one, and at most 4 jacket photos stay in memory,
@@ -1225,13 +1245,24 @@ function edgeMap(w,h,al,cl,R){const n=w*h,m=new Float32Array(n),t=new Float32Arr
  for(let i=0;i<n;i++)e[i]=m[i]?Math.min(1,Math.max(0,(1-u[i])*2.2)):0;return e}
 /* the shading, edge coverage and lining coverage at the exact pixel size the garment is drawn at */
 const phS=new Map();
+function boxBlur(src,w,h,r){const a=new Float32Array(src),t=new Float32Array(w*h);for(let pass=0;pass<2;pass++){
+ for(let y=0;y<h;y++){let s=0;const o=y*w;for(let x=-r;x<=r;x++)s+=a[o+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){t[o+x]=s/(2*r+1);s+=a[o+Math.min(w-1,x+r+1)]-a[o+Math.max(0,x-r)]}}
+ for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){a[y*w+x]=s/(2*r+1);s+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}}return a}
 function phScaled(key,P,tw,th,sig,c){sig=sig||'';const ck=key+'|'+sig+'|'+tw+'x'+th;if(phS.has(ck))return phS.get(ck);const SRC=phSrc(key,P,sig,c);
  const rd=(src)=>{const c=document.createElement('canvas');c.width=tw;c.height=th;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   if(src.width>tw*2){g.drawImage(stepDown(src,tw),0,0,tw,th)}else g.drawImage(src,0,0,tw,th);const d=g.getImageData(0,0,tw,th).data;c.width=c.height=0;return d};
  const A=rd(SRC),R=rd(P.rimCv),n=tw*th,sh=new Float32Array(n),rim=new Uint8Array(n);
  for(let i=0;i<n;i++){sh[i]=A[i*4]/128;rim[i]=R[i*4]}
  const sx=tw/P.w,sy=th/P.h,al=covMask(P.outline,sx,sy,tw,th),lc=P.lining?covMask(P.lining,sx,sy,tw,th):null;
- const o={w:tw,h:th,sh,al,lc,rim,lm:P.lm,pxcm:P.pxcm*sx,sx,sy};phS.set(ck,o);while(phS.size>2)phS.delete(phS.keys().next().value);return o}
+ const o={w:tw,h:th,sh,al,lc,rim,lm:P.lm,pxcm:P.pxcm*sx,sx,sy};
+ /* groove light: on dark cloth a thin light line just beside each seam, pocket and lapel shadow, so they stay readable (worked out once, on demand) */
+ Object.defineProperty(o,'gl',{get(){if(o._gl)return o._gl;const r1=Math.max(2,Math.round(o.pxcm*.35)),r2=Math.max(1,Math.round(o.pxcm*.12)),B=boxBlur(sh,tw,th,r1),D=new Float32Array(n);
+  for(let i=0;i<n;i++){const d=B[i]-sh[i];D[i]=d>0&&al[i]>128&&!(lc&&lc[i]>40)?Math.min(.5,d):0}
+  const E=boxBlur(D,tw,th,r2),g=new Float32Array(n);
+  for(let y=0;y<th;y++)for(let x=0;x<tw;x++){const i=y*tw+x,x2=Math.min(tw-1,x+r2),y2=Math.min(th-1,y+r2),j=y2*tw+x2;/* light falls on the side toward the top left */
+   const v=E[j]-D[i]*1.6;g[i]=v>0?v:0}
+  return o._gl=g}});
+ phS.set(ck,o);while(phS.size>2)phS.delete(phS.keys().next().value);return o}
 /* ---------- photo edits: the options the photos don't show as taken are painted onto the grey shading ----------
    ai/<key>.parts.json holds clean "erase" patches (the pocket, welt, lapel hole, sleeve buttons, vents, belt loops
    painted out) and where each detail sits, in photo pixels. The chosen details are then drawn in shading greys,
@@ -1362,25 +1393,27 @@ function vestGeo(key,P0,c){const bs=P0.btns,top=bs.reduce((m,b)=>b[1]<m[1]?b:m,b
 const phC=new Map();
 function phLayer(key,f,l,bn,tw,th,c){
  const P0=PHD[key];if(!P0)return null;tw=Math.max(8,Math.round(tw||P0.w));th=Math.max(8,Math.round(th||P0.h));
- const sig=phSig(key,c),ov=phOv(key,c);BTK=c&&c.btnThick==='thick'?1:0;const ck=['k'+BTK,key,f.id,l.id,bn.id,!!tileFor(f),!!liningTile(l,f),!!btnImg(bn),tw,th,sig,ov].join('|');if(phC.has(ck))return phC.get(ck);
+ const sig=phSig(key,c),ov=phOv(key,c);BTK=c&&c.btnThick==='thick'?1:0;const ck=['k'+BTK,key,f.id,l.id,bn.id,(tileFor(f)||{}).k,!!liningTile(l,f),!!btnImg(bn),tw,th,sig,ov].join('|');if(phC.has(ck))return phC.get(ck);
  const P=phScaled(key,P0,tw,th,sig,c);
  const {w,h}=P,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d',{willReadFrequently:true});
  const t=tileFor(f);
- if(t){const k=SWCM*P.pxcm/200,ts=k<1?shrinkTile(t.cv,k):growTile(t.cv,k),pat=x.createPattern(ts,'repeat');pat.setTransform(new DOMMatrix([t.cv.width*k/ts.width,0,0,t.cv.height*k/ts.height,w/2,0]));x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle=pat}else x.fillStyle=f.avg||'#333';
+ if(t){const k=t.s/CM*P.pxcm,ts=k<1?shrinkTile(t.cv,k):growTile(t.cv,k),pat=x.createPattern(ts,'repeat');pat.setTransform(new DOMMatrix([t.cv.width*k/ts.width,0,0,t.cv.height*k/ts.height,w/2,0]));x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle=pat}else x.fillStyle=f.avg||'#333';
  x.fillRect(0,0,w,h);x.imageSmoothingEnabled=true;
  const img=x.getImageData(0,0,w,h),o=img.data;
  const lc=hex2(l.p==='match'?(f.avg||'#333'):l.c),lY=lc[0]*.299+lc[1]*.587+lc[2]*.114,lq=lc.map(v=>lY+(v-lY)*.7),own=l.p!=='match';
  let LD=null;{const lt=l.p==='img'&&P.lc?liningTile(l,f):null;if(lt){const kk=P.pxcm*lt.s/CM,ts=kk<1?shrinkTile(lt.cv,kk):null,lp=document.createElement('canvas');lp.width=w;lp.height=h;const lg=lp.getContext('2d',{willReadFrequently:true}),pt=lg.createPattern(ts||lt.cv,'repeat');pt.setTransform(ts?new DOMMatrix([lt.cv.width*kk/ts.width,0,0,lt.cv.height*kk/ts.height,w/2,0]):new DOMMatrix([kk,0,0,kk,w/2,0]));lg.fillStyle=pt;lg.fillRect(0,0,w,h);LD=lg.getImageData(0,0,w,h).data;lp.width=lp.height=0}}
  let VM=null;if(c&&c.piece==='three'&&JKEYS.test(key)&&key!=='mao'&&P.lc){const v=vestGeo(key,P0,c);VM=new Uint8Array(w*h);for(let yy=0;yy<h;yy++){const ys=yy/P.sy;if(ys>v.yTop+v.r*1.2)break;for(let xx=0;xx<w;xx++){const i=yy*w+xx;if(!P.lc[i])continue;const xs=xx/P.sx,hw=Math.max(0,(v.vy-ys)*.2),dx=Math.abs(xs-v.cx);VM[i]=dx<hw?2:dx<hw+10?3:1}}}
+ const fy=hex2(f.avg||'#333'),dk=Math.min(1,Math.max(0,(76-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/56)),dk0=dk;
+ const GL=dk0>0?P.gl:null,GLK=150;
  const HLK=.4;/* softer fold highlights so the suit reads as the swatch's own color */
- const fy=hex2(f.avg||'#333'),dk=Math.min(1,Math.max(0,(76-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/56));
+
  const CK=1-.05*Math.min(1,Math.max(0,(150-(fy[0]*.299+fy[1]*.587+fy[2]*.114))/90));/* a flat color reads lighter than the same color with weave and grain, so darker cloths sit a touch deeper to look like their swatch */
  const fY=fy[0]*.299+fy[1]*.587+fy[2]*.114,LT=Math.min(1,Math.max(0,(fY-135)/85)),DKK=1-.38*LT,HLK2=HLK*(1-.35*LT);/* light cloths: gentler shadows and highlights, so the suit keeps the swatch's own color and seams read as soft shadow, not dirt */
  for(let i=0,n=w*h;i<n;i++){const j=i*4,s0=P.sh[i],s=s0>1?1+(s0-1)*HLK2:1-(1-s0)*DKK,r0=o[j],g0=o[j+1],b0=o[j+2];let r,g,b;
-  if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1));r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
+  if(dk>0){const v=1+(s-1)*(1+dk*.9),lift=dk*(9*P.rim[i]/255+22*Math.max(0,s-1)+GL[i]*GLK);r=r0*v+lift;g=g0*v+lift*.98;b=b0*v+lift*.95}
   else{r=r0*s;g=g0*s;b=b0*s}
   const tl=P.lc?P.lc[i]/255:0;
-  if(tl>0){const v=s/P.lm;let lr,lg,lb;const vm=VM?VM[i]:0;if(vm===2){const vv=1+(v-1)*.4;lr=222*vv*.88;lg=220*vv*.88;lb=215*vv*.88}else if(vm){const q=vm===3?.78:.92,vv=Math.min(1.06,1+(v-1)*.45);lr=r0*vv*q;lg=g0*vv*q;lb=b0*vv*q}else if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
+  if(tl>0){const v=Math.max(.45,Math.min(.97,s/P.lm));/* the lining keeps an even tone right to the lapel edge: no bright fringe where the photo lit the edge */let lr,lg,lb;const vm=VM?VM[i]:0;if(vm===2){const vv=1+(v-1)*.4;lr=222*vv*.88;lg=220*vv*.88;lb=215*vv*.88}else if(vm){const q=vm===3?.78:.92,vv=Math.min(1.06,1+(v-1)*.45);lr=r0*vv*q;lg=g0*vv*q;lb=b0*vv*q}else if(LD){lr=LD[j]*v*.8;lg=LD[j+1]*v*.8;lb=LD[j+2]*v*.8}else if(own){lr=lq[0]*v*.62;lg=lq[1]*v*.62;lb=lq[2]*v*.62}else{lr=r0*v*.55;lg=g0*v*.55;lb=b0*v*.55}r=r*(1-tl)+lr*tl;g=g*(1-tl)+lg*tl;b=b*(1-tl)+lb*tl}
   if(tl<1){const q=1-(1-CK)*(1-tl);r*=q;g*=q;b*=q}
   o[j]=r>255?255:r;o[j+1]=g>255?255:g;o[j+2]=b>255?255:b;o[j+3]=P.al[i]}
  x.putImageData(img,0,0);
@@ -1402,10 +1435,10 @@ function drawButton(x,cx,cy,r,bn,f,rel){
  for(let j=0;j<S2;j++)for(let i=0;i<S2;i++){const k=(j*S2+i)*4;if(!q[k+3])continue;const dx=(i-o2)/r,dy=(j-o2)/r,dd=Math.sqrt(dx*dx+dy*dy);let v;
   if(rel){const X=bx0+i,Y=by0+j;v=(X>=0&&Y>=0&&X<rel.w&&Y<rel.h)?rel.sh[Y*rel.w+X]/mean:1;v=1+(v-1)*.85;v*=1-.1*(dx+dy)*.5}
   else{v=1-.2*(dx+dy)*.5;if(dd>.78)v*=1-.32*Math.min(1,(dd-.78)/.22)*(.6+.4*(dx+dy+1.4)/2.8);else if(dd>.62&&dd<.74)v*=1.08}
-  v=Math.max(.38,Math.min(1.7,v));q[k]=Math.min(255,q[k]*v);q[k+1]=Math.min(255,q[k+1]*v);q[k+2]=Math.min(255,q[k+2]*v)}
+  v=Math.max(.36,Math.min(1.45,v*.9));q[k]=Math.min(255,q[k]*v);q[k+1]=Math.min(255,q[k+1]*v);q[k+2]=Math.min(255,q[k+2]*v)}
  y.putImageData(D,0,0);
- const tk=BTK?1:0,sr=r*(1.32+tk*.16);
- x.save();let g=x.createRadialGradient(cx+r*.08,cy+r*(.18+tk*.1),r*.7,cx+r*.08,cy+r*(.18+tk*.1),sr);g.addColorStop(0,`rgba(0,0,0,${.5+tk*.12})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx+r*.08,cy+r*(.18+tk*.1),sr,0,7);x.fill();
+ const tk=BTK?1:0,sr=r*(1.5+tk*.16);/* soft contact shadow: wider and lighter, so the button sits on the cloth without a hard ring */
+ x.save();let g=x.createRadialGradient(cx+r*.06,cy+r*(.14+tk*.1),r*.55,cx+r*.06,cy+r*(.14+tk*.1),sr);g.addColorStop(0,`rgba(0,0,0,${.34+tk*.1})`);g.addColorStop(.55,`rgba(0,0,0,${.14+tk*.05})`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx+r*.06,cy+r*(.14+tk*.1),sr,0,7);x.fill();
  if(tk){/* a thick button shows its side wall below the face */const bc=hex2(bn.c||f.avg||'#333'),dk=k=>`rgb(${bc.map(v=>Math.round(v*k)).join(',')})`,wg=x.createLinearGradient(cx-r,0,cx+r,0);wg.addColorStop(0,dk(.42));wg.addColorStop(.45,dk(.7));wg.addColorStop(1,dk(.36));x.fillStyle=wg;x.beginPath();x.arc(cx+r*.05,cy+r*.2,r*.99,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=Math.max(.5,r*.04);x.stroke()}
  x.imageSmoothingEnabled=true;x.drawImage(b,bx0,by0);x.restore();b.width=b.height=0}
 /* thick buttons: set from the choice being drawn, read by drawButton */
@@ -1480,8 +1513,15 @@ const tileC={};
 function period(sig){const n=sig.length,m=sig.reduce((a,b)=>a+b,0)/n,v=sig.map(s=>s-m),e=v.reduce((a,b)=>a+b*b,0)||1;let best=0,bl=0;
  for(let l=14;l<=n-24;l++){let s=0;for(let i=0;i+l<n;i++)s+=v[i]*v[i+l];s=s/e*n/(n-l);if(s>best){best=s;bl=l}}
  if(best<.55)return 0;for(let d=2;d<=4;d++){const l2=Math.round(bl/d);if(l2>=14){let s=0;for(let i=0;i+l2<n;i++)s+=v[i]*v[i+l2];s=s/e*n/(n-l2);if(s>best*.9)return l2}}return bl}
+/* sharper cloth: most cloths have a cleaned, seamless photo cut from the book at full resolution (fab/hi, 512 px per 7 cm); the 200 px book sheet stands in until it loads */
+const HIV='r11b',hiKeep=[];
 function tileFor(f){
- if(!f||!f.id)return null;if(tileC[f.id])return tileC[f.id];
+ if(!f||!f.id)return null;
+ if(f.hr){const hk='h:'+f.id;if(tileC[hk])return tileC[hk];const im=timg('fab/hi/'+f.id+'.jpg?v='+HIV);
+  if(im){const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);
+   hiKeep.push(hk);while(hiKeep.length>10){const o=hiKeep.shift();if(tileC[o]){tileC[o].cv.width=tileC[o].cv.height=0;delete tileC[o]}}
+   return tileC[hk]={cv,s:SWCM*CM/512,px:0,py:0,k:'h'}}}
+ if(tileC[f.id])return tileC[f.id];
  const a=atl[f.b];if(!a||!a.done)return null;
  const N=200,src=document.createElement('canvas');src.width=src.height=N;const sx=src.getContext('2d',{willReadFrequently:true});
  sx.drawImage(a.done.im,(f.i%10)*N,Math.floor(f.i/10)*N,N,N,0,0,N,N);
@@ -1498,7 +1538,7 @@ function tileFor(f){
    for(let c=0;c<3;c++)o[i+c]=D[i+c]*wA+D[j+c]*(1-wA);o[i+3]=255}
   cv=document.createElement('canvas');cv.width=cv.height=N;cv.getContext('2d').putImageData(out,0,0)}
  cv=trueNavy(cv,f);
- return tileC[f.id]={cv,s:SWCM*CM/N,px,py};
+ return tileC[f.id]={cv,s:SWCM*CM/N,px,py,k:'a'};
 }
 /* the book photos of blue cloths come out a little violet and over-bright on screen: pull navy and blue
    cloths toward a true navy hue (about 222 degrees) and calm the strongest ones, keeping the weave as it is */
@@ -1772,9 +1812,9 @@ function renderDetail(c,cv,W,H){const key=phKey(c),PJ=PHD[key];if(!PJ)return fal
  x.drawImage(J,(1-cw)/2*jw,cy*jh,cw*jw,ch*jh,0,0,W,H);return true}
 function renderSuit(c,view,cssW,cssH,slot){c=Object.assign({},c,{hip:hipK(c)});
  const vb=view==='detail'?VB.detail:VB.main,v=view==='detail'?'front':view,dpr0=Math.min(MOB?4:6,Math.max(3,(window.devicePixelRatio||1)*2));
- const k0=Math.max(.2,Math.min(cssW/vb[2],cssH/vb[3])),area=vb[2]*vb[3]*k0*k0,dpr=Math.min(dpr0,Math.sqrt((MOB?4.5e6:8.5e6)*CAPK/Math.max(1,area))),k=k0*dpr,W=Math.round(vb[2]*k),H=Math.round(vb[3]*k);
+ const k0=Math.max(.2,Math.min(cssW/vb[2],cssH/vb[3])),area=vb[2]*vb[3]*k0*k0,ZB=slot==='picz',dpr=Math.max(ZB||CAPK<1?1:3,Math.min(ZB?dpr0:dpr0,Math.sqrt((ZB?(MOB?9e6:16e6):(MOB?4.5e6:8.5e6))*CAPK/Math.max(1,area)))),k=k0*dpr,W=Math.round(vb[2]*k),H=Math.round(vb[3]*k);
  const f=FBY[c.fabric]||fab(),tf=c.mix==='diff'?(FBY[c.tfabric]||f):f;
- const key=JSON.stringify([slot,c,view,W,H,!!tileFor(f),!!tileFor(tf),layerVer]);
+ const key=JSON.stringify([slot,c,view,W,H,(tileFor(f)||{}).k,(tileFor(tf)||{}).k,layerVer]);
  if(rcache.has(key))return rcache.get(key);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.width=W/dpr+'px';cv.style.height=H/dpr+'px';
  const x=cv.getContext('2d');x.setTransform(k,0,0,k,-vb[0]*k,-vb[1]*k);
@@ -1938,23 +1978,39 @@ function fillFilters(){
  $('fclr').innerHTML=`<option value="">Any color</option>${FAMS.map(([n])=>`<option>${esc(n)}</option>`).join('')}`;
 }
 function filtered(){
- const q=$('fq').value.trim().toLowerCase(),col=$('fcol').value,pat=$('fpat').value,fam=FAMS.find(a=>a[0]===$('fclr').value);
+ const q=$('fq').value.trim().toLowerCase(),col=$('fcol').value,pat=$('fpat').value,fam=FAMS.find(a=>a[0]===$('fclr').value),sea=$('fsea').value;
  const words=q.split(/\s+/).filter(Boolean);
- return FAB.filter(f=>(!col||f.col===col)&&(!pat||f.pat===pat)&&(!fam||fam[1](f.clr))&&words.every(w=>[f.id,f.fc,f.col,f.clr,f.pat,f.comp,fyarn(f.yarn),f.yarn,f.cat].join(' ').toLowerCase().replace(/super\s+/g,'super').includes(w.replace(/^super\s*/,'super'))));
+ return FAB.filter(f=>(!col||f.col===col)&&(!pat||f.pat===pat)&&(!fam||fam[1](f.clr))&&(!sea||season(f)===sea)&&words.every(w=>[f.id,f.fc,f.col,f.clr,f.pat,f.comp,fyarn(f.yarn),f.yarn,f.cat,fname(f)].join(' ').toLowerCase().replace(/super\s+/g,'super').includes(w.replace(/^super\s*/,'super'))));
 }
 const short=f=>[fcomp(f.comp),fyarn(f.yarn)].filter(Boolean).join(' · ');
-function renderFabrics(){if(window.__chipDraw)__chipDraw();
+const fcard=f=>`<div class="fc"><button type="button" class="fz" data-zoom="${esc(f.id)}" aria-label="See ${esc(fname(f))} larger"><i data-sp="${esc(f.id)}" data-ar="${fcols===1?.5:.667}" data-hi></i></button><button type="button" data-k="${fabFor==='trousers'?'tfabric':'fabric'}" data-v="${esc(f.id)}" aria-pressed="${(fabFor==='trousers'?S.tfabric:S.fabric)===f.id}"><b>${esc(fname(f))}</b><small>${esc(ffrom(f))} · ${esc(f.id)}</small><small>${esc(short(f))}</small></button></div>`;
+let fcols=+(localStorage.getItem('suit.cols')||2)===1?1:2;
+/* season, worked out from the cloth's own weight in the book (grams per metre): light cloths for spring and summer, heavy ones for autumn and winter */
+function season(f){if(/linen/i.test(f.col+' '+f.comp)||/fresh/i.test(f.col))return 'ss';if(f.cat==='Overcoat'||/flannel|tweed|weighty/i.test(f.col))return 'aw';
+ const w=parseInt(f.wt||'',10);if(!(w>=100))return '';return w<=260?'ss':w<=320?'all':'aw'}
+/* the large swatch photos are loaded only as each card comes near the screen */
+const hiIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hiIO.unobserve(e.target);hiLoad(e.target)}}),{rootMargin:'300px'}):null;
+function hiLoad(el){const f=FBY[el.dataset.sp];if(!f||!f.hr)return;const u='fab/hi/'+f.id+'.jpg?v='+HIV,im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.style.backgroundSize='cover';el.style.backgroundPosition='center';el.dataset.hiOn=1};im.src=u}
+const moreIO='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!$('fmore').hidden)moreFabrics()}):null;
+function moreFabrics(){const list=filtered(),from=Math.min(shown,list.length);shown+=PAGE*2;const t=document.createElement('div');t.innerHTML=list.slice(from,shown).map(fcard).join('');paintSprites(t);$('fabrics').append(...t.children);fmoreSet(list)}
+function fmoreSet(list){$('fmore').hidden=list.length<=shown;$('fmore').textContent=`Show more (${list.length-shown})`}
+function openZoom(id){const f=FBY[id];if(!f)return;const z=$('zimg');z.removeAttribute('style');z.dataset.sp=f.id;z.dataset.ar=1;z.setAttribute('data-hi','');delete z.dataset.hiOn;paintSprites(z.parentNode);
+ const k=fabFor==='trousers'?'tfabric':'fabric',on=(fabFor==='trousers'?S.tfabric:S.fabric)===f.id;
+ const rows=[['Book code',f.id],['Mill ref',f.fc],['Composition',fcomp(f.comp)],['Yarn',fyarn(f.yarn)],['Weight',fwt(f.wt)],['For',f.cat]].filter(r=>r[1]);
+ $('zinfo').innerHTML=`<h2>${esc(fname(f))}</h2><p>${esc(ffrom(f))}</p><dl class="spec">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><button type="button" class="btn" data-k="${k}" data-v="${esc(f.id)}"${on?' disabled':''}>${on?'This is your cloth':'Choose this cloth'}</button>`;
+ const d=$('fzoom');if(!d.open)(d.showModal?d.showModal():d.setAttribute('open',''))}
+function renderFabrics(){if(window.__chipDraw)__chipDraw();$('fabrics').className='fabs c'+fcols;document.querySelectorAll('[data-cols]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cols===fcols));
  const list=filtered();
  $('fcount').textContent=FAB.length?`${list.length} of ${FAB.length} cloths`:'Opening the cloth book…';
- $('fabrics').innerHTML=list.length?list.slice(0,shown).map(f=>`<button type="button" data-k="${fabFor==='trousers'?'tfabric':'fabric'}" data-v="${esc(f.id)}" aria-pressed="${(fabFor==='trousers'?S.tfabric:S.fabric)===f.id}"><i data-sp="${esc(f.id)}" data-ar=".5"></i><b>${esc(fname(f))}</b><small>${esc(ffrom(f))} · ${esc(f.id)}</small><small>${esc(short(f))}</small></button>`).join(''):(FAB.length?'<p class="note">No cloth matches that. Try another word or clear a filter.</p>':'');
- $('fmore').hidden=list.length<=shown;$('fmore').textContent=`Show more (${list.length-shown})`;
+ $('fabrics').innerHTML=list.length?list.slice(0,shown).map(fcard).join(''):(FAB.length?'<p class="note">No cloth matches that. Try another word or clear a filter.</p>':'');
+ fmoreSet(list);
  paintSprites($('fabrics'));
 }
 function renderCloth(){
- const f=fabFor==='trousers'?tfab():fab();
+ const f=fabFor==='trousers'?tfab():fab(),oc=$('cpv')&&$('cpv').firstChild;
  const rows=[['Book code',f.id],['Mill ref',f.fc],['Composition',fcomp(f.comp)],['Yarn',fyarn(f.yarn)],['Weight',fwt(f.wt)],['For',f.cat]].filter(r=>r[1]);
- $('cloth').innerHTML=`<i class="big" data-sp="${esc(f.id)}"></i><div><h2>${esc(fname(f))}</h2><p>${esc(ffrom(f))}</p><dl class="spec">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
- paintSprites($('cloth'));
+ $('cloth').innerHTML=`<div class="cpv" id="cpv" aria-hidden="true"></div><i class="big" data-sp="${esc(f.id)}" data-hi role="button" aria-label="See your cloth larger"></i><div><span class="eyebrow" style="font-size:10px">Your cloth</span><h2>${esc(fname(f))}</h2><p>${esc(ffrom(f))}</p><dl class="spec">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
+ paintSprites($('cloth'));if(oc)$('cpv').append(oc);
 }
 function summaryRows(){
  const f=fab(),l=lin(),b=btn();
@@ -2016,8 +2072,13 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){const go=g.dataset.go;if(go==='fabric'){setTab('fabric');(scroller()||window).scrollTo({top:scroller()?0:panel.offsetTop})}else{setTab('design');requestAnimationFrame(()=>goSec(go))}return}
  const v=e.target.closest('[data-view]');if(v){setView(v.dataset.view);return}
 });
-['fq','fcol','fpat','fclr'].forEach(i=>$(i).addEventListener(i==='fq'?'input':'change',()=>{shown=PAGE;renderFabrics();snap()}));
-$('fmore').addEventListener('click',()=>{shown+=PAGE*2;renderFabrics()});
+['fq','fcol','fpat','fclr','fsea'].forEach(i=>$(i).addEventListener(i==='fq'?'input':'change',()=>{shown=PAGE;renderFabrics();snap()}));
+$('fmore').addEventListener('click',moreFabrics);if(moreIO)moreIO.observe($('fmore'));
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){e.stopPropagation();openZoom(z.dataset.zoom);return}
+ const c=e.target.closest('[data-cols]');if(c){fcols=+c.dataset.cols;localStorage.setItem('suit.cols',fcols);renderFabrics();return}
+ if(e.target.closest('[data-zclose]')||e.target.id==='fzoom'){$('fzoom').close();return}
+ if(e.target.closest('#fzoom [data-k]'))setTimeout(()=>$('fzoom').close(),0);
+ if(e.target.closest('#cloth .big')){const f=fabFor==='trousers'?tfab():fab();if(f.id)openZoom(f.id)}},true);
 $('prev').addEventListener('click',()=>{const i=TABS.indexOf(tab);if(i>0)setTab(TABS[i-1])});
 $('next').addEventListener('click',()=>{const i=TABS.indexOf(tab);if(i<TABS.length-1){setTab(TABS[i+1]);(scroller()||window).scrollTo({top:scroller()?0:panel.offsetTop})}else $('orderForm').requestSubmit()});
 $('undo').addEventListener('click',()=>{const h=hist.pop();if(h){S=JSON.parse(h);changed()}});
@@ -2039,7 +2100,7 @@ if(G3HAS)document.querySelector('[data-view="3d"]').hidden=false;
 /* ---------- the stage ---------- */
 const VIEWS=['front','back','inside','detail'].concat(G3HAS?['3d']:[]),VN={front:'front',back:'back',inside:'inside',detail:'close-up','3d':'3D'};
 let view='front';
-function setView(v){view=v;document.querySelectorAll('#views [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));draw()}
+function setView(v){view=v;if(window.ZM&&ZM.z>1){ZM.z=1;ZM.x=ZM.y=0;ZM.c=null;$('zout').hidden=true;$('pic').classList.remove('zoomed')}document.querySelectorAll('#views [data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));draw()}
 $('vprev').addEventListener('click',()=>setView(VIEWS[(VIEWS.indexOf(view)+VIEWS.length-1)%VIEWS.length]));
 $('vnext').addEventListener('click',()=>setView(VIEWS[(VIEWS.indexOf(view)+1)%VIEWS.length]));
 function draw(){
@@ -2047,10 +2108,32 @@ function draw(){
  [f,t].forEach(x=>{if(x.b&&!(atl[x.b]&&atl[x.b].done))needCloth(x,draw)});
  const put=(el,v,c=S,ff=f)=>{const r=el.getBoundingClientRect();let cv;try{cv=rs()}catch(e){freeRender();CAPK=Math.max(.3,CAPK*.6);try{cv=rs()}catch(e2){el.replaceChildren();return}}
   function rs(){return renderSuit(c,v,Math.max(200,r.width-(el.id==='pv'?20:0)),Math.max(240,r.height-(el.id==='pv'?20:0)),el.id)}cv.setAttribute('role','img');cv.setAttribute('aria-label',`${fname(ff)} suit, ${VN[v]} view`);if(el.firstChild!==cv)el.replaceChildren(cv)};
- if(view==='3d')G3.show3D($('pic'));else put($('pic'),view);put($('pv'),'front');if(tab==='review'&&$('rvpic').offsetParent)put($('rvpic'),'front');
+ if(view==='3d')G3.show3D($('pic'));else{if(ZM.z>1&&ZM.c&&ZM.c.isConnected&&ZM.v===view&&ZM.s===JSON.stringify(S)){}else{put($('pic'),view);if(ZM.z>1)zApply()}}put($('pv'),'front');{const cp=$('cpv');if(cp&&cp.offsetParent)put(cp,'front')}if(tab==='review'&&$('rvpic').offsetParent)put($('rvpic'),'front');
  const hp=$('heroPic'),hf=FBY[DEF_FAB];if(hp&&hf){if(hf.b&&!(atl[hf.b]&&atl[hf.b].done))needCloth(hf,draw);put(hp,'front',Object.assign({},DEF),hf);$('heroCap').textContent=fname(hf)}
 }
 let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(draw,150)});
+/* zoom on the suit: pinch, double-tap or ctrl-scroll; once it settles, the suit is drawn again at the zoomed size so the cloth stays sharp */
+var ZM={z:1,x:0,y:0,t:0,c:null};
+function zcv(){return $('pic').querySelector('canvas')}
+function zApply(sharp=true){const c=zcv();if(!c)return;c.style.transform=ZM.z>1.01?`translate(${ZM.x}px,${ZM.y}px) scale(${ZM.z})`:'';$('pic').classList.toggle('zoomed',ZM.z>1.01);$('zout').hidden=ZM.z<=1.01;
+ clearTimeout(ZM.t);if(sharp&&ZM.z>1.05)ZM.t=setTimeout(zSharp,320)}
+function zClamp(){const c=zcv();if(!c)return;const mx=c.offsetWidth*(ZM.z-1)/2,my=c.offsetHeight*(ZM.z-1)/2;ZM.x=Math.max(-mx,Math.min(mx,ZM.x));ZM.y=Math.max(-my,Math.min(my,ZM.y))}
+function zSet(z,px,py){const c=zcv();if(!c)return;const r=c.getBoundingClientRect(),cx=(r.left+r.right)/2-ZM.x,cy=(r.top+r.bottom)/2-ZM.y,ax=px-cx,ay=py-cy,nz=Math.max(1,Math.min(5,z));
+ ZM.x=ax-(ax-ZM.x)*nz/ZM.z;ZM.y=ay-(ay-ZM.y)*nz/ZM.z;ZM.z=nz;if(nz<=1.01){ZM.z=1;ZM.x=ZM.y=0}zClamp();zApply()}
+function zReset(){ZM.z=1;ZM.x=ZM.y=0;const c=zcv();if(c&&ZM.c===c){draw()}zApply(false)}
+function zSharp(){if(view==='3d'||ZM.z<=1.05)return;const c=zcv();if(!c)return;const w=c.offsetWidth,h=c.offsetHeight,zz=Math.min(ZM.z,MOB?3:4);let cv;
+ try{cv=renderSuit(S,view,w*zz,h*zz,'picz')}catch(e){return}if(!cv||cv===c)return;cv.style.width=w+'px';cv.style.height=h+'px';cv.setAttribute('role','img');cv.setAttribute('aria-label',c.getAttribute('aria-label')||'');ZM.c=cv;ZM.v=view;ZM.s=JSON.stringify(S);c.replaceWith(cv);zApply(false)}
+{const el=$('pic'),pts=new Map();let p0=null,d0=0,z0=1,lastTap=0,moved=false;
+ el.addEventListener('pointerdown',e=>{if(view==='3d')return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(pts.size===2){const [a,b]=[...pts.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);z0=ZM.z;el.setPointerCapture(e.pointerId)}else if(ZM.z>1)el.setPointerCapture(e.pointerId);p0={x:e.clientX,y:e.clientY,ox:ZM.x,oy:ZM.y}});
+ el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&d0){const [a,b]=[...pts.values()];moved=true;zSet(z0*Math.hypot(a.x-b.x,a.y-b.y)/d0,(a.x+b.x)/2,(a.y+b.y)/2)}
+  else if(pts.size===1&&ZM.z>1&&p0){const dx=e.clientX-p0.x,dy=e.clientY-p0.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;ZM.x=p0.ox+dx;ZM.y=p0.oy+dy;zClamp();zApply()}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0;if(pts.size===1){const [a]=[...pts.values()];p0={x:a.x,y:a.y,ox:ZM.x,oy:ZM.y}}
+  if(e.type==='pointerup'&&!moved&&pts.size===0&&view!=='3d'){const t=performance.now();if(t-lastTap<320){lastTap=0;ZM.z>1.01?zReset():zSet(2.5,e.clientX,e.clientY)}else lastTap=t}};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{if(view==='3d'||!(e.ctrlKey||ZM.z>1))return;e.preventDefault();zSet(ZM.z*Math.exp(-e.deltaY*(e.ctrlKey?.012:.002)),e.clientX,e.clientY)},{passive:false});
+ $('zout').addEventListener('click',zReset);}
 
 /* ---------- 3D mode ---------- */
 const G3=(()=>{
@@ -2337,7 +2420,7 @@ $('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('outText
 
 /* ---------- the cloth book ---------- */
 function loadBook(){
- return fetch('fabrics.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ return fetch('fabrics.json?v='+HIV).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   const g=f=>{const h=HOUSE.indexOf(f.col);return h>=0?h:100+MILLS.indexOf(f.col)};
   FAB=d.map((f,n)=>Object.assign(f,{n})).sort((a,b)=>g(a)-g(b)||a.n-b.n);FBY={};ROWS={};
   FAB.forEach(f=>{ROWS[f.b]=Math.max(ROWS[f.b]||0,Math.floor(f.i/10)+1)});
@@ -2346,7 +2429,7 @@ function loadBook(){
 }
 
 /* ---------- restore after a new version ---------- */
-const FILT=['fq','fcol','fpat','fclr'];
+const FILT=['fq','fcol','fpat','fclr','fsea'];
 function snap(){window.claude?.hot?.snapshot?.(()=>({s:S,tab,f:Object.fromEntries(FORM.map(i=>[i,$(i).value])),q:FILT.map(i=>$(i).value)}))}
 FORM.forEach(i=>$(i).addEventListener('input',snap));
 function start(d){
